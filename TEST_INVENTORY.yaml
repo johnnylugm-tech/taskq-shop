@@ -1,88 +1,1079 @@
-# TEST_INVENTORY.yaml — P1 Naming Authority
-# <!-- harness:template-stub --> — remove this line once you start filling this inventory.
-# While present, harness load-context emits a stub warning.
-# Maps every FR to expected test function names. These are the AUTHORITATIVE names
-# that derive_test_cases.md preserves in TEST_SPEC.md (P2 single source of truth).
-# Specified per FR and per test category (unit/integration/cross_cutting).
-# If no name is specified for a category, derive_test_cases.md fills the gap with
-# names derived via the 7-Question Protocol.
+# TEST_INVENTORY.yaml — P1 Naming Authority for taskq-api
+# Authoritative test function names per SRS.md acceptance criterion; TEST_SPEC.md preserves them.
+# Entries with `verified_by` and no `test_function` are runs of the whole suite or of the
+# verification target: the harness verifies them and TEST_SPEC.md records them as Deferred.
 format_version: "1.1"
 
-# ── test_inventory ────────────────────────────────────────────────────────
-# Round 74 站5. The P1 prompt (scripts/workflowgen/spec_phase1.py) calls this
-# key REQUIRED — "Non-conforming schema fails the load step" — and this file,
-# which cli/project_cmds.py copies into every new project root on day one, did
-# not contain it. Nor did anything say what goes under it. Seven projects
-# invented four spellings of the same field (test_function, test_name,
-# test_function_name, none at all) and three different container shapes, and
-# the rule in cli/checks/specs.py that reads this block could see three of
-# nine of them.
-#
-# `tests:` is the enumerated 1:1 mapping with TRACEABILITY_MATRIX §1 the
-# prompt already describes; the summary blocks are the arithmetic it already
-# checks. Each entry carries:
-#
-#   tc_id          the matrix id, one entry per id — never a range
-#   fr / nfr       the requirement this test verifies (exactly one of them,
-#                  and the whole value is the id — a test that merely touches
-#                  another requirement says so in cross_ref_frs/cross_ref_nfrs)
-#   layer          unit | static | integration | e2e — what runs it, and the
-#                  field the NFR Layering Hard Rule reads
-#   test_function  the name, identical to TEST_SPEC.md's `Test Function` cell
-#
-# No placement field (Round 113 站D): placement is not decided here, before any
-# architecture exists. Gate 1 requires `<test dir>/test_frNN.py`, and any other
-# test is attributed to its FR by the `test_frNN` prefix of its name.
 test_inventory:
   tests:
     - tc_id: TC-FR01-01
       fr: FR-01
       ac: AC-1.1
       layer: integration
-      test_function: test_fr01_example_integration  # EXAMPLE — replace
+      test_function: test_fr01_post_task_valid_write_key_returns_201_with_id
+      cross_ref_nfrs: [NFR-10]
     - tc_id: TC-FR01-02
       fr: FR-01
-      ac: AC-1.2
+      ac: AC-1.1
       layer: unit
-      test_function: test_fr01_example_unit  # EXAMPLE — replace
+      test_function: test_fr01_task_create_model_accepts_command_and_optional_name_and_no_tags
+    - tc_id: TC-FR01-03
+      fr: FR-01
+      ac: AC-1.2
+      layer: integration
+      test_function: test_fr01_get_task_returns_all_fields_without_tags
+    - tc_id: TC-FR01-04
+      fr: FR-01
+      ac: AC-1.3
+      layer: integration
+      test_function: test_fr01_list_tasks_filters_by_status
+    - tc_id: TC-FR01-05
+      fr: FR-01
+      ac: AC-1.3
+      layer: integration
+      test_function: test_fr01_list_tasks_returns_newest_first
+    - tc_id: TC-FR01-06
+      fr: FR-01
+      ac: AC-1.3
+      layer: integration
+      test_function: test_fr01_list_tasks_items_carry_no_tags
+    - tc_id: TC-FR01-07
+      fr: FR-01
+      ac: AC-1.4
+      layer: integration
+      test_function: test_fr01_delete_task_removes_task_and_results_returns_204_empty
+    - tc_id: TC-FR01-08
+      fr: FR-01
+      ac: AC-1.4
+      layer: integration
+      test_function: test_fr01_delete_task_failure_rolls_back_task_and_results
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR01-09
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_rejects_empty_command
+    - tc_id: TC-FR01-10
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_command_length_boundary_1000_accepted_1001_rejected
+    - tc_id: TC-FR01-11
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_rejects_nul_character_in_command
+    - tc_id: TC-FR01-12
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_rejects_command_not_utf8_encodable
+    - tc_id: TC-FR01-13
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_rejects_each_injection_blacklist_character
       cross_ref_nfrs: [NFR-02]
-    # An NFR whose verifier is a unit or static check belongs here with its
-    # layer, and in TEST_SPEC.md's "Deferred to Downstream Phases" section.
+    - tc_id: TC-FR01-14
+      fr: FR-01
+      ac: AC-1.5
+      layer: unit
+      test_function: test_fr01_accepts_newline_in_command
+    - tc_id: TC-FR01-15
+      fr: FR-01
+      ac: AC-1.5
+      layer: integration
+      test_function: test_fr01_invalid_body_returns_422_problem_json
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR01-16
+      fr: FR-01
+      ac: AC-1.6
+      layer: integration
+      test_function: test_fr01_duplicate_name_returns_409
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR01-17
+      fr: FR-01
+      ac: AC-1.6
+      layer: integration
+      test_function: test_fr01_omitted_name_is_not_subject_to_uniqueness
+    - tc_id: TC-FR01-18
+      fr: FR-01
+      ac: AC-1.7
+      layer: integration
+      test_function: test_fr01_unknown_task_id_returns_404_problem_json
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR01-19
+      fr: FR-01
+      ac: AC-1.8
+      layer: integration
+      test_function: test_fr01_cursor_pagination_walks_all_tasks_without_duplicates_or_gaps
+    - tc_id: TC-FR01-20
+      fr: FR-01
+      ac: AC-1.8
+      layer: integration
+      test_function: test_fr01_cursor_pagination_issues_no_sql_offset
+      cross_ref_nfrs: [NFR-01]
+    - tc_id: TC-FR01-21
+      fr: FR-01
+      ac: AC-1.9
+      layer: integration
+      test_function: test_fr01_list_default_limit_is_50
+    - tc_id: TC-FR01-22
+      fr: FR-01
+      ac: AC-1.9
+      layer: integration
+      test_function: test_fr01_list_limit_200_accepted_201_returns_422
+    - tc_id: TC-FR01-23
+      fr: FR-01
+      ac: AC-1.10
+      layer: integration
+      test_function: test_fr01_delete_running_task_returns_409_and_keeps_task
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR02-01
+      fr: FR-02
+      ac: AC-2.1
+      layer: integration
+      test_function: test_fr02_run_returns_202_with_run_id
+    - tc_id: TC-FR02-02
+      fr: FR-02
+      ac: AC-2.1
+      layer: integration
+      test_function: test_fr02_rerun_accepted_from_any_non_running_status
+    - tc_id: TC-FR02-03
+      fr: FR-02
+      ac: AC-2.1
+      layer: integration
+      test_function: test_fr02_run_on_running_task_returns_409
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR02-04
+      fr: FR-02
+      ac: AC-2.2
+      layer: unit
+      test_function: test_fr02_runner_uses_create_subprocess_exec_with_shlex_split
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR02-05
+      fr: FR-02
+      ac: AC-2.3
+      layer: unit
+      test_function: test_fr02_task_timeout_config_default_and_env_override
+    - tc_id: TC-FR02-06
+      fr: FR-02
+      ac: AC-2.3
+      layer: integration
+      test_function: test_fr02_runner_applies_configured_task_timeout
+    - tc_id: TC-FR02-07
+      fr: FR-02
+      ac: AC-2.4
+      layer: integration
+      test_function: test_fr02_state_pending_running_done_on_exit_zero
+    - tc_id: TC-FR02-08
+      fr: FR-02
+      ac: AC-2.4
+      layer: integration
+      test_function: test_fr02_state_failed_on_nonzero_exit
+    - tc_id: TC-FR02-09
+      fr: FR-02
+      ac: AC-2.4
+      layer: integration
+      test_function: test_fr02_state_timeout_on_deadline_exceeded
+    - tc_id: TC-FR02-10
+      fr: FR-02
+      ac: AC-2.5
+      layer: integration
+      test_function: test_fr02_run_result_persisted_with_all_result_columns
+    - tc_id: TC-FR02-11
+      fr: FR-02
+      ac: AC-2.5
+      layer: unit
+      test_function: test_fr02_output_tails_keep_last_2000_characters
+    - tc_id: TC-FR02-12
+      fr: FR-02
+      ac: AC-2.6
+      layer: integration
+      test_function: test_fr02_list_runs_returns_history_newest_first
+    - tc_id: TC-FR02-13
+      fr: FR-02
+      ac: AC-2.7
+      layer: integration
+      test_function: test_fr02_timed_out_task_reads_as_200_with_status_timeout
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR03-01
+      fr: FR-03
+      ac: AC-3.1
+      layer: integration
+      test_function: test_fr03_missing_api_key_returns_401_problem_json
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR03-02
+      fr: FR-03
+      ac: AC-3.1
+      layer: integration
+      test_function: test_fr03_invalid_api_key_returns_401_problem_json
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR03-03
+      fr: FR-03
+      ac: AC-3.2
+      layer: integration
+      test_function: test_fr03_key_stored_as_sha256_64_hex_without_plaintext
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR03-04
+      fr: FR-03
+      ac: AC-3.3
+      layer: unit
+      test_function: test_fr03_key_comparison_uses_hmac_compare_digest
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR03-05
+      fr: FR-03
+      ac: AC-3.4
+      layer: integration
+      test_function: test_fr03_key_create_cli_prints_plaintext_once_with_scope
+      cross_ref_nfrs: [NFR-04]
+    - tc_id: TC-FR03-06
+      fr: FR-03
+      ac: AC-3.5
+      layer: integration
+      test_function: test_fr03_revoked_key_returns_401
+    - tc_id: TC-FR03-07
+      fr: FR-03
+      ac: AC-3.6
+      layer: integration
+      test_function: test_fr03_healthz_and_readyz_require_no_api_key
+      cross_ref_frs: [FR-09]
+    - tc_id: TC-FR04-01
+      fr: FR-04
+      ac: AC-4.1
+      layer: unit
+      test_function: test_fr04_scope_hierarchy_read_write_admin_inclusion
+    - tc_id: TC-FR04-02
+      fr: FR-04
+      ac: AC-4.2
+      layer: integration
+      test_function: test_fr04_each_endpoint_enforces_its_required_scope
+    - tc_id: TC-FR04-03
+      fr: FR-04
+      ac: AC-4.3
+      layer: integration
+      test_function: test_fr04_insufficient_scope_returns_403_problem_json
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR04-04
+      fr: FR-04
+      ac: AC-4.3
+      layer: integration
+      test_function: test_fr04_forbidden_body_identical_for_existing_and_unknown_resource
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR04-05
+      fr: FR-04
+      ac: AC-4.4
+      layer: integration
+      test_function: test_fr04_authorization_decided_before_resource_query
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR04-06
+      fr: FR-04
+      ac: AC-4.5
+      layer: unit
+      test_function: test_fr04_every_v1_route_uses_the_same_auth_dependency
+    - tc_id: TC-FR05-01
+      fr: FR-05
+      ac: AC-5.1
+      layer: unit
+      test_function: test_fr05_rate_limit_config_defaults_burst_20_rate_5
+    - tc_id: TC-FR05-02
+      fr: FR-05
+      ac: AC-5.1
+      layer: unit
+      test_function: test_fr05_token_bucket_refills_at_rate_and_caps_at_burst
+    - tc_id: TC-FR05-03
+      fr: FR-05
+      ac: AC-5.2
+      layer: integration
+      test_function: test_fr05_over_limit_returns_429_problem_json_with_retry_after
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-FR05-04
+      fr: FR-05
+      ac: AC-5.2
+      layer: integration
+      test_function: test_fr05_rate_limit_recovers_after_refill
+      cross_ref_nfrs: [NFR-10]
+    - tc_id: TC-FR05-05
+      fr: FR-05
+      ac: AC-5.3
+      layer: integration
+      test_function: test_fr05_bucket_state_shared_across_workers_via_database
+    - tc_id: TC-FR05-06
+      fr: FR-05
+      ac: AC-5.3
+      layer: unit
+      test_function: test_fr05_bucket_update_single_transaction_with_row_lock
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR05-07
+      fr: FR-05
+      ac: AC-5.4
+      layer: integration
+      test_function: test_fr05_health_endpoints_are_not_rate_limited
+      cross_ref_frs: [FR-09]
+    - tc_id: TC-FR06-01
+      fr: FR-06
+      ac: AC-6.1
+      layer: static
+      test_function: test_fr06_business_layer_holds_no_session
+      cross_ref_nfrs: [NFR-06]
+    - tc_id: TC-FR06-02
+      fr: FR-06
+      ac: AC-6.2
+      layer: integration
+      test_function: test_fr06_request_session_commits_on_success
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR06-03
+      fr: FR-06
+      ac: AC-6.2
+      layer: integration
+      test_function: test_fr06_request_session_rolls_back_on_exception
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR06-04
+      fr: FR-06
+      ac: AC-6.3
+      layer: static
+      test_function: test_fr06_no_string_built_sql_in_data_access
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR06-05
+      fr: FR-06
+      ac: AC-6.4
+      layer: integration
+      test_function: test_fr06_relationship_queries_eager_load_with_constant_statement_count
+      cross_ref_nfrs: [NFR-01]
+    - tc_id: TC-FR06-06
+      fr: FR-06
+      ac: AC-6.5
+      layer: unit
+      test_function: test_fr06_engine_uses_configured_pool_size_and_pre_ping
+    - tc_id: TC-FR06-07
+      fr: FR-06
+      ac: AC-6.6
+      layer: unit
+      test_function: test_fr06_db_url_config_default_and_env_override
+    - tc_id: TC-FR06-08
+      fr: FR-06
+      ac: AC-6.7
+      layer: static
+      test_function: test_fr06_single_orm_model_set_for_sqlite_and_postgresql
+    - tc_id: TC-FR06-09
+      fr: FR-06
+      ac: AC-6.8
+      layer: integration
+      test_function: test_fr06_seed_command_inserts_sample_tasks_and_no_api_keys
+    - tc_id: TC-FR07-01
+      fr: FR-07
+      ac: AC-7.1
+      layer: integration
+      test_function: test_fr07_three_revisions_each_have_working_downgrade
+    - tc_id: TC-FR07-02
+      fr: FR-07
+      ac: AC-7.2
+      layer: integration
+      test_function: test_fr07_v1_upgrade_creates_and_downgrade_drops_three_tables
+    - tc_id: TC-FR07-03
+      fr: FR-07
+      ac: AC-7.3
+      layer: integration
+      test_function: test_fr07_v2_adds_tags_task_tags_and_unique_name_index
+    - tc_id: TC-FR07-04
+      fr: FR-07
+      ac: AC-7.3
+      layer: integration
+      test_function: test_fr07_v2_downgrade_preserves_v1_data
+    - tc_id: TC-FR07-05
+      fr: FR-07
+      ac: AC-7.4
+      layer: integration
+      test_function: test_fr07_v3_upgrade_moves_result_json_into_task_results
+    - tc_id: TC-FR07-06
+      fr: FR-07
+      ac: AC-7.4
+      layer: integration
+      test_function: test_fr07_v3_downgrade_restores_result_json_without_data_loss
+    - tc_id: TC-FR07-07
+      fr: FR-07
+      ac: AC-7.5
+      layer: integration
+      test_function: test_fr07_upgrade_head_and_downgrade_base_leave_no_tables
+      cross_ref_nfrs: [NFR-10]
+    - tc_id: TC-FR07-08
+      fr: FR-07
+      ac: AC-7.6
+      layer: integration
+      test_function: test_fr07_roundtrip_downgrade_one_upgrade_head_preserves_every_column
+      cross_ref_nfrs: [NFR-09]
+    - tc_id: TC-FR07-09
+      fr: FR-07
+      ac: AC-7.7
+      layer: static
+      test_function: test_fr07_downgrades_use_no_destructive_drop_table_shortcut
+    - tc_id: TC-FR07-10
+      fr: FR-07
+      ac: AC-7.8
+      layer: unit
+      test_function: test_fr07_migrations_offline_sql_matches_expected_statements
+    - tc_id: TC-FR07-11
+      fr: FR-07
+      ac: AC-7.9
+      layer: integration
+      test_function: test_fr07_schema_columns_match_spec_tables
+    - tc_id: TC-FR07-12
+      fr: FR-07
+      ac: AC-7.10
+      layer: integration
+      test_function: test_fr07_migrate_command_upgrades_database_to_head
+    - tc_id: TC-FR08-01
+      fr: FR-08
+      ac: AC-8.1
+      layer: unit
+      test_function: test_fr08_background_runs_managed_by_taskgroup
+    - tc_id: TC-FR08-02
+      fr: FR-08
+      ac: AC-8.2
+      layer: integration
+      test_function: test_fr08_shutdown_drains_in_flight_tasks
+      cross_ref_nfrs: [NFR-10]
+    - tc_id: TC-FR08-03
+      fr: FR-08
+      ac: AC-8.2
+      layer: integration
+      test_function: test_fr08_drain_timeout_marks_task_interrupted
+      cross_ref_nfrs: [NFR-10]
+    - tc_id: TC-FR08-04
+      fr: FR-08
+      ac: AC-8.2
+      layer: unit
+      test_function: test_fr08_drain_timeout_config_default_30
+    - tc_id: TC-FR08-05
+      fr: FR-08
+      ac: AC-8.3
+      layer: integration
+      test_function: test_fr08_concurrency_capped_and_excess_runs_queue
+    - tc_id: TC-FR08-06
+      fr: FR-08
+      ac: AC-8.3
+      layer: unit
+      test_function: test_fr08_max_concurrent_config_default_8
+    - tc_id: TC-FR08-07
+      fr: FR-08
+      ac: AC-8.4
+      layer: integration
+      test_function: test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR08-08
+      fr: FR-08
+      ac: AC-8.5
+      layer: unit
+      test_function: test_fr08_cancelled_error_propagates_from_runner
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR09-01
+      fr: FR-09
+      ac: AC-9.1
+      layer: integration
+      test_function: test_fr09_healthz_returns_200_status_ok
+    - tc_id: TC-FR09-02
+      fr: FR-09
+      ac: AC-9.2
+      layer: integration
+      test_function: test_fr09_readyz_returns_200_when_db_up_and_at_head
+    - tc_id: TC-FR09-03
+      fr: FR-09
+      ac: AC-9.3
+      layer: integration
+      test_function: test_fr09_readyz_returns_503_naming_db_unavailable
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-FR09-04
+      fr: FR-09
+      ac: AC-9.4
+      layer: integration
+      test_function: test_fr09_readyz_returns_503_naming_migration_behind_head
+    - tc_id: TC-FR09-05
+      fr: FR-09
+      ac: AC-9.5
+      layer: integration
+      test_function: test_fr09_metrics_reports_task_counts_latency_p50_p95_p99_and_rejections
+    - tc_id: TC-FR09-06
+      fr: FR-09
+      ac: AC-9.5
+      layer: integration
+      test_function: test_fr09_metrics_requires_admin_scope
+      cross_ref_frs: [FR-04]
+    - tc_id: TC-FR09-07
+      fr: FR-09
+      ac: AC-9.6
+      layer: e2e
+      test_function: test_fr09_uvicorn_starts_app_on_configured_host_and_port
+    - tc_id: TC-FR09-08
+      fr: FR-09
+      ac: AC-9.6
+      layer: unit
+      test_function: test_fr09_host_port_config_defaults
+    - tc_id: TC-FR09-09
+      fr: FR-09
+      ac: AC-9.7
+      layer: unit
+      test_function: test_fr09_log_level_and_format_accept_listed_values_with_defaults
+    - tc_id: TC-FR09-10
+      fr: FR-09
+      ac: AC-9.8
+      layer: integration
+      test_function: test_fr09_healthcheck_command_reports_service_health
+    - tc_id: TC-FR10-01
+      fr: FR-10
+      ac: AC-10.1
+      layer: integration
+      test_function: test_fr10_all_non_2xx_responses_are_problem_json
+    - tc_id: TC-FR10-02
+      fr: FR-10
+      ac: AC-10.2
+      layer: integration
+      test_function: test_fr10_problem_body_has_all_required_fields
+    - tc_id: TC-FR10-03
+      fr: FR-10
+      ac: AC-10.3
+      layer: integration
+      test_function: test_fr10_internal_error_detail_leaks_no_sql_trace_path_or_schema
+      cross_ref_nfrs: [NFR-02]
+    - tc_id: TC-FR10-04
+      fr: FR-10
+      ac: AC-10.4
+      layer: integration
+      test_function: test_fr10_correlation_id_matches_header_body_and_log
+    - tc_id: TC-FR10-05
+      fr: FR-10
+      ac: AC-10.5
+      layer: integration
+      test_function: test_fr10_status_to_type_uri_mapping_matches_table
+    - tc_id: TC-FR10-06
+      fr: FR-10
+      ac: AC-10.6
+      layer: unit
+      test_function: test_fr10_cancelled_error_is_not_converted_to_500
+      cross_ref_nfrs: [NFR-03]
+    - tc_id: TC-N01-01
+      nfr: NFR-01
+      ac: AC-N1.1
+      layer: integration
+      test_function: test_nfr01_get_task_p95_under_30ms_with_10000_rows
+      cross_ref_frs: [FR-01]
+    - tc_id: TC-N01-02
+      nfr: NFR-01
+      ac: AC-N1.2
+      layer: integration
+      test_function: test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows
+      cross_ref_frs: [FR-01]
+    - tc_id: TC-N01-03
+      nfr: NFR-01
+      ac: AC-N1.3
+      layer: integration
+      test_function: test_nfr01_list_sql_statement_count_constant_across_row_counts
+      cross_ref_frs: [FR-06]
+    - tc_id: TC-N01-04
+      nfr: NFR-01
+      ac: AC-N1.4
+      layer: static
+      test_function: test_nfr01_latency_tests_measure_with_pytest_benchmark
     - tc_id: TC-N02-01
       nfr: NFR-02
       ac: AC-N2.1
       layer: static
-      test_function: test_security_example  # EXAMPLE — replace
+      test_function: test_nfr02_no_shell_eval_exec
+      cross_ref_frs: [FR-02]
+    - tc_id: TC-N02-02
+      nfr: NFR-02
+      ac: AC-N2.2
+      layer: static
+      test_function: test_nfr02_no_sql_built_by_fstring_percent_or_plus
+      cross_ref_frs: [FR-06]
+    - tc_id: TC-N02-03
+      nfr: NFR-02
+      ac: AC-N2.3
+      layer: unit
+      test_function: test_nfr02_api_key_hashed_and_compared_in_constant_time
+      cross_ref_frs: [FR-03]
+    - tc_id: TC-N02-04
+      nfr: NFR-02
+      ac: AC-N2.4
+      layer: integration
+      test_function: test_nfr02_forbidden_response_does_not_reveal_resource_existence
+      cross_ref_frs: [FR-04]
+    - tc_id: TC-N02-05
+      nfr: NFR-02
+      ac: AC-N2.5
+      layer: integration
+      test_function: test_nfr02_error_bodies_contain_no_trace_sql_or_path
+      cross_ref_frs: [FR-10]
+    - tc_id: TC-N02-06
+      nfr: NFR-02
+      ac: AC-N2.6
+      layer: integration
+      test_function: test_nfr02_cors_rejects_all_origins_by_default
+    - tc_id: TC-N02-07
+      nfr: NFR-02
+      ac: AC-N2.6
+      layer: integration
+      test_function: test_nfr02_cors_allows_only_listed_origins
+    - tc_id: TC-N02-08
+      nfr: NFR-02
+      ac: AC-N2.7
+      layer: static
+      test_function: test_nfr02_bandit_reports_no_high_or_medium
+    - tc_id: TC-N03-01
+      nfr: NFR-03
+      ac: AC-N3.1
+      layer: integration
+      test_function: test_nfr03_transaction_commits_or_rolls_back_per_request
+      cross_ref_frs: [FR-06]
+    - tc_id: TC-N03-02
+      nfr: NFR-03
+      ac: AC-N3.2
+      layer: static
+      test_function: test_nfr03_no_bare_except_or_except_exception_pass
+    - tc_id: TC-N03-03
+      nfr: NFR-03
+      ac: AC-N3.3
+      layer: unit
+      test_function: test_nfr03_cancelled_error_is_always_reraised
+      cross_ref_frs: [FR-08]
+    - tc_id: TC-N03-04
+      nfr: NFR-03
+      ac: AC-N3.4
+      layer: integration
+      test_function: test_nfr03_db_connection_failure_returns_503_without_endless_retry
+      cross_ref_frs: [FR-09]
+    - tc_id: TC-N03-05
+      nfr: NFR-03
+      ac: AC-N3.5
+      layer: integration
+      test_function: test_nfr03_task_timeout_leaves_no_orphan_process
+      cross_ref_frs: [FR-08]
+    - tc_id: TC-N03-06
+      nfr: NFR-03
+      ac: AC-N3.6
+      layer: integration
+      test_function: test_nfr03_failed_migration_rolls_back_to_previous_revision
+      cross_ref_frs: [FR-07]
+    - tc_id: TC-N04-01
+      nfr: NFR-04
+      ac: AC-N4.1
+      layer: unit
+      test_function: test_nfr04_redacts_whole_line_for_each_secret_pattern
+    - tc_id: TC-N04-02
+      nfr: NFR-04
+      ac: AC-N4.1
+      layer: integration
+      test_function: test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies
+      cross_ref_frs: [FR-02]
+    - tc_id: TC-N04-03
+      nfr: NFR-04
+      ac: AC-N4.2
+      layer: integration
+      test_function: test_nfr04_db_url_absent_from_logs_errors_and_metrics
+      cross_ref_frs: [FR-09]
+    - tc_id: TC-N04-04
+      nfr: NFR-04
+      ac: AC-N4.3
+      layer: integration
+      test_function: test_nfr04_api_key_plaintext_never_persisted
+      cross_ref_frs: [FR-03]
+    - tc_id: TC-N05-01
+      nfr: NFR-05
+      ac: AC-N5.1
+      layer: static
+      test_function: test_nfr05_public_symbols_have_docstrings_with_requirement_refs
+    - tc_id: TC-N05-02
+      nfr: NFR-05
+      ac: AC-N5.2
+      layer: integration
+      test_function: test_nfr05_openapi_every_endpoint_has_summary_and_description
+    - tc_id: TC-N06-01
+      nfr: NFR-06
+      ac: AC-N6.1
+      layer: static
+      test_function: test_nfr06_importlinter_declares_layers_and_independence_contracts
+    - tc_id: TC-N06-02
+      nfr: NFR-06
+      ac: AC-N6.2
+      layer: static
+      test_function: test_nfr06_importlinter_forbids_sqlalchemy_outside_repository
+    - tc_id: TC-N06-03
+      nfr: NFR-06
+      ac: AC-N6.3
+      layer: static
+      test_function: test_nfr06_lint_imports_exits_zero
+    - tc_id: TC-N06-04
+      nfr: NFR-06
+      ac: AC-N6.3
+      layer: static
+      test_function: test_nfr06_lint_imports_rejects_sqlalchemy_import_in_service_or_api
+    - tc_id: TC-N06-05
+      nfr: NFR-06
+      ac: AC-N6.4
+      layer: static
+      test_function: test_nfr06_importlinter_has_no_wildcard_ignore_or_downgraded_contract
+    - tc_id: TC-N06-06
+      nfr: NFR-06
+      ac: AC-N6.5
+      layer: static
+      test_function: test_nfr06_crg_cohesion_healthy_left_at_default
+    - tc_id: TC-N07-01
+      nfr: NFR-07
+      ac: AC-N7.1
+      layer: static
+      test_function: test_nfr07_requirements_pinned_and_lock_covers_transitive
+    - tc_id: TC-N07-02
+      nfr: NFR-07
+      ac: AC-N7.2
+      layer: static
+      test_function: test_nfr07_every_dependency_license_is_in_allowlist
+    - tc_id: TC-N07-03
+      nfr: NFR-07
+      ac: AC-N7.3
+      layer: static
+      test_function: test_nfr07_runtime_dependency_licenses
+    - tc_id: TC-N07-04
+      nfr: NFR-07
+      ac: AC-N7.4
+      layer: static
+      test_function: test_nfr07_sbom_lists_name_version_license_and_relation
+    - tc_id: TC-N07-05
+      nfr: NFR-07
+      ac: AC-N7.5
+      layer: static
+      test_function: test_nfr07_requirements_dev_declares_required_tools
+    - tc_id: TC-N08-01
+      nfr: NFR-08
+      ac: AC-N8.1
+      layer: static
+      test_function: test_nfr08_harness_config_enables_mutation_testing
+    - tc_id: TC-N08-02
+      nfr: NFR-08
+      ac: AC-N8.2
+      layer: e2e
+      verified_by: harness mutation_testing dimension (mutmut run)
+    - tc_id: TC-N08-03
+      nfr: NFR-08
+      ac: AC-N8.3
+      layer: static
+      test_function: test_nfr08_mutation_scope_limited_to_service_and_repository_with_reason
     - tc_id: TC-N09-01
       nfr: NFR-09
       ac: AC-N9.1
-      layer: integration
-      test_function: test_deployment_example  # EXAMPLE — replace
+      layer: static
+      test_function: test_nfr09_no_skip_skipif_xfail_in_test_sources
+    - tc_id: TC-N09-02
+      nfr: NFR-09
+      ac: AC-N9.2
+      layer: e2e
+      verified_by: harness suite run zero-skip check (phase_truth_verifier)
+    - tc_id: TC-N09-03
+      nfr: NFR-09
+      ac: AC-N9.3
+      layer: static
+      test_function: test_nfr09_every_test_function_has_an_assert
+    - tc_id: TC-N09-04
+      nfr: NFR-09
+      ac: AC-N9.4
+      layer: static
+      test_function: test_nfr09_no_test_exclusion_via_ignore_deselect_or_testpaths
+    - tc_id: TC-N09-05
+      nfr: NFR-09
+      ac: AC-N9.5
+      layer: static
+      test_function: test_nfr09_migration_tests_use_sqlite_file_not_in_memory
+      cross_ref_frs: [FR-07]
+    - tc_id: TC-N09-06
+      nfr: NFR-09
+      ac: AC-N9.6
+      layer: e2e
+      verified_by: harness-rendered TRACEABILITY_MATRIX.md from live test results
+    - tc_id: TC-N09-07
+      nfr: NFR-09
+      ac: AC-N9.7
+      layer: static
+      test_function: test_nfr09_high_risk_modules_each_have_dedicated_tests
+    - tc_id: TC-N10-01
+      nfr: NFR-10
+      ac: AC-N10.1
+      layer: e2e
+      verified_by: harness integration_coverage dimension (pytest-cov on the integration suite)
+    - tc_id: TC-N10-02
+      nfr: NFR-10
+      ac: AC-N10.2
+      layer: static
+      test_function: test_nfr10_integration_tests_drive_app_via_asgitransport
+    - tc_id: TC-N10-03
+      nfr: NFR-10
+      ac: AC-N10.3
+      layer: static
+      test_function: test_nfr10_integration_suite_covers_required_scenarios
+    - tc_id: TC-N10-04
+      nfr: NFR-10
+      ac: AC-N10.4
+      layer: e2e
+      verified_by: harness test_coverage dimension (pytest-cov over the whole suite)
+    - tc_id: TC-N11-01
+      nfr: NFR-11
+      ac: AC-N11.1
+      layer: static
+      test_function: test_nfr11_project_maintainability_index_at_least_80
+    - tc_id: TC-N11-02
+      nfr: NFR-11
+      ac: AC-N11.2
+      layer: static
+      test_function: test_nfr11_function_cyclomatic_complexity_at_most_10
+    - tc_id: TC-N11-03
+      nfr: NFR-11
+      ac: AC-N11.3
+      layer: static
+      test_function: test_nfr11_file_line_and_directory_file_limits
+    - tc_id: TC-N11-04
+      nfr: NFR-11
+      ac: AC-N11.4
+      layer: static
+      test_function: test_nfr11_api_handlers_at_most_40_lines
+    - tc_id: TC-N12-01
+      nfr: NFR-12
+      ac: AC-N12.1
+      layer: static
+      test_function: test_nfr12_makefile_verify_system_chains_required_steps
+    - tc_id: TC-N12-02
+      nfr: NFR-12
+      ac: AC-N12.2
+      layer: e2e
+      verified_by: harness execute_verification_target dimension (make verify-system)
+    - tc_id: TC-N12-03
+      nfr: NFR-12
+      ac: AC-N12.3
+      layer: static
+      test_function: test_nfr12_env_example_declares_twelve_commented_taskq_variables
   coverage_summary:
-    total_test_cases: 4
+    total_test_cases: 157
     by_fr:
-      FR-01: {tc_count: 2}
-      NFR-02: {tc_count: 1}
-      NFR-09: {tc_count: 1}
+      FR-01: {tc_count: 23}
+      FR-02: {tc_count: 13}
+      FR-03: {tc_count: 7}
+      FR-04: {tc_count: 6}
+      FR-05: {tc_count: 7}
+      FR-06: {tc_count: 9}
+      FR-07: {tc_count: 12}
+      FR-08: {tc_count: 8}
+      FR-09: {tc_count: 10}
+      FR-10: {tc_count: 6}
+      NFR-01: {tc_count: 4}
+      NFR-02: {tc_count: 8}
+      NFR-03: {tc_count: 6}
+      NFR-04: {tc_count: 4}
+      NFR-05: {tc_count: 2}
+      NFR-06: {tc_count: 6}
+      NFR-07: {tc_count: 5}
+      NFR-08: {tc_count: 3}
+      NFR-09: {tc_count: 7}
+      NFR-10: {tc_count: 4}
+      NFR-11: {tc_count: 4}
+      NFR-12: {tc_count: 3}
     by_layer:
-      integration: {count: 2}
-      unit: {count: 1}
-      static: {count: 1}
+      unit: {count: 29}
+      static: {count: 36}
+      integration: {count: 85}
+      e2e: {count: 7}
 
-# ── fr_tests / cross_cutting ──────────────────────────────────────────────
-# The name-only view, read by spec_coverage._flatten_test_names (P1 Naming
-# Authority) and required by the P1→P2 handoff validator. Every name here
-# must also appear as a `tests:` entry above; these lists carry no layer, so
-# they cannot answer which NFR tests are unit or static.
 fr_tests:
   FR-01:
     unit:
-      - test_fr01_example_unit  # EXAMPLE — replace
+      - test_fr01_task_create_model_accepts_command_and_optional_name_and_no_tags
+      - test_fr01_rejects_empty_command
+      - test_fr01_command_length_boundary_1000_accepted_1001_rejected
+      - test_fr01_rejects_nul_character_in_command
+      - test_fr01_rejects_command_not_utf8_encodable
+      - test_fr01_rejects_each_injection_blacklist_character
+      - test_fr01_accepts_newline_in_command
     integration:
-      - test_fr01_example_integration  # EXAMPLE — replace
+      - test_fr01_post_task_valid_write_key_returns_201_with_id
+      - test_fr01_get_task_returns_all_fields_without_tags
+      - test_fr01_list_tasks_filters_by_status
+      - test_fr01_list_tasks_returns_newest_first
+      - test_fr01_list_tasks_items_carry_no_tags
+      - test_fr01_delete_task_removes_task_and_results_returns_204_empty
+      - test_fr01_delete_task_failure_rolls_back_task_and_results
+      - test_fr01_invalid_body_returns_422_problem_json
+      - test_fr01_duplicate_name_returns_409
+      - test_fr01_omitted_name_is_not_subject_to_uniqueness
+      - test_fr01_unknown_task_id_returns_404_problem_json
+      - test_fr01_cursor_pagination_walks_all_tasks_without_duplicates_or_gaps
+      - test_fr01_cursor_pagination_issues_no_sql_offset
+      - test_fr01_list_default_limit_is_50
+      - test_fr01_list_limit_200_accepted_201_returns_422
+      - test_fr01_delete_running_task_returns_409_and_keeps_task
+  FR-02:
+    unit:
+      - test_fr02_runner_uses_create_subprocess_exec_with_shlex_split
+      - test_fr02_task_timeout_config_default_and_env_override
+      - test_fr02_output_tails_keep_last_2000_characters
+    integration:
+      - test_fr02_run_returns_202_with_run_id
+      - test_fr02_rerun_accepted_from_any_non_running_status
+      - test_fr02_run_on_running_task_returns_409
+      - test_fr02_runner_applies_configured_task_timeout
+      - test_fr02_state_pending_running_done_on_exit_zero
+      - test_fr02_state_failed_on_nonzero_exit
+      - test_fr02_state_timeout_on_deadline_exceeded
+      - test_fr02_run_result_persisted_with_all_result_columns
+      - test_fr02_list_runs_returns_history_newest_first
+      - test_fr02_timed_out_task_reads_as_200_with_status_timeout
+  FR-03:
+    unit:
+      - test_fr03_key_comparison_uses_hmac_compare_digest
+    integration:
+      - test_fr03_missing_api_key_returns_401_problem_json
+      - test_fr03_invalid_api_key_returns_401_problem_json
+      - test_fr03_key_stored_as_sha256_64_hex_without_plaintext
+      - test_fr03_key_create_cli_prints_plaintext_once_with_scope
+      - test_fr03_revoked_key_returns_401
+      - test_fr03_healthz_and_readyz_require_no_api_key
+  FR-04:
+    unit:
+      - test_fr04_scope_hierarchy_read_write_admin_inclusion
+      - test_fr04_every_v1_route_uses_the_same_auth_dependency
+    integration:
+      - test_fr04_each_endpoint_enforces_its_required_scope
+      - test_fr04_insufficient_scope_returns_403_problem_json
+      - test_fr04_forbidden_body_identical_for_existing_and_unknown_resource
+      - test_fr04_authorization_decided_before_resource_query
+  FR-05:
+    unit:
+      - test_fr05_rate_limit_config_defaults_burst_20_rate_5
+      - test_fr05_token_bucket_refills_at_rate_and_caps_at_burst
+      - test_fr05_bucket_update_single_transaction_with_row_lock
+    integration:
+      - test_fr05_over_limit_returns_429_problem_json_with_retry_after
+      - test_fr05_rate_limit_recovers_after_refill
+      - test_fr05_bucket_state_shared_across_workers_via_database
+      - test_fr05_health_endpoints_are_not_rate_limited
+  FR-06:
+    unit:
+      - test_fr06_engine_uses_configured_pool_size_and_pre_ping
+      - test_fr06_db_url_config_default_and_env_override
+    static:
+      - test_fr06_business_layer_holds_no_session
+      - test_fr06_no_string_built_sql_in_data_access
+      - test_fr06_single_orm_model_set_for_sqlite_and_postgresql
+    integration:
+      - test_fr06_request_session_commits_on_success
+      - test_fr06_request_session_rolls_back_on_exception
+      - test_fr06_relationship_queries_eager_load_with_constant_statement_count
+      - test_fr06_seed_command_inserts_sample_tasks_and_no_api_keys
+  FR-07:
+    unit:
+      - test_fr07_migrations_offline_sql_matches_expected_statements
+    static:
+      - test_fr07_downgrades_use_no_destructive_drop_table_shortcut
+    integration:
+      - test_fr07_three_revisions_each_have_working_downgrade
+      - test_fr07_v1_upgrade_creates_and_downgrade_drops_three_tables
+      - test_fr07_v2_adds_tags_task_tags_and_unique_name_index
+      - test_fr07_v2_downgrade_preserves_v1_data
+      - test_fr07_v3_upgrade_moves_result_json_into_task_results
+      - test_fr07_v3_downgrade_restores_result_json_without_data_loss
+      - test_fr07_upgrade_head_and_downgrade_base_leave_no_tables
+      - test_fr07_roundtrip_downgrade_one_upgrade_head_preserves_every_column
+      - test_fr07_schema_columns_match_spec_tables
+      - test_fr07_migrate_command_upgrades_database_to_head
+  FR-08:
+    unit:
+      - test_fr08_background_runs_managed_by_taskgroup
+      - test_fr08_drain_timeout_config_default_30
+      - test_fr08_max_concurrent_config_default_8
+      - test_fr08_cancelled_error_propagates_from_runner
+    integration:
+      - test_fr08_shutdown_drains_in_flight_tasks
+      - test_fr08_drain_timeout_marks_task_interrupted
+      - test_fr08_concurrency_capped_and_excess_runs_queue
+      - test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan
+  FR-09:
+    unit:
+      - test_fr09_host_port_config_defaults
+      - test_fr09_log_level_and_format_accept_listed_values_with_defaults
+    integration:
+      - test_fr09_healthz_returns_200_status_ok
+      - test_fr09_readyz_returns_200_when_db_up_and_at_head
+      - test_fr09_readyz_returns_503_naming_db_unavailable
+      - test_fr09_readyz_returns_503_naming_migration_behind_head
+      - test_fr09_metrics_reports_task_counts_latency_p50_p95_p99_and_rejections
+      - test_fr09_metrics_requires_admin_scope
+      - test_fr09_healthcheck_command_reports_service_health
+    e2e:
+      - test_fr09_uvicorn_starts_app_on_configured_host_and_port
+  FR-10:
+    unit:
+      - test_fr10_cancelled_error_is_not_converted_to_500
+    integration:
+      - test_fr10_all_non_2xx_responses_are_problem_json
+      - test_fr10_problem_body_has_all_required_fields
+      - test_fr10_internal_error_detail_leaks_no_sql_trace_path_or_schema
+      - test_fr10_correlation_id_matches_header_body_and_log
+      - test_fr10_status_to_type_uri_mapping_matches_table
 
 cross_cutting:
+  performance:
+    - test_nfr01_get_task_p95_under_30ms_with_10000_rows
+    - test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows
+    - test_nfr01_list_sql_statement_count_constant_across_row_counts
+    - test_nfr01_latency_tests_measure_with_pytest_benchmark
   security:
-    - test_security_example  # EXAMPLE — replace
+    - test_nfr02_no_shell_eval_exec
+    - test_nfr02_no_sql_built_by_fstring_percent_or_plus
+    - test_nfr02_api_key_hashed_and_compared_in_constant_time
+    - test_nfr02_forbidden_response_does_not_reveal_resource_existence
+    - test_nfr02_error_bodies_contain_no_trace_sql_or_path
+    - test_nfr02_cors_rejects_all_origins_by_default
+    - test_nfr02_cors_allows_only_listed_origins
+    - test_nfr02_bandit_reports_no_high_or_medium
+  error_handling:
+    - test_nfr03_transaction_commits_or_rolls_back_per_request
+    - test_nfr03_no_bare_except_or_except_exception_pass
+    - test_nfr03_cancelled_error_is_always_reraised
+    - test_nfr03_db_connection_failure_returns_503_without_endless_retry
+    - test_nfr03_task_timeout_leaves_no_orphan_process
+    - test_nfr03_failed_migration_rolls_back_to_previous_revision
+  redaction:
+    - test_nfr04_redacts_whole_line_for_each_secret_pattern
+    - test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies
+    - test_nfr04_db_url_absent_from_logs_errors_and_metrics
+    - test_nfr04_api_key_plaintext_never_persisted
+  documentation:
+    - test_nfr05_public_symbols_have_docstrings_with_requirement_refs
+    - test_nfr05_openapi_every_endpoint_has_summary_and_description
+  architecture_constraints:
+    - test_nfr06_importlinter_declares_layers_and_independence_contracts
+    - test_nfr06_importlinter_forbids_sqlalchemy_outside_repository
+    - test_nfr06_lint_imports_exits_zero
+    - test_nfr06_lint_imports_rejects_sqlalchemy_import_in_service_or_api
+    - test_nfr06_importlinter_has_no_wildcard_ignore_or_downgraded_contract
+    - test_nfr06_crg_cohesion_healthy_left_at_default
+  license_compliance:
+    - test_nfr07_requirements_pinned_and_lock_covers_transitive
+    - test_nfr07_every_dependency_license_is_in_allowlist
+    - test_nfr07_runtime_dependency_licenses
+    - test_nfr07_sbom_lists_name_version_license_and_relation
+    - test_nfr07_requirements_dev_declares_required_tools
+  mutation_testing:
+    - test_nfr08_harness_config_enables_mutation_testing
+    - test_nfr08_mutation_scope_limited_to_service_and_repository_with_reason
+  test_assertion_quality:
+    - test_nfr09_no_skip_skipif_xfail_in_test_sources
+    - test_nfr09_every_test_function_has_an_assert
+    - test_nfr09_no_test_exclusion_via_ignore_deselect_or_testpaths
+    - test_nfr09_migration_tests_use_sqlite_file_not_in_memory
+    - test_nfr09_high_risk_modules_each_have_dedicated_tests
+  integration_coverage:
+    - test_nfr10_integration_tests_drive_app_via_asgitransport
+    - test_nfr10_integration_suite_covers_required_scenarios
+  readability:
+    - test_nfr11_project_maintainability_index_at_least_80
+    - test_nfr11_function_cyclomatic_complexity_at_most_10
+    - test_nfr11_file_line_and_directory_file_limits
+    - test_nfr11_api_handlers_at_most_40_lines
   deployment:
-    - test_deployment_example  # EXAMPLE — replace
+    - test_nfr12_makefile_verify_system_chains_required_steps
+    - test_nfr12_env_example_declares_twelve_commented_taskq_variables

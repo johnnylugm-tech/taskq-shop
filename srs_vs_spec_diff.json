@@ -1,0 +1,381 @@
+{
+  "deliverable": "/Users/johnny/projects/taskq-shop/01-requirements/SRS.md",
+  "canonical": "/Users/johnny/projects/taskq-shop/SPEC.md",
+  "mode": "srs_vs_spec",
+  "spec_present": true,
+  "summary": {
+    "total_ac": 22,
+    "total_acceptance_criteria": 131,
+    "canonical_units": 2,
+    "canonical_unit_max_chars": 7461,
+    "verdict_counts": {
+      "transcribed": 0,
+      "overlaps_canonical": 6,
+      "cites_canonical": 13,
+      "unmatched_and_uncited": 3
+    },
+    "citation_counts": {
+      "cited": 14,
+      "resolves": 1,
+      "does_not_resolve": 0
+    },
+    "over_spec_threshold": 0.7,
+    "high_score_count": 1
+  },
+  "fr_coverage": {
+    "in_spec_only": [],
+    "in_srs_only": [],
+    "in_both": [
+      "FR-01",
+      "FR-02",
+      "FR-03",
+      "FR-04",
+      "FR-05",
+      "FR-06",
+      "FR-07",
+      "FR-08",
+      "FR-09",
+      "FR-10"
+    ]
+  },
+  "config_keys": {
+    "declared": [
+      "TASKQ_CORS_ORIGINS",
+      "TASKQ_DB_POOL_SIZE",
+      "TASKQ_DB_URL",
+      "TASKQ_DRAIN_TIMEOUT",
+      "TASKQ_HOST",
+      "TASKQ_LOG_FORMAT",
+      "TASKQ_LOG_LEVEL",
+      "TASKQ_MAX_CONCURRENT",
+      "TASKQ_PORT",
+      "TASKQ_RATE_BURST",
+      "TASKQ_RATE_PER_SEC",
+      "TASKQ_TASK_TIMEOUT"
+    ],
+    "absent_from_srs": []
+  },
+  "machine_block_parity": [],
+  "unowned_values": {
+    "taskq-api — 規格文件(單一事實來源)": [
+      "taskq-api",
+      "canonical_spec"
+    ],
+    "0. 文件元資料": [
+      "taskq-plus"
+    ],
+    "本輪設計意圖(相對第 1 輪新增什麼)": [
+      "httpx.ASGITransport"
+    ],
+    "4. 非功能需求(Non-Functional Requirements)": [
+      "harness/toolchains/registry.py::DIMENSION_TOOLS[\"python\"]"
+    ],
+    "8. 驗收標準": [
+      "GET /v1/tasks/{unknown}",
+      "mutmut run",
+      "mutmut results"
+    ],
+    "9. 風險矩陣": [
+      "await wait()"
+    ],
+    "10. framework 對齊": [
+      "linting",
+      "type_safety",
+      "architecture",
+      "secrets_scanning",
+      "ast-error-handling",
+      "ast-assertions"
+    ],
+    "11. 監控門檻(Quality Gates 對齊)": [
+      "pytest -q"
+    ]
+  },
+  "per_ac": [
+    {
+      "label": "FR-01",
+      "fr_id": "FR-01",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.626,
+        "best_match_ratio": 0.374,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:88 — FR-01 bullets and table quoted; the added behaviour is the stakeholder answers FR-01-deferred to FR-01-deferred-6 of §7",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-02",
+      "fr_id": "FR-02",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.732,
+        "best_match_ratio": 0.268,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:97 — FR-02 bullets quoted; the added behaviour is the stakeholder answers FR-02-deferred and FR-02-deferred-2 of §7",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-03",
+      "fr_id": "FR-03",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.421,
+        "best_match_ratio": 0.579,
+        "derived_present": false,
+        "verdict": "overlaps_canonical",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-04",
+      "fr_id": "FR-04",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.625,
+        "best_match_ratio": 0.375,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md §9 R4 — the mitigation column fixes the ordering of the authorization decision relative to the resource lookup.",
+        "citation_resolves": true
+      }
+    },
+    {
+      "label": "FR-05",
+      "fr_id": "FR-05",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.515,
+        "best_match_ratio": 0.485,
+        "derived_present": false,
+        "verdict": "overlaps_canonical",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-06",
+      "fr_id": "FR-06",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.591,
+        "best_match_ratio": 0.409,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:122 — FR-06 bullets quoted; AC-6.6 to AC-6.8 collect the values of §5.1, §2 and §1 that belong to persistence",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-07",
+      "fr_id": "FR-07",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.667,
+        "best_match_ratio": 0.333,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:136 — FR-07 table quoted; the three-table v1 is the stakeholder answer FR-07-deferred of §7",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-08",
+      "fr_id": "FR-08",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.462,
+        "best_match_ratio": 0.538,
+        "derived_present": false,
+        "verdict": "overlaps_canonical",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-09",
+      "fr_id": "FR-09",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.644,
+        "best_match_ratio": 0.356,
+        "derived_present": false,
+        "verdict": "unmatched_and_uncited",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "FR-10",
+      "fr_id": "FR-10",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.584,
+        "best_match_ratio": 0.416,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:341 — the only 409 row of §7 has `type` `/errors/conflict`; the two 409 cases decided in §7 of this SRS use it.",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-01",
+      "fr_id": "NFR-01",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.532,
+        "best_match_ratio": 0.468,
+        "derived_present": true,
+        "verdict": "overlaps_canonical",
+        "citation": "DERIVED: SPEC.md:177 — NFR-01 bullets quoted; the coverage note records the scope of the harness dimension",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-02",
+      "fr_id": "NFR-02",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.608,
+        "best_match_ratio": 0.392,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:185 — NFR-02 bullets quoted; the added grep command is §8 #16 and the coverage note records the scope of the harness dimension",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-03",
+      "fr_id": "NFR-03",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.5,
+        "best_match_ratio": 0.5,
+        "derived_present": false,
+        "verdict": "overlaps_canonical",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-04",
+      "fr_id": "NFR-04",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.605,
+        "best_match_ratio": 0.395,
+        "derived_present": false,
+        "verdict": "unmatched_and_uncited",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-05",
+      "fr_id": "NFR-05",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.575,
+        "best_match_ratio": 0.425,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:214 — NFR-05 bullets quoted; the coverage notes record the scope of the harness dimension",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-06",
+      "fr_id": "NFR-06",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.593,
+        "best_match_ratio": 0.407,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:220 — NFR-06 bullets quoted; AC-N6.5 is the §10 CRG rule",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-07",
+      "fr_id": "NFR-07",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.609,
+        "best_match_ratio": 0.391,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:234 — NFR-07 bullets quoted; AC-N7.5 is the §5.3 requirements-dev.txt row",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-08",
+      "fr_id": "NFR-08",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.55,
+        "best_match_ratio": 0.45,
+        "derived_present": false,
+        "verdict": "overlaps_canonical",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-09",
+      "fr_id": "NFR-09",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.691,
+        "best_match_ratio": 0.309,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:249 — NFR-09 bullets quoted; AC-N9.7 is the §10 high-risk module rule",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-10",
+      "fr_id": "NFR-10",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.569,
+        "best_match_ratio": 0.431,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:259 — NFR-10 bullets quoted; AC-N10.4 is §8 #2",
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-11",
+      "fr_id": "NFR-11",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.645,
+        "best_match_ratio": 0.355,
+        "derived_present": false,
+        "verdict": "unmatched_and_uncited",
+        "citation": null,
+        "citation_resolves": null
+      }
+    },
+    {
+      "label": "NFR-12",
+      "fr_id": "NFR-12",
+      "unit": "requirement",
+      "score": {
+        "over_spec_score": 0.652,
+        "best_match_ratio": 0.348,
+        "derived_present": true,
+        "verdict": "cites_canonical",
+        "citation": "DERIVED: SPEC.md:273 — NFR-12 bullets quoted; AC-N12.3 is §8 #26 with the §5.1 variable names",
+        "citation_resolves": null
+      }
+    }
+  ]
+}
