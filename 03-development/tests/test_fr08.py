@@ -15,7 +15,9 @@ Names the specification leaves open, fixed here for the GREEN step:
 
 import asyncio
 import os
+import shlex
 import subprocess
+import sys
 import time
 
 import pytest
@@ -353,3 +355,78 @@ def test_fr08_cancelled_error_propagates_from_runner(
     result_child_alive = _exists(children.processes[1].pid)
     assert result_child_alive == False  # noqa: E712 - TEST_SPEC predicate FR-08-S05
     assert db.task_status(task_id) == "interrupted"
+
+
+# --- failures and edge cases of the runner modules --------------------------
+
+def test_fr08_worker_survives_run_that_cannot_be_recorded(db, launch, monkeypatch, caplog):
+    monkeypatch.setenv("TASKQ_MAX_CONCURRENT", "1")  # the next run needs the same worker
+    db.execute("CREATE TRIGGER injected_fault BEFORE INSERT ON task_results "
+               "BEGIN SELECT RAISE(ABORT, 'injected fault'); END")
+    api = launch()
+    broken_task = db.add_task(command="echo private-output")
+    broken_run = api.start_run(broken_task)
+
+    def reports():
+        return [record.getMessage() for record in caplog.records
+                if record.name == "taskq_api.service.runner"]
+
+    api.wait_until(reports)
+    (report,) = reports()
+    assert broken_run in report
+    # Database errors quote the statement and its values; none of that may be logged.
+    assert "private-output" not in caplog.text
+    assert "injected fault" not in caplog.text
+
+    db.execute("DROP TRIGGER injected_fault")
+    next_task = db.add_task(command="true")
+    api.wait_for_result(api.start_run(next_task))
+    assert db.task_status(next_task) == "done"
+    api.stop()
+    assert db.count("task_results", "task_id", broken_task) == 0
+    assert db.task_status(broken_task) == "interrupted"
+
+
+def test_fr08_timed_out_run_marks_task_timeout(db, launch, monkeypatch):
+    monkeypatch.setenv("TASKQ_TASK_TIMEOUT", "0.2")
+    api = launch()
+    task_id = db.add_task(command="sleep 30")
+    stored = api.wait_for_result(api.start_run(task_id))
+    assert stored["exit_code"] is None
+    assert db.task_status(task_id) == "timeout"
+
+
+def test_fr08_second_run_of_running_task_is_rejected(db, launch, children):
+    api = launch()
+    task_id = db.add_task(command="sleep 30")
+    api.start_run(task_id)
+    response = api.request("POST", f"/v1/tasks/{task_id}/run", "write")
+    assert response.status_code == 409
+    api.wait_until(lambda: children.processes)
+    assert len(children.processes) == 1
+
+
+def test_fr08_finished_run_is_listed(db, launch):
+    api = launch()
+    task_id = db.add_task(command="echo hi")
+    run_id = api.start_run(task_id)
+    api.wait_for_result(run_id)
+    response = api.request("GET", f"/v1/tasks/{task_id}/runs")
+    assert response.status_code == 200
+    (item,) = response.json()["items"]
+    assert (item["run_id"], item["exit_code"], item["stdout_tail"]) == (run_id, 0, "hi\n")
+
+
+@pytest.mark.parametrize("command", ["echo 'unbalanced", "/nonexistent/program"])
+def test_fr08_command_that_cannot_start_is_a_failed_run(command):
+    outcome = asyncio.run(run_command(command, 10.0))
+    assert outcome.exit_code == 127
+    assert outcome.stdout_tail == ""
+    assert outcome.stderr_tail == "The command could not be started."
+
+
+def test_fr08_overlong_output_line_is_redacted():
+    script = "print('x' * 70000); print('end')"
+    outcome = asyncio.run(run_command(shlex.join([sys.executable, "-c", script]), 10.0))
+    assert outcome.exit_code == 0
+    assert outcome.stdout_tail == "[REDACTED]\nend\n"
