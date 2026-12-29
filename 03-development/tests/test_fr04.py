@@ -89,7 +89,7 @@ def test_fr04_each_endpoint_enforces_its_required_scope(
     task_id = db.add_task()
     result_status_without_key = _call(api, route, task_id).status_code
     assert result_status_without_key == 401
-    if lower_scope:
+    if lower_scope in ("read", "write"):
         result_status_with_lower_scope = _call(api, route, task_id, lower_scope).status_code
         assert result_status_with_lower_scope == 403
     # The refused calls neither removed, started nor created a task.
