@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-01",
-  "overall_score": 99.13,
+  "fr_id": "FR-02",
+  "overall_score": 99.72,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798547339659\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.254\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798547591579\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.257\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,14 +27,14 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "          40      0   100%\n03-development/src/taskq_api/api/tasks.py             25      0   100%\n03-development/src/taskq_api/repository/tasks.py      44      6    86%   93-96, 103, 112-118, 125\n03-development/src/taskq_api/service/tasks.py         64      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                173      6    97%\n============================== 34 passed in 1.02s ==============================\n",
-      "tests_passed": 34,
+      "tool_evidence": "============================== 40 passed in 7.81s ==============================\nName                                                      Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/repository/results.py           15      2    87%   67-68\nTOTAL                                                       177      2    99%",
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "evidence_file": ".sessi-work/round_1/tools/test_coverage_report.txt",
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-01.txt",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-02.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-01",
+      "coverage_scope_fr": "FR-02",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -94,16 +94,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "25ee3c973272ee133613ff43d61b99b96ae116e33f509a0d02b2257b1bb27f08",
+      "sha256": "85a35513c4ffad73087ac3d827c830b6706e6b03c4b03db26d1ad07fc1955d81",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798547339659\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.254\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798547591579\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.257\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "0958b7f3c4da68a47967a2462144dbb7b6f43e7e95a3bc3f55f5e5b7a4d6b3ac",
-      "bytes": 489,
-      "head": "40      0   100%\n03-development/src/taskq_api/api/tasks.py             25      0   100%\n03-development/src/taskq_api/repository/tasks.py      44      6    86%   93-96, 103, 112-118, 125\n03-development/src/taskq_api/service/tasks.py         64      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                173      6    97%\n============================== 34 passed in 1.02s =============================="
+      "sha256": "0c7312fec0c7f36ce8fd726d8277eb6c6c78f23190c3e2e4cfd9825859ef896f",
+      "bytes": 332,
+      "head": "============================== 40 passed in 7.81s ==============================\nName                                                      Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/repository/results.py           15      2    87%   67-68\nTOTAL                                                       177      2    99%"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -113,7 +113,7 @@
       "head": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 71 files, 181 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke"
     }
   },
-  "composite_score": 99.13,
+  "composite_score": 99.72,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
