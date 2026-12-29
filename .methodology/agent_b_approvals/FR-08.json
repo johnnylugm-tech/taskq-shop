@@ -1,0 +1,71 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Each normative clause of SPEC.md:147-150 maps to an assertion that fails on violation. I ran 9 source mutations in a temporary copy: 8 were caught, 1 survived (see gaps); the unmodified suite passes 15/15. TaskGroup management: test_fr08.py:185, 187 and 189 (one group, fixed worker count, every child started by a group task). Graceful drain: :210 and :212 fail when the drain is removed. Drain limit and interrupted marking: :230 and :234, with :265 for queued runs. Concurrency cap: :286 fails with an extra worker. Queueing: :288. No unbounded coroutines: :187 (more runs than workers, task count stays at the worker count). Defaults match the SPEC.md:294-295 values: :243 and :298. wait_for mechanism: :341 fails when asyncio.timeout is used instead. Kill and reap: :335 fails without await process.wait(). No orphans: :337, and :332 fails when the process group is not killed. CancelledError propagation: :357 fails when run_command swallows it, :366 fails when the runner context swallows it.",
+  "citations": [
+    "SPEC.md:147",
+    "SPEC.md:148",
+    "SPEC.md:149",
+    "SPEC.md:150",
+    "SPEC.md:294",
+    "SPEC.md:295",
+    "03-development/tests/test_fr08.py:185",
+    "03-development/tests/test_fr08.py:187",
+    "03-development/tests/test_fr08.py:189",
+    "03-development/tests/test_fr08.py:210",
+    "03-development/tests/test_fr08.py:212",
+    "03-development/tests/test_fr08.py:230",
+    "03-development/tests/test_fr08.py:234",
+    "03-development/tests/test_fr08.py:243",
+    "03-development/tests/test_fr08.py:265",
+    "03-development/tests/test_fr08.py:286",
+    "03-development/tests/test_fr08.py:288",
+    "03-development/tests/test_fr08.py:298",
+    "03-development/tests/test_fr08.py:332",
+    "03-development/tests/test_fr08.py:335",
+    "03-development/tests/test_fr08.py:337",
+    "03-development/tests/test_fr08.py:341",
+    "03-development/tests/test_fr08.py:357",
+    "03-development/tests/test_fr08.py:366"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "03-development/tests/test_fr08.py:191",
+      "message": "Surviving mutation: changing `except Exception` to `except BaseException` in Runner._work (03-development/src/taskq_api/service/runner/__init__.py:98) leaves all 15 tests passing, so a CancelledError swallowed inside an individual worker is not detected. Line 191 checks only worker.done(). Not blocking: the current code does not swallow it, the worker.cancelling() loop check still ends the worker, and propagation out of run_command (:357) and out of the service lifespan (:366) is asserted. Asserting that a worker with a run in flight at shutdown ends as cancelled() would close the gap.",
+      "fr_id": "FR-08"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "4b7c4f5dbebe62dbdb102614cdf69e5e59d145494a0666680b505adfd4c1f025",
+    "declared_tests": [
+      "test_fr08_background_runs_managed_by_taskgroup",
+      "test_fr08_cancelled_error_propagates_from_runner",
+      "test_fr08_concurrency_capped_and_excess_runs_queue",
+      "test_fr08_drain_timeout_config_default_30",
+      "test_fr08_drain_timeout_marks_task_interrupted",
+      "test_fr08_max_concurrent_config_default_8",
+      "test_fr08_shutdown_drains_in_flight_tasks",
+      "test_fr08_shutdown_marks_queued_runs_interrupted",
+      "test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan"
+    ],
+    "assertion_digests": {
+      "test_fr08_background_runs_managed_by_taskgroup": "8fe1a44dccade6e83d2be169436dc2f77c41e433c89b7f22047f37ce4608a57c",
+      "test_fr08_cancelled_error_propagates_from_runner": "afdd626e0dfdc7376b09ac9c9084368ebe51b8c50b24cd186b58ff69d167fc4a",
+      "test_fr08_concurrency_capped_and_excess_runs_queue": "0afe1d9de3c560265423a5f1da65a08319bcc5cee5d7e418cc2a3e37fc2a47e8",
+      "test_fr08_drain_timeout_config_default_30": "1dcc2b0929c664fc2bbcad0a50fee3964e83c871206efbe1d859f9f77d94027f",
+      "test_fr08_drain_timeout_marks_task_interrupted": "6818fb0db97a1ad44246599932a1749d9fe2a76336ce58f1db4101d5d27d8516",
+      "test_fr08_max_concurrent_config_default_8": "409e82175da2bbeaf25b7d88d326f444cbbcb15c686686e2a6129f7614a71986",
+      "test_fr08_shutdown_drains_in_flight_tasks": "a7df1af3e8d81962549ab3523cb5b5f1e899e418c84022511ca1f6ff3c11285e",
+      "test_fr08_shutdown_marks_queued_runs_interrupted": "ba24b11ed32cd55b2df65d94feecea92da1cf816feefa7eb34c63d00adb45a00",
+      "test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan": "78c12762dded878e800b1ed3fd782efacc8a7534b1ff655edcf7ffd4df937ef1"
+    },
+    "test_files": [
+      "03-development/tests/test_fr08.py"
+    ]
+  }
+}
