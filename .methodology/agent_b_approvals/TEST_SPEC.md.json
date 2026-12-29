@@ -1,19 +1,21 @@
 {
   "fr": "TEST_SPEC.md",
   "review_status": "APPROVE",
-  "reason": "The previous gap is closed. TEST_SPEC.md:75 now requests page 1, follows next cursor to page 2 and counts only non-zero OFFSET values, and lines 115-116 assert a zero count and page sizes [50, 10]. All 10 FRs have rows with happy_path and validation coverage, and every FR and NFR section row is referenced by a sub-assertion. Summary counts match a recount: 177 FR rows, 19 NFR rows, 35 deferred rows, 2 smoke rows, 163 distinct names, and the by-type totals. NP-07, NP-13 and NP-15 are activated. Both readings of AC-9.6 are exercised (make run and bare uvicorn). check-test-spec-consistency reports 0 contradictions and its needs-review items are accepted; check-property-spec passes. As Agent B I confirm all four property dispositions as accepted: cursor round-trip, bucket bounds, v3 migration ",
+  "reason": "I read TEST_SPEC.md in full, SRS.md sections 3-4 and 7, and the relevant parts of SAD.md and ADR.md. All 10 FRs have happy-path and validation or negative coverage, with classification, active patterns, TRUE-form inputs and sub-assertions. Every case row in the FR and NFR sections is covered by at least one sub-assertion. A script found no SRS acceptance criterion left unreferenced. NP-13, NP-15 and NP-07 are activated with concrete cases. Unit and static NFR tests sit in the downstream table, and suite-level criteria are explicitly deferred. check-property-spec returns OK with 4 needs-review. check-test-spec-consistency returns 0 contradictions with 382 needs-review; I did not inspect all 382 individually. I confirm all four property dispositions (cursor round-trip, bucket bounds, v3 roun",
   "citations": [
-    "02-architecture/TEST_SPEC.md:75",
-    "02-architecture/TEST_SPEC.md:115",
-    "02-architecture/TEST_SPEC.md:116",
-    "02-architecture/TEST_SPEC.md:334",
-    "02-architecture/TEST_SPEC.md:256",
-    "02-architecture/TEST_SPEC.md:270",
-    "02-architecture/TEST_SPEC.md:688",
-    "02-architecture/TEST_SPEC.md:717",
-    "01-requirements/SRS.md:33",
-    "02-architecture/SAD.md:211",
-    "02-architecture/adr/ADR.md:255"
+    "02-architecture/TEST_SPEC.md:649",
+    "02-architecture/TEST_SPEC.md:650",
+    "02-architecture/TEST_SPEC.md:692",
+    "02-architecture/TEST_SPEC.md:759",
+    "02-architecture/TEST_SPEC.md:765",
+    "02-architecture/TEST_SPEC.md:768",
+    "02-architecture/TEST_SPEC.md:775",
+    "02-architecture/TEST_SPEC.md:476",
+    "02-architecture/TEST_SPEC.md:724",
+    "01-requirements/SRS.md:400",
+    "02-architecture/SAD.md:45",
+    "02-architecture/adr/ADR.md:299",
+    "02-architecture/adr/ADR.md:314"
   ],
   "docs_embedded": [
     "SRS.md",
@@ -27,27 +29,35 @@
     {
       "severity": "low",
       "evidence_type": "over_interpretation",
-      "canonical_ref": "02-architecture/TEST_SPEC.md:334",
-      "message": "FR-06 row 5 (relationship queries eager load) does not name the operation or relationship whose statements are counted, so a test that counts a query reading no relation would pass. Name it, for example GET /v1/tasks/{id}/runs or the repository call that loads task results, with small_rows and large_rows as the related row counts.",
-      "fr_id": "FR-06",
+      "canonical_ref": "02-architecture/TEST_SPEC.md:765",
+      "message": "The Summary counts are stale. The NFR integration sections have 21 case rows (3+5+5+7+1), not 19. There are 165 distinct test function names, not 163. The nfr_pattern count is 47, not 45. The likely cause is that NFR-04 rows 6 and 7 were added without updating the Summary. Update the three values.",
+      "fr_id": null,
       "category": "nit"
     },
     {
       "severity": "low",
       "evidence_type": "over_interpretation",
-      "canonical_ref": "02-architecture/TEST_SPEC.md:270",
-      "message": "FR-04-S07 names only correlation_id as removed before comparing the two 403 bodies, while row 18 (line 256) says correlation_id and instance. The two requests use different ids, so instance would differ if it carries the path. State in the predicate or a precondition that both fields are removed.",
-      "fr_id": "FR-04",
+      "canonical_ref": "02-architecture/TEST_SPEC.md:476",
+      "message": "The bare `uvicorn taskq_api.app:app` case binds the fixed default port 8000. If another process already holds the port, the test fails for environmental reasons. State a precondition that port 8000 is free, checked by the test before spawning, so the failure is diagnosable.",
+      "fr_id": "FR-09",
       "category": "nit"
     },
     {
       "severity": "low",
       "evidence_type": "over_interpretation",
-      "canonical_ref": "02-architecture/TEST_SPEC.md:717",
-      "message": "test_nfr07_every_dependency_license_is_in_allowlist says 'every dependency', but ADR-014 and SRS NFR-99 (b) scope the licence criterion to the runtime tree. This matters because line 688 adds hypothesis to requirements-dev.txt, and hypothesis is published under MPL-2.0 (from general knowledge; it is not installed in .venv, so not checked on disk). State that the row covers the runtime tree only.",
+      "canonical_ref": "02-architecture/TEST_SPEC.md:724",
+      "message": "Carried over from the ADR review: the runtime-tree licence test does not say which environment or package filter scopes `pip-licenses` to the runtime tree. ADR-014 notes that a mixed environment would report MPL-2.0 `certifi`. Name the environment, for example a clean venv built from requirements.lock.",
+      "fr_id": null,
+      "category": "nit"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "02-architecture/TEST_SPEC.md:694",
+      "message": "`hypothesis` is to be added to requirements-dev.txt, but ADR.md does not mention it. From general knowledge, not verified in this environment, it is MPL-2.0. It stays outside the licence criterion only because ADR-014 limits that criterion to the runtime tree. Keep it out of requirements.txt and requirements.lock.",
       "fr_id": null,
       "category": "nit"
     }
   ],
-  "reviewed_sha256": "e4f06af7a86e2c97e5f38b64bd99cca42f955389d200c933691987a4b298efdd"
+  "reviewed_sha256": "178515ed640c6f328cef0715a206b640c75851ade3883b90d4395d81008ea6e6"
 }

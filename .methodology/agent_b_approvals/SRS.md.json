@@ -30,5 +30,28 @@
       "category": "nit"
     }
   ],
-  "reviewed_sha256": "5e19e18328d2f5eb0d9e21de9d4d0f93cb930cfa3bccc62cea1d4ecb230f063c"
+  "reviewed_sha256": "0e0803d14813631636c0278d736b6ec90dc5247501249eb4ed35b349aee9fed2",
+  "change_reviews": [
+    {
+      "from": "5e19e18328d2f5eb0d9e21de9d4d0f93cb930cfa3bccc62cea1d4ecb230f063c",
+      "to": "0e0803d14813631636c0278d736b6ec90dc5247501249eb4ed35b349aee9fed2",
+      "reason": "The diff is layout only: DERIVED and coverage notes changed from dash sub-bullets to indented continuation lines, and the AC-4.4 DERIVED note moved from just above AC-4.4 to just below it. The note wording is unchanged, and no requirement, constraint, threat or high-risk module is dropped or weakened. The touched criteria still agree with SPEC.md (§9 R4 ordering, §7 409 type, NFR-01/05/06/10 clauses). No ADR amendments are listed.",
+      "citations": [
+        "01-requirements/SRS.md:75",
+        "01-requirements/SRS.md:76",
+        "01-requirements/SRS.md:163",
+        "01-requirements/SRS.md:164",
+        "01-requirements/SRS.md:181",
+        "01-requirements/SRS.md:238",
+        "01-requirements/SRS.md:240",
+        "01-requirements/SRS.md:253",
+        "01-requirements/SRS.md:311",
+        "01-requirements/SRS.md:313",
+        "01-requirements/SRS.md:299",
+        "SPEC.md:394",
+        "SPEC.md:341"
+      ],
+      "gaps": []
+    }
+  ]
 }

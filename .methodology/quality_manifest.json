@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "generated_at_phase": 2,
+  "fr_ids": [
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "FR-08",
+    "FR-09",
+    "FR-10"
+  ],
+  "nfr_dimension_mapping": {
+    "NFR-01": "performance",
+    "NFR-02": "security",
+    "NFR-03": "error_handling",
+    "NFR-04": "security",
+    "NFR-05": "documentation",
+    "NFR-06": "architecture_constraints",
+    "NFR-07": "license_compliance",
+    "NFR-08": "mutation_testing",
+    "NFR-09": "test_assertion_quality",
+    "NFR-10": "integration_coverage",
+    "NFR-11": "readability",
+    "NFR-12": "execute_verification_target"
+  },
+  "nfr_traceability": {
+    "NFR-01": {
+      "type": "performance",
+      "dimension": "performance",
+      "target": "p95 < 30 ms for GET task and < 80 ms for list of 50 at 10,000 rows; constant SQL statement count",
+      "module": "taskq_api.repository.tasks"
+    },
+    "NFR-02": {
+      "type": "security",
+      "dimension": "security",
+      "target": "bandit 0 HIGH and 0 MEDIUM; no shell=True, eval, exec or string-built SQL; hashed API keys; CORS deny by default",
+      "module": "taskq_api.service.auth"
+    },
+    "NFR-03": {
+      "type": "reliability",
+      "dimension": "error_handling",
+      "target": "commit or rollback per request; no bare except; CancelledError re-raised; no orphan subprocess",
+      "module": "taskq_api.repository.session"
+    },
+    "NFR-04": {
+      "type": "security",
+      "dimension": "security",
+      "target": "secret lines replaced with [REDACTED]; database URL never logged; API key plaintext never persisted",
+      "module": "taskq_api.models.redaction"
+    },
+    "NFR-05": {
+      "type": "documentation",
+      "dimension": "documentation",
+      "target": ">= 100% public docstring coverage with [FR-XX]/[NFR-XX]; every route has summary and description",
+      "module": "taskq_api.api.tasks"
+    },
+    "NFR-06": {
+      "type": "layering",
+      "dimension": "architecture_constraints",
+      "target": "lint-imports exit 0; sqlalchemy imported only by repository",
+      "module": "taskq_api.repository.orm"
+    },
+    "NFR-07": {
+      "type": "licensing",
+      "dimension": "license_compliance",
+      "target": "all runtime and transitive dependencies pinned, permitted licences only, SBOM at 08-config/SBOM.json",
+      "module": "taskq_api.app"
+    },
+    "NFR-08": {
+      "type": "mutation",
+      "dimension": "mutation_testing",
+      "target": "mutation score >= 70 on service and repository",
+      "module": "taskq_api.service.tasks",
+      "scope_layers": [
+        "service",
+        "repository"
+      ]
+    },
+    "NFR-09": {
+      "type": "testability",
+      "dimension": "test_assertion_quality",
+      "target": "0 skipped tests; 0 test functions without assert",
+      "module": "taskq_api.app"
+    },
+    "NFR-10": {
+      "type": "integration",
+      "dimension": "integration_coverage",
+      "target": ">= 80% line coverage from 03-development/tests/integration",
+      "module": "taskq_api.app"
+    },
+    "NFR-11": {
+      "type": "maintainability",
+      "dimension": "readability",
+      "target": "MI >= 80; CC <= 10; file <= 400 lines; directory <= 15 files; handler <= 40 lines",
+      "module": "taskq_api.service.tasks"
+    },
+    "NFR-12": {
+      "type": "verifiability",
+      "dimension": "execute_verification_target",
+      "target": "make verify-system exits 0 and prints verify-system: PASS",
+      "module": "taskq_api.app"
+    }
+  },
+  "quality_targets": {
+    "max_complexity": 10,
+    "min_coverage": 100,
+    "min_maintainability_index": 80
+  },
+  "fr_module_traceability": {
+    "FR-01": [
+      "taskq_api.api.tasks",
+      "taskq_api.api.schemas",
+      "taskq_api.service.tasks",
+      "taskq_api.repository.tasks"
+    ],
+    "FR-02": [
+      "taskq_api.api.runs",
+      "taskq_api.service.runner.runs",
+      "taskq_api.service.runner",
+      "taskq_api.service.runner.process",
+      "taskq_api.repository.results"
+    ],
+    "FR-03": [
+      "taskq_api.service.auth",
+      "taskq_api.api.deps",
+      "taskq_api.repository.keys",
+      "taskq_api.service.admin",
+      "taskq_api.__main__"
+    ],
+    "FR-04": [
+      "taskq_api.service.auth",
+      "taskq_api.api.deps"
+    ],
+    "FR-05": [
+      "taskq_api.service.rate_limit",
+      "taskq_api.repository.rate_buckets",
+      "taskq_api.api.deps"
+    ],
+    "FR-06": [
+      "taskq_api.repository.session",
+      "taskq_api.repository.orm",
+      "taskq_api.service.admin"
+    ],
+    "FR-07": [
+      "migrations.versions.v1_initial",
+      "migrations.versions.v2_tags",
+      "migrations.versions.v3_split_results",
+      "taskq_api.repository.migration_state"
+    ],
+    "FR-08": [
+      "taskq_api.service.runner",
+      "taskq_api.service.runner.process",
+      "taskq_api.app"
+    ],
+    "FR-09": [
+      "taskq_api.api.health",
+      "taskq_api.api.metrics",
+      "taskq_api.service.health",
+      "taskq_api.service.metrics",
+      "taskq_api.repository.migration_state"
+    ],
+    "FR-10": [
+      "taskq_api.errors",
+      "taskq_api.api.problem",
+      "taskq_api.api.middleware"
+    ]
+  },
+  "architecture_constraints": [
+    {
+      "id": "layered_architecture",
+      "executor": "import-linter",
+      "contract_type": "layers",
+      "contract_name": "layered_architecture",
+      "source_modules": [
+        "taskq_api.api",
+        "taskq_api.service",
+        "taskq_api.repository",
+        "taskq_api.models"
+      ]
+    },
+    {
+      "id": "config_errors_independent",
+      "executor": "import-linter",
+      "contract_type": "independence",
+      "contract_name": "config_errors_independent",
+      "source_modules": [
+        "taskq_api.config",
+        "taskq_api.errors"
+      ]
+    },
+    {
+      "id": "sqlalchemy_only_in_repository",
+      "executor": "import-linter",
+      "contract_type": "forbidden",
+      "contract_name": "sqlalchemy_only_in_repository",
+      "source_modules": [
+        "taskq_api.api",
+        "taskq_api.service",
+        "taskq_api.models",
+        "taskq_api.config",
+        "taskq_api.errors",
+        "taskq_api.app",
+        "taskq_api.__main__",
+        "taskq_api.logging_setup"
+      ],
+      "forbidden_modules": [
+        "sqlalchemy"
+      ]
+    }
+  ],
+  "high_risk_modules": [
+    "taskq_api.service.runner",
+    "taskq_api.service.runner.runs",
+    "taskq_api.service.runner.process",
+    "taskq_api.service.auth",
+    "taskq_api.repository.session",
+    "migrations.versions.v3_split_results"
+  ],
+  "gate_score_overrides": {
+    "performance": 75.0,
+    "security": 80.0,
+    "error_handling": 80.0,
+    "documentation": 100.0,
+    "architecture_constraints": 100.0,
+    "license_compliance": 100.0,
+    "mutation_testing": 70.0,
+    "test_assertion_quality": 70.0,
+    "integration_coverage": 80.0,
+    "readability": 80.0,
+    "execute_verification_target": 100.0,
+    "test_coverage": 100.0
+  },
+  "gate_results": {
+    "gate1": {},
+    "gate2": null,
+    "gate3": null,
+    "gate4": null
+  }
+}
