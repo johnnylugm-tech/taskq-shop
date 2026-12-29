@@ -16,4 +16,4 @@ def check_ready(uow: UnitOfWork) -> None:
     Citations: SPEC.md:157; SPEC.md:160; SRS.md:145-147
     """
     if uow.schema_revision() != head_revision():
-        raise NotReadyError("The migration of the schema to the newest revision is missing.")
+        raise NotReadyError("The schema is not at the newest migration.")

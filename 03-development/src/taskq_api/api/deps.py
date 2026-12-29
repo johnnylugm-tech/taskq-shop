@@ -12,7 +12,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Request, Security, params
 from fastapi.security import APIKeyHeader, SecurityScopes
 
-from taskq_api.config import Settings, load_settings
+from taskq_api.config import Settings
 from taskq_api.models.records import ApiKey, Scope
 from taskq_api.repository.session import UnitOfWork, open_engine, open_unit_of_work
 from taskq_api.service.auth import authenticate, authorize
@@ -25,14 +25,13 @@ API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 
 @asynccontextmanager
-async def resources_lifespan(app: FastAPI) -> AsyncIterator[None]:
+async def resources_lifespan(app: FastAPI, settings: Settings) -> AsyncIterator[None]:
     """[FR-01] [FR-02] [FR-05] [FR-08] Hold the settings, engine and runner of the application.
 
     Leaving the lifespan drains the runner before the engine is disposed of.
 
     Citations: SPEC.md:147; SPEC.md:291; SPEC.md:293-297; SAD.md:291-292
     """
-    settings = load_settings()
     with open_engine(settings) as engine:
         runner = Runner(partial(open_unit_of_work, engine), settings.task_timeout)
         app.state.settings = settings

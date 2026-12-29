@@ -17,12 +17,13 @@ from taskq_api.logging_setup import configure_logging
 
 @asynccontextmanager
 async def _lifespan(application: FastAPI) -> AsyncIterator[None]:
-    """[FR-09] Configure logging, then hold the resources of the application.
+    """[FR-09] Read the settings once, configure logging, then hold the resources.
 
     Citations: SPEC.md:299-300; SRS.md:150; SAD.md:82
     """
-    configure_logging(load_settings())
-    async with resources_lifespan(application):
+    settings = load_settings()
+    configure_logging(settings)
+    async with resources_lifespan(application, settings):
         yield
 
 
