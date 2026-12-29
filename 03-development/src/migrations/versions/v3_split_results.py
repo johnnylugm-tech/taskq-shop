@@ -94,6 +94,14 @@ WHERE tasks.id IN (SELECT task_id FROM task_results)
 }
 
 
+def _execute_for_dialect(statements: dict[str, str]) -> None:
+    """[FR-07] Execute the variant of a statement written for the database in use.
+
+    Citations: SPEC.md:138; SAD.md:155-160
+    """
+    op.execute(statements[op.get_context().dialect.name])
+
+
 def upgrade() -> None:
     """[FR-07] Create `task_results`, fill it from `result_json`, then remove that column.
 
@@ -110,7 +118,7 @@ def upgrade() -> None:
         sa.Column("finished_at", sa.DateTime(), nullable=False),
     )
     op.create_index("ix_task_results_task_id", "task_results", ["task_id"])
-    op.execute(_JSON_TO_ROWS[op.get_context().dialect.name])
+    _execute_for_dialect(_JSON_TO_ROWS)
     op.drop_column("tasks", "result_json")
 
 
@@ -122,5 +130,5 @@ def downgrade() -> None:
     Citations: SPEC.md:138; SPEC.md:142; SRS.md:118; SAD.md:41; SAD.md:155
     """
     op.add_column("tasks", sa.Column("result_json", sa.Text()))
-    op.execute(_ROWS_TO_JSON[op.get_context().dialect.name])
+    _execute_for_dialect(_ROWS_TO_JSON)
     op.drop_table("task_results")

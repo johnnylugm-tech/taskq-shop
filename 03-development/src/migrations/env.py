@@ -6,6 +6,7 @@ Citations: SPEC.md:140-143; SPEC.md:204; SAD.md:157-160
 """
 
 from sqlite3 import Connection as SQLiteConnection
+from typing import Any
 
 from alembic import context
 from sqlalchemy import Connection, event
@@ -30,20 +31,26 @@ def _begin(connection: Connection) -> None:
     connection.exec_driver_sql("BEGIN")
 
 
+def _run_revisions(**options: Any) -> None:
+    """[FR-07] Run the requested revisions, each in a transaction of its own.
+
+    Citations: SPEC.md:140; SAD.md:159-160
+    """
+    context.configure(transactional_ddl=True, transaction_per_migration=True, **options)
+    with context.begin_transaction():
+        context.run_migrations()
+
+
 def _run_offline() -> None:
     """[FR-07] Print the SQL, with literal values, without connecting to the database.
 
     Citations: SPEC.md:143; SRS.md:122
     """
-    context.configure(
+    _run_revisions(
         url=load_settings().db_url,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        transactional_ddl=True,
-        transaction_per_migration=True,
     )
-    with context.begin_transaction():
-        context.run_migrations()
 
 
 def _run_online() -> None:
@@ -56,13 +63,7 @@ def _run_online() -> None:
             event.listen(engine, "connect", _disable_implicit_transactions)
             event.listen(engine, "begin", _begin)
         with engine.connect() as connection:
-            context.configure(
-                connection=connection,
-                transactional_ddl=True,
-                transaction_per_migration=True,
-            )
-            with context.begin_transaction():
-                context.run_migrations()
+            _run_revisions(connection=connection)
 
 
 if context.is_offline_mode():
