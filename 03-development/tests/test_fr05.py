@@ -21,7 +21,7 @@ Names the SAD leaves open, fixed here for the GREEN step:
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from threading import Barrier
 
 import pytest
@@ -168,6 +168,16 @@ def test_fr05_configured_burst_is_the_enforced_capacity(db, start_api):
     idle_id = db.add_limited_key(KEY_A, 0, updated_at=EPOCH)
     assert _list_status(api, KEY_A) == 200
     assert db.bucket(idle_id)["tokens"] == burst - 1
+
+
+def test_fr05_configured_rate_is_the_enforced_refill_rate(db, start_api):
+    rate = 0.001  # not the default, so a constant rate in the service is seen
+    idle_since = datetime.now(timezone.utc) - timedelta(seconds=3000)
+    key_id = db.add_limited_key(KEY_A, 0, updated_at=idle_since)
+    api = start_api("20", str(rate))
+    assert _list_status(api, KEY_A) == 200
+    # 3000 s regain 3 tokens and the request takes one; the slack covers 500 s of run time.
+    assert 2 <= db.bucket(key_id)["tokens"] < 2.5
 
 
 # --- refusal and recovery ---------------------------------------------------
