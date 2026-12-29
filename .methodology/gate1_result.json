@@ -1,7 +1,7 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-04",
+  "fr_id": "FR-05",
   "overall_score": 100.0,
   "quality_complete": true,
   "rounds_used": 1,
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548079364\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.248\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548204509\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.275\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,15 +27,14 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "pytest-cov coverage report\nName                                           Stmts   Miss  Cover\n------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py          41      0   100%\n03-development/src/taskq_api/service/auth.py      23      0   100%\n------------------------------------------------------------------\nTOTAL                                             64      0   100%\n======================== 48 passed, 1 warning in 2.16s ================",
       "tests_passed": 48,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-04.json",
-      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-04.txt",
+      "tool_evidence": "TOTAL                                                        86      0   100%\n======================== 48 passed, 1 warning in 2.08s =========================\n",
+      "tool_outputs": ".sessi-work/coverage_FR-05.json",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-05.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-04",
+      "coverage_scope_fr": "FR-05",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -95,16 +94,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "df6e9beac10e0ee8c375002d50160306c1920dbda00cb3765959d7d89c823255",
+      "sha256": "4cb3f5d805a26c9e7ff18005d7cf3117ae98e5248e694da5203a0d5263e3199c",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548079364\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.248\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548204509\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.275\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "f5a6380c876691c437a819bf5bc9598331ec289e6a5c95ca6e77e2953acec847",
-      "bytes": 500,
-      "head": "pytest-cov coverage report\nName                                           Stmts   Miss  Cover\n------------------------------------------------------------------\n03-development/src/taskq_api/api/deps.py          41      0   100%\n03-development/src/taskq_api/service/auth.py      23      0   100%\n------------------------------------------------------------------\nTOTAL                                             64      0   100%\n======================== 48 passed, 1 warning in 2.16s ================"
+      "sha256": "cc4f076a696c49eb2ca9ff1570beba426e42d303ba37a546e5af7c74d66bd06b",
+      "bytes": 158,
+      "head": "TOTAL                                                        86      0   100%\n======================== 48 passed, 1 warning in 2.08s ========================="
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
