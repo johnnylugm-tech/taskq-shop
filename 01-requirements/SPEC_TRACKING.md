@@ -20,16 +20,16 @@ Intent Class is a descriptive label for this view (Functional, Security, Data, R
 
 | FR ID | Spec Description | Intent Class | Decision Framework | Status | Notes |
 |-------|-----------------|--------------|-------------------|--------|-------|
-| FR-01 | 任務資源 CRUD API: create, get, list (cursor-based pagination) and delete tasks, with input validation | Functional | `SPEC.md` §3 FR-01, §8 #4/#7/#8; stakeholder answers FR-01-deferred to FR-01-deferred-6 | DRAFT | Owner: `taskq_api.api.tasks`, `taskq_api.service.tasks`. AC-1.1..AC-1.10 |
-| FR-02 | 任務執行端點: asynchronous run returning 202 with `run_id`, result persistence, run history | Functional | `SPEC.md` §3 FR-02, §5.1, §7; stakeholder answers FR-02-deferred, FR-02-deferred-2 | DRAFT | Owner: `taskq_api.api.runs`, `taskq_api.service.runner`. AC-2.1..AC-2.7 |
-| FR-03 | API Key 認證: `X-API-Key` on all `/v1/*` endpoints, SHA-256 hashed storage, revocation | Security | `SPEC.md` §3 FR-03, §8 #5/#18 | DRAFT | Owner: `taskq_api.service.auth`. AC-3.1..AC-3.6 |
-| FR-04 | Scope 授權: hierarchical `read` / `write` / `admin` scopes enforced by a single dependency | Security | `SPEC.md` §3 FR-04, §8 #6, §9 R4 | DRAFT | Owner: `taskq_api.service.auth`. AC-4.1..AC-4.5 |
-| FR-05 | 流量控制: per-token bucket stored in the database, 429 with `Retry-After` | Security | `SPEC.md` §3 FR-05, §5.1, §8 #9 | DRAFT | Owner: `taskq_api.service.rate_limit`. AC-5.1..AC-5.4 |
-| FR-06 | 持久化層與交易邊界: repository-only data access, one `Session` per request, explicit preloading, `seed` | Data | `SPEC.md` §3 FR-06, §1, §2, §5.1; stakeholder answer FR-06-deferred | DRAFT | Owner: `taskq_api.repository.session`. AC-6.1..AC-6.8 |
-| FR-07 | Schema Migration: three reversible Alembic revisions including the `task_results` data move | Data | `SPEC.md` §3 FR-07, §5.2, §5.3, §8 #12/#13; stakeholder answer FR-07-deferred | DRAFT | Owner: `migrations/versions/v3_split_results.py`. AC-7.1..AC-7.10 |
-| FR-08 | 非同步執行器: `asyncio.TaskGroup` execution, concurrency limit, timeout kill, graceful drain | Reliability | `SPEC.md` §3 FR-08, §5.1, §8 #25 | DRAFT | Owner: `taskq_api.service.runner`. AC-8.1..AC-8.5 |
-| FR-09 | 健康檢查與可觀測性: `/healthz`, `/readyz` (fail closed), `/v1/metrics`, `healthcheck` | Observability | `SPEC.md` §3 FR-09, §1, §5.1, §8 #10/#11; stakeholder answer FR-09-deferred | DRAFT | Owner: `taskq_api.api.health`, `taskq_api.service.metrics`. AC-9.1..AC-9.8 |
-| FR-10 | 錯誤契約(RFC 7807): `application/problem+json` for every non-2xx response, no internal details, correlation id | Contract | `SPEC.md` §3 FR-10, §7, §8 #19 | DRAFT | Owner: `taskq_api.errors`. AC-10.1..AC-10.6 |
+| FR-01 | 任務資源 CRUD API: create, get, list (cursor-based pagination) and delete tasks, with input validation | Functional | `SPEC.md` §3 FR-01, §8 #4/#7/#8; stakeholder answers FR-01-deferred to FR-01-deferred-6 | VERIFIED | Owner: `taskq_api.api.tasks`, `taskq_api.service.tasks`. AC-1.1..AC-1.10 |
+| FR-02 | 任務執行端點: asynchronous run returning 202 with `run_id`, result persistence, run history | Functional | `SPEC.md` §3 FR-02, §5.1, §7; stakeholder answers FR-02-deferred, FR-02-deferred-2 | VERIFIED | Owner: `taskq_api.api.runs`, `taskq_api.service.runner`. AC-2.1..AC-2.7 |
+| FR-03 | API Key 認證: `X-API-Key` on all `/v1/*` endpoints, SHA-256 hashed storage, revocation | Security | `SPEC.md` §3 FR-03, §8 #5/#18 | VERIFIED | Owner: `taskq_api.service.auth`. AC-3.1..AC-3.6 |
+| FR-04 | Scope 授權: hierarchical `read` / `write` / `admin` scopes enforced by a single dependency | Security | `SPEC.md` §3 FR-04, §8 #6, §9 R4 | VERIFIED | Owner: `taskq_api.service.auth`. AC-4.1..AC-4.5 |
+| FR-05 | 流量控制: per-token bucket stored in the database, 429 with `Retry-After` | Security | `SPEC.md` §3 FR-05, §5.1, §8 #9 | VERIFIED | Owner: `taskq_api.service.rate_limit`. AC-5.1..AC-5.4 |
+| FR-06 | 持久化層與交易邊界: repository-only data access, one `Session` per request, explicit preloading, `seed` | Data | `SPEC.md` §3 FR-06, §1, §2, §5.1; stakeholder answer FR-06-deferred | VERIFIED | Owner: `taskq_api.repository.session`. AC-6.1..AC-6.8 |
+| FR-07 | Schema Migration: three reversible Alembic revisions including the `task_results` data move | Data | `SPEC.md` §3 FR-07, §5.2, §5.3, §8 #12/#13; stakeholder answer FR-07-deferred | VERIFIED | Owner: `migrations/versions/v3_split_results.py`. AC-7.1..AC-7.10 |
+| FR-08 | 非同步執行器: `asyncio.TaskGroup` execution, concurrency limit, timeout kill, graceful drain | Reliability | `SPEC.md` §3 FR-08, §5.1, §8 #25 | VERIFIED | Owner: `taskq_api.service.runner`. AC-8.1..AC-8.5 |
+| FR-09 | 健康檢查與可觀測性: `/healthz`, `/readyz` (fail closed), `/v1/metrics`, `healthcheck` | Observability | `SPEC.md` §3 FR-09, §1, §5.1, §8 #10/#11; stakeholder answer FR-09-deferred | VERIFIED | Owner: `taskq_api.api.health`, `taskq_api.service.metrics`. AC-9.1..AC-9.8 |
+| FR-10 | 錯誤契約(RFC 7807): `application/problem+json` for every non-2xx response, no internal details, correlation id | Contract | `SPEC.md` §3 FR-10, §7, §8 #19 | VERIFIED | Owner: `taskq_api.errors`. AC-10.1..AC-10.6 |
 
 ## Non-Functional Requirements
 

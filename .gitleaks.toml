@@ -36,9 +36,9 @@ targetRules = ["generic-api-key"]
 paths = ['''(^|/)\.methodology(-archive)?/''']
 
 [[allowlists]]
-description = "The made-up key that the redaction cases of TEST_SPEC.md (NFR-04) use as input; not a credential"
+description = "The made-up key that the NFR-04 redaction cases (TEST_SPEC.md and test_nfr04.py) use as input; not a credential"
 targetRules = ["generic-api-key"]
 condition = "AND"
-paths = ['''(^|/)02-architecture/TEST_SPEC\.md$''']
+paths = ['''(^|/)02-architecture/TEST_SPEC\.md$''', '''(^|/)03-development/tests/test_nfr04\.py$''']
 regexTarget = "secret"
 regexes = ['''^sk-abcdefgh12345678$''']

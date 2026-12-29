@@ -12,47 +12,42 @@
 |--------|-------|--------|
 | Total Requirements | 10 | — |
 | SRS Coverage | 100.0% | 100% |
-| Code Coverage | 0.0% | 100% |
-| Test Coverage | 0.0% | 100% |
-| Verification Rate | 0.0% | 100% |
-| Total Links | 10 | — |
+| Code Coverage | 100.0% | 100% |
+| Test Coverage | 100.0% | 100% |
+| Verification Rate | 100.0% | 100% |
+| Total Links | 129 | — |
 
 ### ASPICE SWE.3 Compliance
 
 | Practice | Status | Coverage |
 |----------|--------|----------|
 | SWE.3 BP1: FR→SRS | PASS | 10/10 |
-| SWE.3 BP2: SRS→Code | FAIL | 0/10 |
-| SWE.3 BP3: Code→Test | FAIL | 0/10 |
+| SWE.3 BP2: SRS→Code | PASS | 10/10 |
+| SWE.3 BP3: Code→Test | PASS | 10/10 |
 
 ## Detailed Traceability Matrix
 
 | Requirement | Status | Code Files | Test Files | SAD Module |
 |-------------|--------|------------|------------|------------|
-| FR-01 | in_progress | — | — | taskq_api.api.tasks, taskq_api.api.schemas, taskq_api.service.tasks (+1) |
-| FR-02 | in_progress | — | — | taskq_api.api.runs, taskq_api.service.runner.runs, taskq_api.service.runner (+2) |
-| FR-03 | in_progress | — | — | taskq_api.service.auth, taskq_api.api.deps, taskq_api.repository.keys (+2) |
-| FR-04 | in_progress | — | — | taskq_api.service.auth, taskq_api.api.deps |
-| FR-05 | in_progress | — | — | taskq_api.service.rate_limit, taskq_api.repository.rate_buckets, taskq_api.api.deps |
-| FR-06 | in_progress | — | — | taskq_api.repository.session, taskq_api.repository.orm, taskq_api.service.admin |
-| FR-07 | in_progress | — | — | migrations.versions.v1_initial, migrations.versions.v2_tags, migrations.versions.v3_split_results (+1) |
-| FR-08 | in_progress | — | — | taskq_api.service.runner, taskq_api.service.runner.process, taskq_api.app |
-| FR-09 | in_progress | — | — | taskq_api.api.health, taskq_api.api.metrics, taskq_api.service.health (+2) |
-| FR-10 | in_progress | — | — | taskq_api.errors, taskq_api.api.problem, taskq_api.api.middleware |
-
-## Gaps
-
-- **FR without Code**: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10
-- **FR without Test**: FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10
+| FR-01 | verified | 03-development/src/taskq_api/__init__.py, 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/api/__init__.py (+17) | 03-development/tests/test_fr01.py | taskq_api.api.tasks, taskq_api.api.schemas, taskq_api.service.tasks (+1) |
+| FR-02 | verified | 03-development/src/taskq_api/api/deps.py, 03-development/src/taskq_api/api/runs.py, 03-development/src/taskq_api/api/schemas.py (+9) | 03-development/tests/test_fr02.py | taskq_api.api.runs, taskq_api.service.runner.runs, taskq_api.service.runner (+2) |
+| FR-03 | verified | 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/api/deps.py, 03-development/src/taskq_api/api/health.py (+9) | 03-development/tests/test_fr03.py | taskq_api.service.auth, taskq_api.api.deps, taskq_api.repository.keys (+2) |
+| FR-04 | verified | 03-development/src/taskq_api/api/deps.py, 03-development/src/taskq_api/api/metrics.py, 03-development/src/taskq_api/api/runs.py (+5) | 03-development/tests/test_fr04.py | taskq_api.service.auth, taskq_api.api.deps |
+| FR-05 | verified | 03-development/src/taskq_api/api/deps.py, 03-development/src/taskq_api/api/problem.py, 03-development/src/taskq_api/config.py (+7) | 03-development/tests/test_fr05.py | taskq_api.service.rate_limit, taskq_api.repository.rate_buckets, taskq_api.api.deps |
+| FR-06 | verified | 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/config.py, 03-development/src/taskq_api/repository/orm.py (+3) | 03-development/tests/test_fr06.py | taskq_api.repository.session, taskq_api.repository.orm, taskq_api.service.admin |
+| FR-07 | verified | 03-development/src/migrations/__init__.py, 03-development/src/migrations/env.py, 03-development/src/migrations/versions/__init__.py (+7) | 03-development/tests/test_fr07.py | migrations.versions.v1_initial, migrations.versions.v2_tags, migrations.versions.v3_split_results (+1) |
+| FR-08 | verified | 03-development/src/taskq_api/api/deps.py, 03-development/src/taskq_api/app.py, 03-development/src/taskq_api/config.py (+3) | 03-development/tests/test_fr08.py | taskq_api.service.runner, taskq_api.service.runner.process, taskq_api.app |
+| FR-09 | verified | 03-development/src/taskq_api/__main__.py, 03-development/src/taskq_api/api/health.py, 03-development/src/taskq_api/api/metrics.py (+15) | 03-development/tests/test_fr09.py | taskq_api.api.health, taskq_api.api.metrics, taskq_api.service.health (+2) |
+| FR-10 | verified | 03-development/src/taskq_api/api/middleware.py, 03-development/src/taskq_api/api/problem.py, 03-development/src/taskq_api/app.py (+4) | 03-development/tests/test_fr10.py | taskq_api.errors, taskq_api.api.problem, taskq_api.api.middleware |
 
 ## Non-Functional Requirements
 
 | NFR ID | Test Coverage | Status |
 |--------|--------------|--------|
 | NFR-01 | — — absent: AC-N1.1 ← test_nfr01_get_task_p95_under_30ms_with_10000_rows (absent), AC-N1.2 ← test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows (absent), AC-N1.3 ← test_nfr01_list_sql_statement_count_constant_across_row_counts (absent), AC-N1.4 ← test_nfr01_latency_tests_measure_with_pytest_benchmark (absent) | PARTIAL |
-| NFR-02 | — — absent: AC-N2.1 ← test_nfr02_no_shell_eval_exec (absent), AC-N2.2 ← test_nfr02_no_sql_built_by_fstring_percent_or_plus (absent), AC-N2.3 ← test_nfr02_api_key_hashed_and_compared_in_constant_time (absent), AC-N2.4 ← test_nfr02_forbidden_response_does_not_reveal_resource_existence (absent), AC-N2.5 ← test_nfr02_error_bodies_contain_no_trace_sql_or_path (absent), AC-N2.6 ← test_nfr02_cors_allows_only_listed_origins (absent), AC-N2.6 ← test_nfr02_cors_rejects_all_origins_by_default (absent), AC-N2.7 ← test_nfr02_bandit_reports_no_high_or_medium (absent) | PARTIAL |
+| NFR-02 | test_nfr02_cors_allows_only_listed_origins, test_nfr02_cors_rejects_all_origins_by_default — absent: AC-N2.1 ← test_nfr02_no_shell_eval_exec (absent), AC-N2.2 ← test_nfr02_no_sql_built_by_fstring_percent_or_plus (absent), AC-N2.3 ← test_nfr02_api_key_hashed_and_compared_in_constant_time (absent), AC-N2.4 ← test_nfr02_forbidden_response_does_not_reveal_resource_existence (absent), AC-N2.5 ← test_nfr02_error_bodies_contain_no_trace_sql_or_path (absent), AC-N2.7 ← test_nfr02_bandit_reports_no_high_or_medium (absent) | PARTIAL |
 | NFR-03 | — — absent: AC-N3.1 ← test_nfr03_transaction_commits_or_rolls_back_per_request (absent), AC-N3.2 ← test_nfr03_no_bare_except_or_except_exception_pass (absent), AC-N3.3 ← test_nfr03_cancelled_error_is_always_reraised (absent), AC-N3.4 ← test_nfr03_db_connection_failure_returns_503_without_endless_retry (absent), AC-N3.5 ← test_nfr03_task_timeout_leaves_no_orphan_process (absent), AC-N3.6 ← test_nfr03_failed_migration_rolls_back_to_previous_revision (absent) | PARTIAL |
-| NFR-04 | — — absent: AC-N4.1 ← test_nfr04_configured_logger_emits_redacted_for_secret (absent), AC-N4.1 ← test_nfr04_error_body_replaces_secret_detail_with_redacted (absent), AC-N4.1 ← test_nfr04_redacts_whole_line_for_each_secret_pattern (absent), AC-N4.1 ← test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies (absent), AC-N4.2 ← test_nfr04_db_url_absent_from_logs_errors_and_metrics (absent), AC-N4.3 ← test_nfr04_api_key_plaintext_never_persisted (absent) | PARTIAL |
+| NFR-04 | test_nfr04_api_key_plaintext_never_persisted, test_nfr04_configured_logger_emits_redacted_for_secret, test_nfr04_error_body_replaces_secret_detail_with_redacted, test_nfr04_redacts_whole_line_for_each_secret_pattern, test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies — absent: AC-N4.2 ← test_nfr04_db_url_absent_from_logs_errors_and_metrics (absent) | PARTIAL |
 | NFR-05 | — — absent: AC-N5.1 ← test_nfr05_public_symbols_have_docstrings_with_requirement_refs (absent), AC-N5.2 ← test_nfr05_openapi_every_endpoint_has_summary_and_description (absent) | PARTIAL |
 | NFR-06 | — — absent: AC-N6.1 ← test_nfr06_importlinter_declares_layers_and_independence_contracts (absent), AC-N6.2 ← test_nfr06_importlinter_forbids_sqlalchemy_outside_repository (absent), AC-N6.3 ← test_nfr06_lint_imports_exits_zero (absent), AC-N6.3 ← test_nfr06_lint_imports_rejects_sqlalchemy_import_in_service_or_api (absent), AC-N6.4 ← test_nfr06_importlinter_has_no_wildcard_ignore_or_downgraded_contract (absent), AC-N6.5 ← test_nfr06_crg_cohesion_healthy_left_at_default (absent) | PARTIAL |
 | NFR-07 | — — absent: AC-N7.1 ← test_nfr07_requirements_pinned_and_lock_covers_transitive (absent), AC-N7.2 ← test_nfr07_every_dependency_license_is_in_allowlist (absent), AC-N7.3 ← test_nfr07_runtime_dependency_licenses (absent), AC-N7.4 ← test_nfr07_sbom_lists_name_version_license_and_relation (absent), AC-N7.5 ← test_nfr07_requirements_dev_declares_required_tools (absent) | PARTIAL |
