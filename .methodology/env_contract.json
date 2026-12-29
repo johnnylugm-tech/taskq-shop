@@ -1,8 +1,9 @@
 {
-  "classified_at": "2026-12-29T00:52:28Z",
+  "classified_at": "2026-12-29T12:05:49Z",
   "cli_tools": [
     "alembic",
     "bandit",
+    "curl",
     "fastapi",
     "git",
     "grep",
@@ -22,7 +23,7 @@
     "sqlalchemy",
     "uvicorn"
   ],
-  "enforcer_sha": "22bd013087cd3134c05b6269bd7c66d1f27bc85d",
+  "enforcer_sha": "09ec2ad74c16295708246f8ca1e2c07274af957b",
   "env_vars": {
     "dev_opt_in": [],
     "has_default": [
@@ -45,7 +46,7 @@
     "docker_compose_services": [],
     "required": [
       {
-        "checked_via": "python3.11 sqlite3: opened a temporary file database and ran json_each (SQLite 3.50.4)",
+        "checked_via": "python sqlite3: opened a temporary file database and ran json_each (SQLite 3.50.4)",
         "name": "sqlite",
         "reachable": true,
         "type": "SQLite file database (development and test)"
@@ -53,5 +54,5 @@
     ]
   },
   "schema_version": 1,
-  "source_sha256": "81c58fbc54b57b7b070fbfb19842330869c8d4f6366a274df94fa216beca702f"
+  "source_sha256": "8afdbb1770d0aad230ceb392dabc5a5b3e7c93306b01bb686f75935b3268d66b"
 }

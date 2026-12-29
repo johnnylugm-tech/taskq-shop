@@ -2,7 +2,7 @@
 
 **Checkpoint**: `P3-post-gate2-20261229`  
 **Phase**: P3 — Implementation  
-**Generated**: 2026-12-29T07:43:46Z
+**Generated**: 2026-12-29T12:08:01Z
 
 > ⚠️  **開始下一個工作階段前，請先執行 `/compact` 壓縮上下文**，再從「接下來的工作」繼續。
 
@@ -186,28 +186,29 @@ Gate 2 PASS + all 10 FR(s) Gate 1 PASS [FR-01,FR-02,FR-03,FR-04,FR-05,…+5]. Ph
   - ? / change-bind-3-1-SAD.md: **complete**
   - ? / change-review-3-1-ADR.md: **complete**
   - ? / change-bind-3-1-ADR.md: **complete**
+  - ? / advance-r1: **complete**
 
 **Recently Committed Files:**
-  - `.methodology/crg_baseline_p3.json`
-  - `.methodology/decision_logs/2026-12-29/GATE_3_4ae33937.yaml`
+  - `harness`
+  - `.gitignore`
+  - `.methodology/agent_b_approvals/ADR.md.json`
+  - `.methodology/agent_b_approvals/SAD.md.json`
   - `.methodology/degradations.jsonl`
-  - `.methodology/delivery_fingerprint/p3_g2.json`
-  - `.methodology/effort_metrics.db`
-  - `.methodology/gate2_result.json`
-  - `.methodology/gate_evidence/gate2/architecture.txt`
-  - `.methodology/gate_evidence/gate2/execute_verification_target.txt`
-  - `.methodology/gate_evidence/gate2/integration_coverage.txt`
-  - `.methodology/gate_evidence/gate2/license_compliance.txt`
-  - `.methodology/gate_evidence/gate2/linting.txt`
-  - `.methodology/gate_evidence/gate2/mutation_testing.txt`
-  - `.methodology/gate_evidence/gate2/secrets_scanning.txt`
-  - `.methodology/gate_evidence/gate2/security.txt`
-  - `.methodology/gate_evidence/gate2/test_assertion_quality.txt`
-  - `.methodology/gate_evidence/gate2/test_coverage.txt`
-  - `.methodology/gate_evidence/gate2/type_safety.txt`
-  - `.methodology/gate_evidence/harness_verification/execute_verification_target_harness.txt`
-  - `.methodology/gate_evidence/harness_verification/integration_coverage_harness.txt`
-  - `.methodology/gate_evidence/harness_verification/license_compliance_harness.txt`
+  - `.methodology/gate_verify.jsonl`
+  - `.methodology/state.json`
+  - `03-development/src/taskq_api/api/middleware.py`
+  - `03-development/src/taskq_api/api/problem.py`
+  - `03-development/src/taskq_api/app.py`
+  - `03-development/src/taskq_api/config.py`
+  - `03-development/src/taskq_api/logging_setup.py`
+  - `03-development/src/taskq_api/models/redaction.py`
+  - `03-development/src/taskq_api/service/runner/process.py`
+  - `03-development/tests/test_fr01.py`
+  - `03-development/tests/test_fr05.py`
+  - `03-development/tests/test_fr07.py`
+  - `03-development/tests/test_nfr02.py`
+  - `03-development/tests/test_nfr04.py`
+  - `HANDOVER.md`
 
 ## 接下來的工作
 
