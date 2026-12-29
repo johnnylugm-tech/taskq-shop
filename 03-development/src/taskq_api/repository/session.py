@@ -1,6 +1,6 @@
-"""[FR-01] [FR-03] Engine, request session and transaction boundary.
+"""[FR-01] [FR-03] [FR-05] Engine, request session and transaction boundary.
 
-Citations: SPEC.md:86; SRS.md:29; SAD.md:131
+Citations: SPEC.md:86; SPEC.md:119; SRS.md:29; SRS.md:87; SAD.md:131
 """
 
 from collections.abc import Iterator
@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from taskq_api.config import Settings
 from taskq_api.repository.keys import KeyRepository
+from taskq_api.repository.rate_buckets import RateBucketRepository
 from taskq_api.repository.results import ResultRepository
 from taskq_api.repository.tasks import TaskRepository
 
@@ -26,6 +27,7 @@ class Repositories:
     tasks: TaskRepository
     results: ResultRepository
     keys: KeyRepository
+    rate_buckets: RateBucketRepository
 
 
 class UnitOfWork:
@@ -48,7 +50,23 @@ class UnitOfWork:
                 tasks=TaskRepository(self._session),
                 results=ResultRepository(self._session),
                 keys=KeyRepository(self._session),
+                rate_buckets=RateBucketRepository(self._session),
             )
+
+    @contextmanager
+    def locked_transaction(self) -> Iterator[Repositories]:
+        """[FR-05] Like `transaction`, for a locked read followed by an update.
+
+        SQLite has no row locks, so there the write lock is taken before the first read.
+        Other databases lock the rows that are selected FOR UPDATE.
+
+        Citations: SPEC.md:119; SRS.md:87; SAD.md:266-267
+        """
+        with self.transaction() as repositories:
+            connection = self._session.connection()
+            if connection.dialect.name == "sqlite":
+                connection.exec_driver_sql("BEGIN IMMEDIATE")
+            yield repositories
 
     def ping(self) -> None:
         """[FR-03] Make one round trip to the database; raises when it is unreachable.

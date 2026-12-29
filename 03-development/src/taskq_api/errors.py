@@ -1,7 +1,9 @@
-"""[FR-01] [FR-03] [FR-04] Domain errors carrying their HTTP status and problem type.
+"""[FR-01] [FR-03] [FR-04] [FR-05] Domain errors carrying their HTTP status and problem type.
 
-Citations: SPEC.md:337-341; SRS.md:30-35
+Citations: SPEC.md:337-342; SRS.md:30-35; SRS.md:86
 """
+
+from collections.abc import Mapping
 
 
 class AppError(Exception):
@@ -17,6 +19,7 @@ class AppError(Exception):
     def __init__(self, detail: str) -> None:
         super().__init__(detail)
         self.detail = detail
+        self.headers: Mapping[str, str] = {}
 
 
 class ValidationFailedError(AppError):
@@ -72,3 +75,18 @@ class ConflictError(AppError):
     status = 409
     type = "/errors/conflict"
     title = "Conflict"
+
+
+class RateLimitedError(AppError):
+    """[FR-05] The API key has no token left; a retry can succeed after `retry_after_s`.
+
+    Citations: SPEC.md:118; SPEC.md:342; SRS.md:86
+    """
+
+    status = 429
+    type = "/errors/rate-limited"
+    title = "Too many requests"
+
+    def __init__(self, retry_after_s: int) -> None:
+        super().__init__("The rate limit of this API key is exceeded.")
+        self.headers = {"Retry-After": str(retry_after_s)}

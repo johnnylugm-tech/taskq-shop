@@ -1,6 +1,6 @@
-"""[FR-01] Render errors as RFC 7807 problem documents.
+"""[FR-01] [FR-05] Render errors as RFC 7807 problem documents.
 
-Citations: SPEC.md:88-89; SPEC.md:337-341; SRS.md:30-32
+Citations: SPEC.md:88-89; SPEC.md:337-342; SRS.md:30-32; SRS.md:86
 """
 
 from fastapi import FastAPI, Request
@@ -11,13 +11,14 @@ from taskq_api.errors import AppError, ValidationFailedError
 
 
 def _render(request: Request, error: AppError) -> JSONResponse:
-    """[FR-01] Build the problem response of a domain error.
+    """[FR-01] [FR-05] Build the problem response of a domain error, with its headers.
 
-    Citations: SPEC.md:337-341
+    Citations: SPEC.md:337-342; SRS.md:86
     """
     return JSONResponse(
         status_code=error.status,
         media_type="application/problem+json",
+        headers=error.headers,
         content={
             "type": error.type,
             "title": error.title,

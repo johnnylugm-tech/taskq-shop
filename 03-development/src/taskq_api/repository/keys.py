@@ -34,7 +34,7 @@ class KeyRepository:
         self._session = session
 
     def add(self, key: ApiKey) -> None:
-        """[FR-03] Insert a key.
+        """[FR-03] Insert a key at once, so that rows referring to it can follow.
 
         Citations: SPEC.md:104-105; SRS.md:60
         """
@@ -47,6 +47,7 @@ class KeyRepository:
                 revoked_at=key.revoked_at,
             )
         )
+        self._session.flush()
 
     def find_by_hash(self, key_hash: str) -> ApiKey | None:
         """[FR-03] Return the key with this hash, revoked or not, or None.

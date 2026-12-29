@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] Settings read from the TASKQ_* environment variables.
+"""[FR-01] [FR-02] [FR-05] Settings read from the TASKQ_* environment variables.
 
-Citations: SPEC.md:291; SPEC.md:293
+Citations: SPEC.md:291; SPEC.md:293; SPEC.md:296-297
 """
 
 import os
@@ -9,23 +9,28 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Settings:
-    """[FR-01] [FR-02] Service configuration; the database URL is kept out of repr().
+    """[FR-01] [FR-02] [FR-05] Service configuration; the database URL is kept out of repr().
 
-    `task_timeout` is in seconds.
+    `task_timeout` is in seconds. `rate_burst` is the capacity of a token bucket and
+    `rate_per_sec` the number of tokens it regains each second.
 
-    Citations: SPEC.md:291; SPEC.md:293; SRS.md:47
+    Citations: SPEC.md:291; SPEC.md:293; SPEC.md:296-297; SRS.md:47; SRS.md:85
     """
 
     db_url: str = field(repr=False)
     task_timeout: float
+    rate_burst: int
+    rate_per_sec: float
 
 
 def load_settings() -> Settings:
-    """[FR-01] [FR-02] Read the settings from the current environment.
+    """[FR-01] [FR-02] [FR-05] Read the settings from the current environment.
 
-    Citations: SPEC.md:291; SPEC.md:293; SRS.md:47
+    Citations: SPEC.md:291; SPEC.md:293; SPEC.md:296-297; SRS.md:47; SRS.md:85
     """
     return Settings(
         db_url=os.environ.get("TASKQ_DB_URL", "sqlite:///./taskq.db"),
         task_timeout=float(os.environ.get("TASKQ_TASK_TIMEOUT", "10.0")),
+        rate_burst=int(os.environ.get("TASKQ_RATE_BURST", "20")),
+        rate_per_sec=float(os.environ.get("TASKQ_RATE_PER_SEC", "5.0")),
     )

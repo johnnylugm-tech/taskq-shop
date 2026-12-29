@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] [FR-03] Task, run and API key records passed between the layers.
+"""[FR-01] [FR-02] [FR-03] [FR-05] Records passed between the layers.
 
-Citations: SPEC.md:308-309; SPEC.md:312; SPEC.md:97
+Citations: SPEC.md:308-309; SPEC.md:312-313; SPEC.md:97
 """
 
 from dataclasses import dataclass
@@ -83,6 +83,19 @@ class ApiKey:
         Citations: SPEC.md:106; SRS.md:63
         """
         return self.revoked_at is not None
+
+
+@dataclass(frozen=True)
+class Bucket:
+    """[FR-05] Token bucket of one API key; `tokens` is the level at `updated_at`.
+
+    Citations: SPEC.md:313; SRS.md:87; SAD.md:40
+    """
+
+    key_id: str
+    tokens: float
+    updated_at: datetime
+    rejected_total: int
 
 
 @dataclass(frozen=True)
