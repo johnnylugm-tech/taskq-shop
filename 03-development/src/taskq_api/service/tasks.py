@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 from taskq_api.errors import ConflictError, NotFoundError, ValidationFailedError
 from taskq_api.models.records import PageKey, Task, TaskStatus
-from taskq_api.repository.session import UnitOfWork
+from taskq_api.repository.session import Repositories, UnitOfWork
 
 MAX_COMMAND_LENGTH = 1000
 FORBIDDEN_CHARACTERS = frozenset(";|&$><`")
@@ -77,6 +77,17 @@ def _decode_cursor(cursor: str) -> PageKey:
         raise ValidationFailedError("The cursor is malformed.") from error
 
 
+def _require_task(repositories: Repositories, task_id: str) -> Task:
+    """[FR-01] Return the task or raise NotFoundError, inside the caller's transaction.
+
+    Citations: SPEC.md:89; SRS.md:32
+    """
+    task = repositories.tasks.get(task_id)
+    if task is None:
+        raise NotFoundError("The task does not exist.")
+    return task
+
+
 def create_task(uow: UnitOfWork, command: str, name: str | None) -> Task:
     """[FR-01] Validate and store a new pending task.
 
@@ -101,10 +112,7 @@ def get_task(uow: UnitOfWork, task_id: str) -> Task:
     Citations: SPEC.md:84; SRS.md:27; SRS.md:32
     """
     with uow.transaction() as repositories:
-        task = repositories.tasks.get(task_id)
-    if task is None:
-        raise NotFoundError("The task does not exist.")
-    return task
+        return _require_task(repositories, task_id)
 
 
 def list_tasks(
@@ -128,7 +136,6 @@ def delete_task(uow: UnitOfWork, task_id: str) -> None:
     Citations: SPEC.md:86; SRS.md:29; SRS.md:32; SRS.md:35
     """
     with uow.transaction() as repositories:
-        if repositories.tasks.get(task_id) is None:
-            raise NotFoundError("The task does not exist.")
+        _require_task(repositories, task_id)
         if not repositories.tasks.delete_unless_running(task_id):
             raise ConflictError("A running task cannot be deleted.")

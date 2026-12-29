@@ -69,12 +69,12 @@ class TaskRepository:
 
         Citations: SPEC.md:90; SRS.md:28; SRS.md:33
         """
-        sort_key = tuple_(TaskRow.created_at, TaskRow.id)
-        query = select(TaskRow).order_by(TaskRow.created_at.desc(), TaskRow.id.desc())
+        sort_columns = (TaskRow.created_at, TaskRow.id)
+        query = select(TaskRow).order_by(*(column.desc() for column in sort_columns))
         if status is not None:
             query = query.where(TaskRow.status == status.value)
         if after is not None:
-            query = query.where(sort_key < (after.created_at, after.id))
+            query = query.where(tuple_(*sort_columns) < (after.created_at, after.id))
         return [_to_record(row) for row in self._session.scalars(query.limit(limit))]
 
     def delete_unless_running(self, task_id: str) -> bool:

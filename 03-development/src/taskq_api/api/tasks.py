@@ -6,9 +6,10 @@ the single guard dependency that those requirements add to this router.
 Citations: SPEC.md:79-91; SRS.md:26-35
 """
 
+from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Query
 
 from taskq_api.api.deps import RequestUnitOfWork
 from taskq_api.api.schemas import TaskCreate, TaskOut, TaskPage
@@ -24,7 +25,7 @@ router = APIRouter(prefix="/v1/tasks", tags=["tasks"])
 
 @router.post(
     "",
-    status_code=status.HTTP_201_CREATED,
+    status_code=HTTPStatus.CREATED,
     summary="Create a task",
     description="Store a pending task. The optional name must be unique.",
 )
@@ -71,7 +72,7 @@ async def get_task(task_id: str, uow: RequestUnitOfWork) -> TaskOut:
 
 @router.delete(
     "/{task_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
+    status_code=HTTPStatus.NO_CONTENT,
     summary="Delete a task",
     description="Delete a task and its results. A running task is not deleted.",
 )
