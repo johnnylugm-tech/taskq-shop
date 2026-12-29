@@ -12,7 +12,7 @@
   },
   "coverage": {
     "omit": [],
-    "statements_measured": 816,
+    "statements_measured": 846,
     "statements_omitted": 0
   },
   "gate": 1,
@@ -27,6 +27,16 @@
       "file": "03-development/tests/test_fr06.py",
       "line": 305,
       "note": "no endpoint returns tasks with embedded relations (SRS FR-01-deferred-6,"
+    },
+    {
+      "file": "03-development/tests/test_fr08.py",
+      "line": 239,
+      "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr08.py",
+      "line": 294,
+      "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
     }
   ],
   "stubbed_boundaries": {
