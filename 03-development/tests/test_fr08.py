@@ -22,13 +22,16 @@ import time
 
 import pytest
 from test_fr01 import AMPLE_TOKENS
-from test_fr02 import RunApi, RunDatabase
+from test_fr02 import RunDatabase
 
 from taskq_api.app import create_app
 from taskq_api.config import load_settings
 from taskq_api.service.runner.process import run_command
+from support.fr08 import (
+    ChildRecorder,
+    RunnerApi,
+)
 
-START_DEADLINE_S = 10.0
 SHUTDOWN_MARGIN_S = 5.0  # for a shutdown or a timeout; far below the 30 s that the long commands would take
 
 
@@ -57,65 +60,6 @@ def _child_pids(parent_pid):
     listed = subprocess.run(["pgrep", "-P", str(parent_pid)], capture_output=True, text=True,
                             check=False)
     return [int(pid) for pid in listed.stdout.split()]
-
-
-class ChildRecorder:
-    """Starts the real children and remembers them, their peak number and their starters."""
-
-    def __init__(self, real_exec):
-        self._real_exec = real_exec
-        self._starting = 0
-        self.processes = []
-        self.starters = []
-        self.peak_running = 0
-
-    async def __call__(self, *argv, **kwargs):
-        self.starters.append(asyncio.current_task())
-        self._starting += 1
-        running = sum(process.returncode is None for process in self.processes)
-        self.peak_running = max(self.peak_running, running + self._starting)
-        try:
-            process = await self._real_exec(*argv, **kwargs)
-            self.processes.append(process)
-        finally:
-            self._starting -= 1
-        return process
-
-
-class RunnerApi(RunApi):
-    """Client whose app can be shut down, or cancelled, in the middle of a test."""
-
-    running = False
-
-    def start(self):
-        super().start()
-        self.running = True
-
-    def stop(self):
-        """Shut the service down; does nothing the second time."""
-        if self.running:
-            self.running = False
-            super().stop()
-
-    def cancel(self):
-        """Cancel the lifespan and return the name of the exception that comes out of it."""
-        self.running = False
-        try:
-            return self.runner.run(self._cancel())
-        finally:
-            self.runner.close()
-
-    async def _cancel(self):
-        self.lifespan.cancel()
-        (outcome,) = await asyncio.gather(self.lifespan, return_exceptions=True)
-        return type(outcome).__name__
-
-    def wait_until(self, condition):
-        """Let the event loop work until the condition holds."""
-        deadline = time.monotonic() + START_DEADLINE_S
-        while not condition():
-            assert time.monotonic() < deadline, "the expected state was not reached"
-            self.runner.run(asyncio.sleep(0.01))
 
 
 @pytest.fixture

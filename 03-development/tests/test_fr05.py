@@ -28,8 +28,6 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 from sqlalchemy import event
-from sqlalchemy.dialects import postgresql
-from sqlalchemy.orm import Session
 from test_fr01 import EPOCH, PROBLEM_JSON
 from test_fr03 import KeyApi, KeyDatabase, _sha256
 
@@ -40,6 +38,10 @@ from taskq_api.models.records import Scope
 from taskq_api.repository.session import open_engine, open_unit_of_work
 from taskq_api.service.admin import create_key
 from taskq_api.service.rate_limit import consume, refill
+from support.fr05 import (  # noqa: F401  (fixtures and re-exports)
+    bucket_selects as bucket_selects,
+    transactions as transactions,
+)
 
 KEY_A = "limited-key-a"
 KEY_B = "limited-key-b"
@@ -270,35 +272,6 @@ def test_fr05_consume_state_transition_under_concurrent_load(
     bucket = db.bucket(key_id)
     assert 0 <= bucket["tokens"] < 1
     assert bucket["rejected_total"] == int(callers) - int(burst)
-
-
-@pytest.fixture
-def bucket_selects():
-    """Every SELECT on rate_buckets passed to a Session, compiled for PostgreSQL."""
-    compiled = []
-
-    def record(state):
-        if state.is_select:
-            sql = str(state.statement.compile(dialect=postgresql.dialect()))
-            if "rate_buckets" in sql:
-                compiled.append(sql)
-
-    event.listen(Session, "do_orm_execute", record)
-    yield compiled
-    event.remove(Session, "do_orm_execute", record)
-
-
-@pytest.fixture
-def transactions():
-    """One entry for every transaction a Session begins."""
-    begun = []
-
-    def record(session, transaction, connection):
-        begun.append(transaction)
-
-    event.listen(Session, "after_begin", record)
-    yield begun
-    event.remove(Session, "after_begin", record)
 
 
 @pytest.fixture
