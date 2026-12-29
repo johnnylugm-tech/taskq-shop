@@ -1,0 +1,59 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Every FR-05 requirement maps to an assertion that fails on violation (checked by reading; the file's 16 cases pass, no mutations were run). Per-token bucket: test_fr05.py:392 and :394 fail if keys share a bucket. Capacity TASKQ_RATE_BURST: :165 and :170 fail if the env value 3 does not drive new and refilled buckets; :157 checks the cap and :139 the SPEC default 20. Refill TASKQ_RATE_PER_SEC: :180 fails if the env value 0.001 is not the rate used; :140 checks the SPEC default 5.0. Over limit: :194 checks status 429, :195 the problem+json content type, :205 Retry-After in seconds (8-10 s, derived from 1 token at 0.1/s). State in database, consistent across workers: :243, :244 and :247 fail if each app keeps its own bucket. Single transaction: :324 and :341, plus :331-332 and :336. Row-level lock: :327 fails without FOR UPDATE in the PostgreSQL-compiled SELECT, :334 without BEGIN IMMEDIATE on SQLite; :265 and :270 fail on lost updates. /healthz and /readyz exempt: :359 and :361 fail if either is limited, with :355 as the control proving the key is exhausted.",
+  "citations": [
+    "SPEC.md:117",
+    "SPEC.md:118",
+    "SPEC.md:119",
+    "SPEC.md:120",
+    "SPEC.md:296-297",
+    "03-development/tests/test_fr05.py:139-140",
+    "03-development/tests/test_fr05.py:157",
+    "03-development/tests/test_fr05.py:165",
+    "03-development/tests/test_fr05.py:170",
+    "03-development/tests/test_fr05.py:180",
+    "03-development/tests/test_fr05.py:194-195",
+    "03-development/tests/test_fr05.py:205",
+    "03-development/tests/test_fr05.py:243-248",
+    "03-development/tests/test_fr05.py:265-270",
+    "03-development/tests/test_fr05.py:324-336",
+    "03-development/tests/test_fr05.py:341",
+    "03-development/tests/test_fr05.py:355-362",
+    "03-development/tests/test_fr05.py:392-394"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "d4aef0c34798d1a10aa2f1c21708940641052949b272c9aada26e18a859c8c2f",
+    "declared_tests": [
+      "test_fr05_bucket_state_shared_across_workers_via_database",
+      "test_fr05_bucket_update_single_transaction_with_row_lock",
+      "test_fr05_consume_state_transition_under_concurrent_load",
+      "test_fr05_health_endpoints_are_not_rate_limited",
+      "test_fr05_over_limit_returns_429_problem_json_with_retry_after",
+      "test_fr05_rate_limit_config_defaults_burst_20_rate_5",
+      "test_fr05_rate_limit_recovers_after_refill",
+      "test_fr05_request_within_limit_returns_200",
+      "test_fr05_token_bucket_refills_at_rate_and_caps_at_burst",
+      "test_fr05_token_buckets_are_independent_per_key"
+    ],
+    "assertion_digests": {
+      "test_fr05_bucket_state_shared_across_workers_via_database": "7180031d494c07668e24e3fac41298f86475006405bf31e7c4ed275d2ea11e47",
+      "test_fr05_bucket_update_single_transaction_with_row_lock": "819986ae3ad80f8c74cb8cb93c43f9baef5d8422960a870503ad2c12c2ee5370",
+      "test_fr05_consume_state_transition_under_concurrent_load": "a364d4570153b4bea3019f768a77b63cd255f3e0cb2d6ae3194e4d2ab6f25c96",
+      "test_fr05_health_endpoints_are_not_rate_limited": "6925eda2d516ac20331ad7babf4a5cd8b989edb6f78bd016b4dc146804959217",
+      "test_fr05_over_limit_returns_429_problem_json_with_retry_after": "acebb7d0b649a5e6b4bde53e7f8ceef7456967840a653206b23cad426cfec3eb",
+      "test_fr05_rate_limit_config_defaults_burst_20_rate_5": "201906d858edfddea6f865cc84edd977a29c2c6a5db160592996bc97b0ce0657",
+      "test_fr05_rate_limit_recovers_after_refill": "ab93fb8af47665a5f38456c05b24e5f3c03b61567c804bd95e5e8b00126143f1",
+      "test_fr05_request_within_limit_returns_200": "ba7e7feeef6c70df69d6bf06448ad67b83076676686d54ee70f23b36b2c2f00e",
+      "test_fr05_token_bucket_refills_at_rate_and_caps_at_burst": "8d3f98475005a5dc3e864ca99c60ad4fad0dd0c6213e95b38734390b3f3b1f06",
+      "test_fr05_token_buckets_are_independent_per_key": "6f5f8abe5df6a28685bcda0e673fed85740a2e8c8fe7b1925736d215c2da2dcb"
+    },
+    "test_files": [
+      "03-development/tests/test_fr05.py"
+    ]
+  }
+}
