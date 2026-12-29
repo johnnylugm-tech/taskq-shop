@@ -61,4 +61,4 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   64      0   100%
 ------------------------------------------------------------------------------------------
 TOTAL                                                         1050      0   100%
-215 passed, 1 warning in 17.33s
+215 passed, 1 warning in 17.39s
