@@ -11,14 +11,14 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 
 ## 2. Status at authoring time
 
-- 193 cases: 157 from TEST_INVENTORY.yaml, 36 added for existing test functions that have no inventory entry.
+- 195 cases: 157 from TEST_INVENTORY.yaml, 38 added for existing test functions that have no inventory entry.
 - `present` = a function of that name exists under `03-development/tests` (existence only; this plan records no execution result).
-- `MISSING` = 45 inventory cases whose named function does not exist there. They are open work.
+- `MISSING` = 0 inventory cases whose named function does not exist there.
 - `harness` = 6 cases with no test function, verified by a harness run.
 
 ## 3. Risks
 
-- NFR cases marked `MISSING` have no executable evidence until written.
+- `present` is not evidence that a case passes or that its assertions match the expected output; the test run establishes that.
 - Latency thresholds (NFR-01) depend on the host machine.
 - Timeout, drain and concurrency cases use real subprocesses and short deadlines, so they can be timing-sensitive.
 - Row locking on PostgreSQL is not exercised against a live server.
@@ -208,34 +208,34 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N01-01 | AC-N1.1 | Boundary | P1 | GET task latency | 10,000 rows, 200 rounds, SQLite file | p95 < 30 ms | `test_nfr01_get_task_p95_under_30ms_with_10000_rows` | MISSING |
-| TC-N01-02 | AC-N1.2 | Boundary | P1 | List latency | 10,000 rows, limit=50, 100 rounds | p95 < 80 ms | `test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows` | MISSING |
-| TC-N01-03 | AC-N1.3 | Edge | P0 | Constant statement count | list with 1 row and 50 rows | same SQL count | `test_nfr01_list_sql_statement_count_constant_across_row_counts` | MISSING |
-| TC-N01-04 | AC-N1.4 | Positive | P2 | Measurement tool | inspect latency tests | use pytest-benchmark | `test_nfr01_latency_tests_measure_with_pytest_benchmark` | MISSING |
+| TC-N01-01 | AC-N1.1 | Boundary | P1 | GET task latency | 10,000 rows, 200 rounds, SQLite file | p95 < 30 ms | `test_nfr01_get_task_p95_under_30ms_with_10000_rows` | present |
+| TC-N01-02 | AC-N1.2 | Boundary | P1 | List latency | 10,000 rows, limit=50, 100 rounds | p95 < 80 ms | `test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows` | present |
+| TC-N01-03 | AC-N1.3 | Edge | P0 | Constant statement count | list with 1 row and 50 rows | same SQL count | `test_nfr01_list_sql_statement_count_constant_across_row_counts` | present |
+| TC-N01-04 | AC-N1.4 | Positive | P2 | Measurement tool | inspect latency tests | use pytest-benchmark | `test_nfr01_latency_tests_measure_with_pytest_benchmark` | present |
 
 ### NFR-02: HTTP 與資料層安全 (security)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N02-01 | AC-N2.1 | Negative | P0 | No shell, eval, exec | scan 03-development/src (builtin-call reading, SRS 7 NFR-99 a) | 0 hits | `test_nfr02_no_shell_eval_exec` | MISSING |
-| TC-N02-02 | AC-N2.2 | Negative | P0 | No SQL built by f-string, % or + | scan sources | 0 hits | `test_nfr02_no_sql_built_by_fstring_percent_or_plus` | MISSING |
-| TC-N02-03 | AC-N2.3 | Positive | P0 | Hashed key, constant-time compare | create and verify a key | hash stored; compare_digest used | `test_nfr02_api_key_hashed_and_compared_in_constant_time` | MISSING |
-| TC-N02-04 | AC-N2.4 | Negative | P0 | 403 hides existence | write key DELETE on existing and unknown id | identical 403 | `test_nfr02_forbidden_response_does_not_reveal_resource_existence` | MISSING |
-| TC-N02-05 | AC-N2.5 | Negative | P0 | Error bodies leak nothing | statuses 401,403,404,409,422,429,500,503 | no trace, SQL or path | `test_nfr02_error_bodies_contain_no_trace_sql_or_path` | MISSING |
+| TC-N02-01 | AC-N2.1 | Negative | P0 | No shell, eval, exec | scan 03-development/src (builtin-call reading, SRS 7 NFR-99 a) | 0 hits | `test_nfr02_no_shell_eval_exec` | present |
+| TC-N02-02 | AC-N2.2 | Negative | P0 | No SQL built by f-string, % or + | scan sources | 0 hits | `test_nfr02_no_sql_built_by_fstring_percent_or_plus` | present |
+| TC-N02-03 | AC-N2.3 | Positive | P0 | Hashed key, constant-time compare | create and verify a key | hash stored; compare_digest used | `test_nfr02_api_key_hashed_and_compared_in_constant_time` | present |
+| TC-N02-04 | AC-N2.4 | Negative | P0 | 403 hides existence | write key DELETE on existing and unknown id | identical 403 | `test_nfr02_forbidden_response_does_not_reveal_resource_existence` | present |
+| TC-N02-05 | AC-N2.5 | Negative | P0 | Error bodies leak nothing | statuses 401,403,404,409,422,429,500,503 | no trace, SQL or path | `test_nfr02_error_bodies_contain_no_trace_sql_or_path` | present |
 | TC-N02-06 | AC-N2.6 | Boundary | P0 | CORS default deny | TASKQ_CORS_ORIGINS="", Origin https://evil.example | no allow-origin header; preflight 403 problem+json | `test_nfr02_cors_rejects_all_origins_by_default` | present |
 | TC-N02-07 | AC-N2.6 | Negative | P0 | CORS allow list | list=https://ok.example; listed and unlisted origins | listed allowed; unlisted not | `test_nfr02_cors_allows_only_listed_origins` | present |
-| TC-N02-08 | AC-N2.7 | Positive | P0 | bandit | bandit -r 03-development/src/ | 0 HIGH, 0 MEDIUM | `test_nfr02_bandit_reports_no_high_or_medium` | MISSING |
+| TC-N02-08 | AC-N2.7 | Positive | P0 | bandit | bandit -r 03-development/src/ | 0 HIGH, 0 MEDIUM | `test_nfr02_bandit_reports_no_high_or_medium` | present |
 
 ### NFR-03: 錯誤處理、交易與非同步正確性 (error_handling)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N03-01 | AC-N3.1 | Negative | P0 | Commit or rollback per request | no fault and raise after insert | 1 row; 0 rows | `test_nfr03_transaction_commits_or_rolls_back_per_request` | MISSING |
-| TC-N03-02 | AC-N3.2 | Negative | P1 | No bare except or silent pass | AST scan of sources | 0 hits | `test_nfr03_no_bare_except_or_except_exception_pass` | MISSING |
-| TC-N03-03 | AC-N3.3 | Edge | P0 | CancelledError re-raised | cancel in-flight work; inspect handlers | always propagates | `test_nfr03_cancelled_error_is_always_reraised` | MISSING |
-| TC-N03-04 | AC-N3.4 | Negative | P0 | No endless retry | GET /readyz with database down | 503 after a single attempt | `test_nfr03_db_connection_failure_returns_503_without_endless_retry` | MISSING |
-| TC-N03-05 | AC-N3.5 | Edge | P0 | No orphan after timeout | "sleep 30", timeout 0.5 s | no live child | `test_nfr03_task_timeout_leaves_no_orphan_process` | MISSING |
-| TC-N03-06 | AC-N3.6 | Edge | P0 | Failed migration rolls back | v2 data with result_json "not-json"; upgrade | database stays at v2 | `test_nfr03_failed_migration_rolls_back_to_previous_revision` | MISSING |
+| TC-N03-01 | AC-N3.1 | Negative | P0 | Commit or rollback per request | no fault and raise after insert | 1 row; 0 rows | `test_nfr03_transaction_commits_or_rolls_back_per_request` | present |
+| TC-N03-02 | AC-N3.2 | Negative | P1 | No bare except or silent pass | AST scan of sources | 0 hits | `test_nfr03_no_bare_except_or_except_exception_pass` | present |
+| TC-N03-03 | AC-N3.3 | Edge | P0 | CancelledError re-raised | cancel in-flight work; inspect handlers | always propagates | `test_nfr03_cancelled_error_is_always_reraised` | present |
+| TC-N03-04 | AC-N3.4 | Negative | P0 | No endless retry | GET /readyz with database down | 503 after a single attempt | `test_nfr03_db_connection_failure_returns_503_without_endless_retry` | present |
+| TC-N03-05 | AC-N3.5 | Edge | P0 | No orphan after timeout | "sleep 30", timeout 0.5 s | no live child | `test_nfr03_task_timeout_leaves_no_orphan_process` | present |
+| TC-N03-06 | AC-N3.6 | Edge | P0 | Failed migration rolls back | v2 data with result_json "not-json"; upgrade | database stays at v2 | `test_nfr03_failed_migration_rolls_back_to_previous_revision` | present |
 
 ### NFR-04: 敏感資料遮蔽 (security)
 
@@ -243,7 +243,7 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 |---|---|---|---|---|---|---|---|---|
 | TC-N04-01 | AC-N4.1 | Negative | P0 | Redaction patterns | one line per AC-N4.1 secret pattern | whole line becomes [REDACTED] | `test_nfr04_redacts_whole_line_for_each_secret_pattern` | present |
 | TC-N04-02 | AC-N4.1 | Negative | P0 | Redaction in tails, logs, errors | sk- token on stdout, stderr and in a rejected command | secret absent everywhere | `test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies` | present |
-| TC-N04-03 | AC-N4.2 | Negative | P0 | Database URL never exposed | postgresql URL with password; database down and up | password absent from logs, 503 body and metrics | `test_nfr04_db_url_absent_from_logs_errors_and_metrics` | MISSING |
+| TC-N04-03 | AC-N4.2 | Negative | P0 | Database URL never exposed | postgresql URL with password; database down and up | password absent from logs, 503 body and metrics | `test_nfr04_db_url_absent_from_logs_errors_and_metrics` | present |
 | TC-N04-04 | AC-N4.3 | Negative | P0 | Key plaintext not persisted | create admin key, search DB file and logs | 0 hits | `test_nfr04_api_key_plaintext_never_persisted` | present |
 | TC-N04-05 | - | Negative | P0 | Configured logger redacts | record containing an sk- token | [REDACTED]; secret absent | `test_nfr04_configured_logger_emits_redacted_for_secret` | present |
 | TC-N04-06 | - | Negative | P0 | Error detail redacted | AppError whose detail holds a secret | detail is [REDACTED] | `test_nfr04_error_body_replaces_secret_detail_with_redacted` | present |
@@ -253,75 +253,75 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N05-01 | AC-N5.1 | Positive | P2 | Docstrings with requirement refs | scan public symbols | 100% with [FR-XX] or [NFR-XX] | `test_nfr05_public_symbols_have_docstrings_with_requirement_refs` | MISSING |
-| TC-N05-02 | AC-N5.2 | Positive | P2 | OpenAPI summary and description | GET /openapi.json | no operation lacks either | `test_nfr05_openapi_every_endpoint_has_summary_and_description` | MISSING |
+| TC-N05-01 | AC-N5.1 | Positive | P2 | Docstrings with requirement refs | scan public symbols | 100% with [FR-XX] or [NFR-XX] | `test_nfr05_public_symbols_have_docstrings_with_requirement_refs` | present |
+| TC-N05-02 | AC-N5.2 | Positive | P2 | OpenAPI summary and description | GET /openapi.json | no operation lacks either | `test_nfr05_openapi_every_endpoint_has_summary_and_description` | present |
 
 ### NFR-06: 架構分層契約 (architecture_constraints)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N06-01 | AC-N6.1 | Positive | P1 | Layers and independence contracts | parse .importlinter | api > service > repository > models; config/errors independent | `test_nfr06_importlinter_declares_layers_and_independence_contracts` | MISSING |
-| TC-N06-02 | AC-N6.2 | Positive | P1 | Forbidden sqlalchemy contract | parse .importlinter | forbidden for every non-repository module | `test_nfr06_importlinter_forbids_sqlalchemy_outside_repository` | MISSING |
-| TC-N06-03 | AC-N6.3 | Positive | P1 | lint-imports | run lint-imports | exit 0 | `test_nfr06_lint_imports_exits_zero` | MISSING |
-| TC-N06-04 | AC-N6.3 | Negative | P1 | Contract rejects a violation | temporary copy with sqlalchemy import in service or api | lint-imports fails | `test_nfr06_lint_imports_rejects_sqlalchemy_import_in_service_or_api` | MISSING |
-| TC-N06-05 | AC-N6.4 | Negative | P2 | No contract weakening | parse .importlinter | no wildcard ignore_imports; no downgraded contract | `test_nfr06_importlinter_has_no_wildcard_ignore_or_downgraded_contract` | MISSING |
-| TC-N06-06 | AC-N6.5 | Edge | P2 | CRG cohesion rule untouched | inspect configuration | crg_cohesion_healthy at default | `test_nfr06_crg_cohesion_healthy_left_at_default` | MISSING |
+| TC-N06-01 | AC-N6.1 | Positive | P1 | Layers and independence contracts | parse .importlinter | api > service > repository > models; config/errors independent | `test_nfr06_importlinter_declares_layers_and_independence_contracts` | present |
+| TC-N06-02 | AC-N6.2 | Positive | P1 | Forbidden sqlalchemy contract | parse .importlinter | forbidden for every non-repository module | `test_nfr06_importlinter_forbids_sqlalchemy_outside_repository` | present |
+| TC-N06-03 | AC-N6.3 | Positive | P1 | lint-imports | run lint-imports | exit 0 | `test_nfr06_lint_imports_exits_zero` | present |
+| TC-N06-04 | AC-N6.3 | Negative | P1 | Contract rejects a violation | temporary copy with sqlalchemy import in service or api | lint-imports fails | `test_nfr06_lint_imports_rejects_sqlalchemy_import_in_service_or_api` | present |
+| TC-N06-05 | AC-N6.4 | Negative | P2 | No contract weakening | parse .importlinter | no wildcard ignore_imports; no downgraded contract | `test_nfr06_importlinter_has_no_wildcard_ignore_or_downgraded_contract` | present |
+| TC-N06-06 | AC-N6.5 | Edge | P2 | CRG cohesion rule untouched | inspect configuration | crg_cohesion_healthy at default | `test_nfr06_crg_cohesion_healthy_left_at_default` | present |
 
 ### NFR-07: 依賴與授權合規 (license_compliance)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N07-01 | AC-N7.1 | Positive | P1 | Pins and lock | requirements.txt and requirements.lock | every runtime line ==; transitive locked | `test_nfr07_requirements_pinned_and_lock_covers_transitive` | MISSING |
-| TC-N07-02 | AC-N7.2 | Negative | P1 | Licence allow list | every dependency in scope | only MIT, MIT-0, BSD-2/3, Apache-2.0, PSF | `test_nfr07_every_dependency_license_is_in_allowlist` | MISSING |
-| TC-N07-03 | AC-N7.3 | Edge | P1 | Runtime tree licences | pip-licenses over runtime tree (SRS 7 NFR-99 b) | all allowed | `test_nfr07_runtime_dependency_licenses` | MISSING |
-| TC-N07-04 | AC-N7.4 | Positive | P2 | SBOM | 08-config/SBOM.json | name, version, license, direct or transitive per entry | `test_nfr07_sbom_lists_name_version_license_and_relation` | MISSING |
-| TC-N07-05 | AC-N7.5 | Positive | P2 | Dev requirements | requirements-dev.txt | import-linter, pip-licenses, mutmut, pytest-benchmark, httpx declared | `test_nfr07_requirements_dev_declares_required_tools` | MISSING |
+| TC-N07-01 | AC-N7.1 | Positive | P1 | Pins and lock | requirements.txt and requirements.lock | every runtime line ==; transitive locked | `test_nfr07_requirements_pinned_and_lock_covers_transitive` | present |
+| TC-N07-02 | AC-N7.2 | Negative | P1 | Licence allow list | every dependency in scope | only MIT, MIT-0, BSD-2/3, Apache-2.0, PSF | `test_nfr07_every_dependency_license_is_in_allowlist` | present |
+| TC-N07-03 | AC-N7.3 | Edge | P1 | Runtime tree licences | pip-licenses over runtime tree (SRS 7 NFR-99 b) | all allowed | `test_nfr07_runtime_dependency_licenses` | present |
+| TC-N07-04 | AC-N7.4 | Positive | P2 | SBOM | 08-config/SBOM.json | name, version, license, direct or transitive per entry | `test_nfr07_sbom_lists_name_version_license_and_relation` | present |
+| TC-N07-05 | AC-N7.5 | Positive | P2 | Dev requirements | requirements-dev.txt | import-linter, pip-licenses, mutmut, pytest-benchmark, httpx declared | `test_nfr07_requirements_dev_declares_required_tools` | present |
 
 ### NFR-08: 變異測試 (mutation_testing)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N08-01 | AC-N8.1 | Positive | P1 | Mutation testing enabled | .methodology/harness_config.json | features.mutation_testing true | `test_nfr08_harness_config_enables_mutation_testing` | MISSING |
+| TC-N08-01 | AC-N8.1 | Positive | P1 | Mutation testing enabled | .methodology/harness_config.json | features.mutation_testing true | `test_nfr08_harness_config_enables_mutation_testing` | present |
 | TC-N08-02 | AC-N8.2 | Boundary | P1 | Mutation score threshold | mutmut run on service/ and repository/ | score >= 70 | none: verified by harness mutation_testing dimension (mutmut run) | harness |
-| TC-N08-03 | AC-N8.3 | Positive | P2 | Mutation scope and reason | harness_config.json | service and repository only, reason recorded | `test_nfr08_mutation_scope_limited_to_service_and_repository_with_reason` | MISSING |
+| TC-N08-03 | AC-N8.3 | Positive | P2 | Mutation scope and reason | harness_config.json | service and repository only, reason recorded | `test_nfr08_mutation_scope_limited_to_service_and_repository_with_reason` | present |
 
 ### NFR-09: 驗證真實性(零 skip 鐵律) (test_assertion_quality)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N09-01 | AC-N9.1 | Negative | P0 | No skip or xfail | scan test sources | 0 skip, skipif, xfail | `test_nfr09_no_skip_skipif_xfail_in_test_sources` | MISSING |
+| TC-N09-01 | AC-N9.1 | Negative | P0 | No skip or xfail | scan test sources | 0 skip, skipif, xfail | `test_nfr09_no_skip_skipif_xfail_in_test_sources` | present |
 | TC-N09-02 | AC-N9.2 | Boundary | P0 | Zero skipped, all green | pytest 03-development/tests -q | skipped = 0; no failures | none: verified by harness suite run zero-skip check (phase_truth_verifier) | harness |
-| TC-N09-03 | AC-N9.3 | Negative | P0 | Every test asserts | AST scan of tests | zero_assert = 0 | `test_nfr09_every_test_function_has_an_assert` | MISSING |
-| TC-N09-04 | AC-N9.4 | Negative | P0 | No test exclusion | scan configuration and commands | no --ignore, -k, --deselect, collect_ignore, removed testpaths | `test_nfr09_no_test_exclusion_via_ignore_deselect_or_testpaths` | MISSING |
-| TC-N09-05 | AC-N9.5 | Edge | P1 | Migration tests use a real file | inspect FR-07 tests | SQLite file, not in-memory | `test_nfr09_migration_tests_use_sqlite_file_not_in_memory` | MISSING |
+| TC-N09-03 | AC-N9.3 | Negative | P0 | Every test asserts | AST scan of tests | zero_assert = 0 | `test_nfr09_every_test_function_has_an_assert` | present |
+| TC-N09-04 | AC-N9.4 | Negative | P0 | No test exclusion | scan configuration and commands | no --ignore, -k, --deselect, collect_ignore, removed testpaths | `test_nfr09_no_test_exclusion_via_ignore_deselect_or_testpaths` | present |
+| TC-N09-05 | AC-N9.5 | Edge | P1 | Migration tests use a real file | inspect FR-07 tests | SQLite file, not in-memory | `test_nfr09_migration_tests_use_sqlite_file_not_in_memory` | present |
 | TC-N09-06 | AC-N9.6 | Positive | P1 | Traceability status | TRACEABILITY_MATRIX.md | VERIFIED only for executed, passing tests | none: verified by harness-rendered TRACEABILITY_MATRIX.md from live test results | harness |
-| TC-N09-07 | AC-N9.7 | Edge | P1 | High-risk modules tested | four modules of AC-N9.7 | each has dedicated tests | `test_nfr09_high_risk_modules_each_have_dedicated_tests` | MISSING |
+| TC-N09-07 | AC-N9.7 | Edge | P1 | High-risk modules tested | four modules of AC-N9.7 | each has dedicated tests | `test_nfr09_high_risk_modules_each_have_dedicated_tests` | present |
 
 ### NFR-10: 整合覆蓋 (integration_coverage)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
 | TC-N10-01 | AC-N10.1 | Boundary | P0 | Integration line coverage | pytest 03-development/tests/integration --cov | >= 80% | none: verified by harness integration_coverage dimension (pytest-cov on the integration suite) | harness |
-| TC-N10-02 | AC-N10.2 | Negative | P1 | Tests drive the app over ASGI | scan integration tests | ASGITransport; no direct handler calls | `test_nfr10_integration_tests_drive_app_via_asgitransport` | MISSING |
-| TC-N10-03 | AC-N10.3 | Positive | P1 | Required scenarios present | scan integration suite | CRUD chain, 401/403/404/409/422/429/503, migration, rate limit, drain | `test_nfr10_integration_suite_covers_required_scenarios` | MISSING |
+| TC-N10-02 | AC-N10.2 | Negative | P1 | Tests drive the app over ASGI | scan integration tests | ASGITransport; no direct handler calls | `test_nfr10_integration_tests_drive_app_via_asgitransport` | present |
+| TC-N10-03 | AC-N10.3 | Positive | P1 | Required scenarios present | scan integration suite | CRUD chain, 401/403/404/409/422/429/503, migration, rate limit, drain | `test_nfr10_integration_suite_covers_required_scenarios` | present |
 | TC-N10-04 | AC-N10.4 | Boundary | P0 | Total line coverage | pytest 03-development/tests --cov | TOTAL 100% | none: verified by harness test_coverage dimension (pytest-cov over the whole suite) | harness |
 
 ### NFR-11: 可讀性 (readability)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N11-01 | AC-N11.1 | Boundary | P1 | Maintainability index | LLOC-weighted radon MI | >= 80 | `test_nfr11_project_maintainability_index_at_least_80` | MISSING |
-| TC-N11-02 | AC-N11.2 | Boundary | P1 | Cyclomatic complexity | every function | <= 10 | `test_nfr11_function_cyclomatic_complexity_at_most_10` | MISSING |
-| TC-N11-03 | AC-N11.3 | Boundary | P2 | File and directory size | all source files and directories | <= 400 lines; <= 15 files | `test_nfr11_file_line_and_directory_file_limits` | MISSING |
-| TC-N11-04 | AC-N11.4 | Boundary | P2 | Handler length | every API handler | <= 40 lines | `test_nfr11_api_handlers_at_most_40_lines` | MISSING |
+| TC-N11-01 | AC-N11.1 | Boundary | P1 | Maintainability index | LLOC-weighted radon MI | >= 80 | `test_nfr11_project_maintainability_index_at_least_80` | present |
+| TC-N11-02 | AC-N11.2 | Boundary | P1 | Cyclomatic complexity | every function | <= 10 | `test_nfr11_function_cyclomatic_complexity_at_most_10` | present |
+| TC-N11-03 | AC-N11.3 | Boundary | P2 | File and directory size | all source files and directories | <= 400 lines; <= 15 files | `test_nfr11_file_line_and_directory_file_limits` | present |
+| TC-N11-04 | AC-N11.4 | Boundary | P2 | Handler length | every API handler | <= 40 lines | `test_nfr11_api_handlers_at_most_40_lines` | present |
 
 ### NFR-12: 系統驗證目標 (execute_verification_target)
 
 | TC ID | AC | Category | Pri | Description | Input | Expected output | Test function | Status |
 |---|---|---|---|---|---|---|---|---|
-| TC-N12-01 | AC-N12.1 | Positive | P1 | verify-system chain | parse Makefile | upgrade, tests, /healthz and /readyz smoke, downgrade base, upgrade | `test_nfr12_makefile_verify_system_chains_required_steps` | MISSING |
+| TC-N12-01 | AC-N12.1 | Positive | P1 | verify-system chain | parse Makefile | upgrade, tests, /healthz and /readyz smoke, downgrade base, upgrade | `test_nfr12_makefile_verify_system_chains_required_steps` | present |
 | TC-N12-02 | AC-N12.2 | Positive | P0 | verify-system result | make verify-system | exit 0 and stdout verify-system: PASS | none: verified by harness execute_verification_target dimension (make verify-system) | harness |
-| TC-N12-03 | AC-N12.3 | Boundary | P2 | .env.example variables | grep -c "^TASKQ_" .env.example | 12, each commented | `test_nfr12_env_example_declares_twelve_commented_taskq_variables` | MISSING |
+| TC-N12-03 | AC-N12.3 | Boundary | P2 | .env.example variables | grep -c "^TASKQ_" .env.example | 12, each commented | `test_nfr12_env_example_declares_twelve_commented_taskq_variables` | present |
 
 ## 6. Cross-requirement integration cases
 
@@ -334,10 +334,12 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 | TC-INT-05 | - | Edge | P0 | Migration versus readiness | downgrade then upgrade a served database | 503 then 200; task kept | `test_migration_round_trip_moves_readiness_and_keeps_tasks` | present |
 | TC-INT-06 | - | Positive | P1 | Drain end to end | shutdown with a run in flight | task done | `test_shutdown_drains_the_run_in_flight` | present |
 | TC-INT-07 | - | Positive | P2 | Seed then list | python -m taskq_api seed | 3 tasks listed | `test_seed_command_adds_tasks_that_the_api_lists` | present |
+| TC-INT-08 | - | Positive | P1 | Served app starts and answers health routes | GET each parametrized health route | the expected status | `test_app_starts_and_health_endpoint_returns_200` | present |
+| TC-INT-09 | - | Positive | P0 | API, database and runner wired through `taskq_api.app` | create and run "echo wired" | done; exit_code 0; stdout "wired"; task_results row for the run | `test_e2e_api_to_database_and_runner_wired` | present |
 
 ## 7. Coverage summary
 
-| Requirement | Cases | Positive | Negative | Boundary | Edge | MISSING |
+| Requirement | Cases | Positive | Negative | Boundary | Edge | present |
 |---|---|---|---|---|---|---|
 | FR-01 | 25 | 5 | 11 | 4 | 5 | 0 |
 | FR-02 | 18 | 6 | 6 | 4 | 2 | 0 |
@@ -349,15 +351,15 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 | FR-08 | 15 | 3 | 4 | 6 | 2 | 0 |
 | FR-09 | 11 | 5 | 2 | 3 | 1 | 0 |
 | FR-10 | 8 | 3 | 2 | 1 | 2 | 0 |
-| NFR-01 | 4 | 1 | 0 | 2 | 1 | 4 |
-| NFR-02 | 8 | 2 | 5 | 1 | 0 | 6 |
-| NFR-03 | 6 | 0 | 3 | 0 | 3 | 6 |
-| NFR-04 | 7 | 0 | 6 | 0 | 1 | 1 |
-| NFR-05 | 2 | 2 | 0 | 0 | 0 | 2 |
-| NFR-06 | 6 | 3 | 2 | 0 | 1 | 6 |
-| NFR-07 | 5 | 3 | 1 | 0 | 1 | 5 |
-| NFR-08 | 3 | 2 | 0 | 1 | 0 | 2 |
-| NFR-09 | 7 | 1 | 3 | 1 | 2 | 5 |
-| NFR-10 | 4 | 1 | 1 | 2 | 0 | 2 |
-| NFR-11 | 4 | 0 | 0 | 4 | 0 | 4 |
-| NFR-12 | 3 | 2 | 0 | 1 | 0 | 2 |
+| NFR-01 | 4 | 1 | 0 | 2 | 1 | 0 |
+| NFR-02 | 8 | 2 | 5 | 1 | 0 | 0 |
+| NFR-03 | 6 | 0 | 3 | 0 | 3 | 0 |
+| NFR-04 | 7 | 0 | 6 | 0 | 1 | 0 |
+| NFR-05 | 2 | 2 | 0 | 0 | 0 | 0 |
+| NFR-06 | 6 | 3 | 2 | 0 | 1 | 0 |
+| NFR-07 | 5 | 3 | 1 | 0 | 1 | 0 |
+| NFR-08 | 3 | 2 | 0 | 1 | 0 | 0 |
+| NFR-09 | 7 | 1 | 3 | 1 | 2 | 0 |
+| NFR-10 | 4 | 1 | 1 | 2 | 0 | 0 |
+| NFR-11 | 4 | 0 | 0 | 4 | 0 | 0 |
+| NFR-12 | 3 | 2 | 0 | 1 | 0 | 0 |
