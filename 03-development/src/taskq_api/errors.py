@@ -1,15 +1,17 @@
-"""[FR-01] [FR-03] [FR-04] [FR-05] [FR-09] Domain errors carrying their HTTP status and problem type.
+"""[FR-01] [FR-03] [FR-04] [FR-05] [FR-09] [FR-10] Errors carrying their HTTP status and problem type.
 
-Citations: SPEC.md:337-343; SRS.md:30-35; SRS.md:86; SRS.md:145-147
+Citations: SPEC.md:337-344; SRS.md:30-35; SRS.md:86; SRS.md:145-147; SRS.md:163
 """
 
 from collections.abc import Mapping
 
 
 class AppError(Exception):
-    """[FR-01] Base domain error; `detail` must be safe to show to a client.
+    """[FR-01] [FR-10] Base error; `detail` must be safe to show to a client.
 
-    Citations: SPEC.md:337-341
+    The base class itself stands for an unexpected failure.
+
+    Citations: SPEC.md:166; SPEC.md:337-344; SRS.md:161
     """
 
     status = 500
@@ -64,6 +66,19 @@ class NotFoundError(AppError):
     status = 404
     type = "/errors/not-found"
     title = "Not found"
+
+
+class MethodNotAllowedError(AppError):
+    """[FR-10] The path exists, but not for this method.
+
+    SPEC.md 7 has no row for it, so it has the generic type that RFC 7807 defines.
+
+    Citations: SPEC.md:164; SRS.md:159
+    """
+
+    status = 405
+    type = "about:blank"
+    title = "Method Not Allowed"
 
 
 class ConflictError(AppError):

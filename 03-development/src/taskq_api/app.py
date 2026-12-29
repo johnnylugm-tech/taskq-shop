@@ -1,4 +1,4 @@
-"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] [FR-09] Application factory and ASGI entry point.
+"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] [FR-09] [FR-10] Application factory and ASGI entry point.
 
 Citations: SPEC.md:54; SPEC.md:79-99; SPEC.md:147; SPEC.md:299-300; SAD.md:82
 """
@@ -10,6 +10,7 @@ from fastapi import FastAPI
 
 from taskq_api.api import health, metrics, runs, tasks
 from taskq_api.api.deps import resources_lifespan
+from taskq_api.api.middleware import CorrelationMiddleware
 from taskq_api.api.problem import install_error_handlers
 from taskq_api.config import load_settings
 from taskq_api.logging_setup import configure_logging
@@ -28,13 +29,15 @@ async def _lifespan(application: FastAPI) -> AsyncIterator[None]:
 
 
 def create_app() -> FastAPI:
-    """[FR-01] [FR-02] [FR-08] Build the application.
+    """[FR-01] [FR-02] [FR-08] [FR-10] Build the application.
 
     Its lifespan reads the settings and starts the runner, and drains it on shutdown.
+    Slash redirects are off: a redirect is an answer without a problem document.
 
-    Citations: SPEC.md:79-99; SPEC.md:147; SPEC.md:291
+    Citations: SPEC.md:79-99; SPEC.md:147; SPEC.md:164; SPEC.md:291; SRS.md:159
     """
-    application = FastAPI(title="taskq-api", lifespan=_lifespan)
+    application = FastAPI(title="taskq-api", lifespan=_lifespan, redirect_slashes=False)
+    application.add_middleware(CorrelationMiddleware)
     install_error_handlers(application)
     application.include_router(tasks.router)
     application.include_router(runs.router)
