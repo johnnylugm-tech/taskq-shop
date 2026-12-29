@@ -2,8 +2,8 @@
 # returncode: 0
 # agent_score: 100.0 | threshold: 80.0
 
-........................................................................ [ 62%]
-............................................                             [100%]
+........................................................................ [ 53%]
+...............................................................          [100%]
 =============================== warnings summary ===============================
 03-development/tests/test_fr03.py::test_fr03_module_entry_point_exits_with_the_command_status
   <frozen runpy>:128: RuntimeWarning: 'taskq_api.__main__' found in sys.modules after import of package 'taskq_api', but prior to execution of 'taskq_api.__main__'; this may result in unpredictable behaviour
@@ -12,41 +12,48 @@
 ================================ tests coverage ================================
 ______________ coverage: platform darwin, python 3.11.15-final-0 _______________
 
-Name                                                      Stmts   Miss  Cover   Missing
----------------------------------------------------------------------------------------
-03-development/src/taskq_api/__init__.py                      0      0   100%
-03-development/src/taskq_api/__main__.py                     23      0   100%
-03-development/src/taskq_api/api/__init__.py                  0      0   100%
-03-development/src/taskq_api/api/deps.py                     43      0   100%
-03-development/src/taskq_api/api/health.py                   12      0   100%
-03-development/src/taskq_api/api/metrics.py                   7      0   100%
-03-development/src/taskq_api/api/problem.py                  13      0   100%
-03-development/src/taskq_api/api/runs.py                     15      0   100%
-03-development/src/taskq_api/api/schemas.py                  30      0   100%
-03-development/src/taskq_api/api/tasks.py                    25      0   100%
-03-development/src/taskq_api/app.py                          13      0   100%
-03-development/src/taskq_api/config.py                       11      0   100%
-03-development/src/taskq_api/errors.py                       36      0   100%
-03-development/src/taskq_api/logging_setup.py                 0      0   100%
-03-development/src/taskq_api/models/__init__.py               0      0   100%
-03-development/src/taskq_api/models/records.py               50      0   100%
-03-development/src/taskq_api/repository/__init__.py           0      0   100%
-03-development/src/taskq_api/repository/keys.py              15      0   100%
-03-development/src/taskq_api/repository/orm.py               42      0   100%
-03-development/src/taskq_api/repository/rate_buckets.py      16      0   100%
-03-development/src/taskq_api/repository/results.py           12      0   100%
-03-development/src/taskq_api/repository/session.py           43      0   100%
-03-development/src/taskq_api/repository/tasks.py             41      0   100%
-03-development/src/taskq_api/service/__init__.py              0      0   100%
-03-development/src/taskq_api/service/admin.py                29      0   100%
-03-development/src/taskq_api/service/auth.py                 23      0   100%
-03-development/src/taskq_api/service/dbcall.py               10      0   100%
-03-development/src/taskq_api/service/health.py                3      0   100%
-03-development/src/taskq_api/service/rate_limit.py           26      0   100%
-03-development/src/taskq_api/service/runner/__init__.py      37      0   100%
-03-development/src/taskq_api/service/runner/process.py       60      0   100%
-03-development/src/taskq_api/service/runner/runs.py          21      0   100%
-03-development/src/taskq_api/service/tasks.py                64      0   100%
----------------------------------------------------------------------------------------
-TOTAL                                                       720      0   100%
-116 passed, 1 warning in 5.12s
+Name                                                         Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------------
+03-development/src/migrations/__init__.py                        0      0   100%
+03-development/src/migrations/env.py                            26      0   100%
+03-development/src/migrations/versions/__init__.py               0      0   100%
+03-development/src/migrations/versions/v1_initial.py            14      0   100%
+03-development/src/migrations/versions/v2_tags.py               12      0   100%
+03-development/src/migrations/versions/v3_split_results.py      17      0   100%
+03-development/src/taskq_api/__init__.py                         0      0   100%
+03-development/src/taskq_api/__main__.py                        26      0   100%
+03-development/src/taskq_api/api/__init__.py                     0      0   100%
+03-development/src/taskq_api/api/deps.py                        43      0   100%
+03-development/src/taskq_api/api/health.py                      12      0   100%
+03-development/src/taskq_api/api/metrics.py                      7      0   100%
+03-development/src/taskq_api/api/problem.py                     13      0   100%
+03-development/src/taskq_api/api/runs.py                        15      0   100%
+03-development/src/taskq_api/api/schemas.py                     30      0   100%
+03-development/src/taskq_api/api/tasks.py                       25      0   100%
+03-development/src/taskq_api/app.py                             13      0   100%
+03-development/src/taskq_api/config.py                          11      0   100%
+03-development/src/taskq_api/errors.py                          36      0   100%
+03-development/src/taskq_api/logging_setup.py                    0      0   100%
+03-development/src/taskq_api/models/__init__.py                  0      0   100%
+03-development/src/taskq_api/models/records.py                  50      0   100%
+03-development/src/taskq_api/repository/__init__.py              0      0   100%
+03-development/src/taskq_api/repository/keys.py                 15      0   100%
+03-development/src/taskq_api/repository/migration_state.py      20      0   100%
+03-development/src/taskq_api/repository/orm.py                  42      0   100%
+03-development/src/taskq_api/repository/rate_buckets.py         16      0   100%
+03-development/src/taskq_api/repository/results.py              12      0   100%
+03-development/src/taskq_api/repository/session.py              43      0   100%
+03-development/src/taskq_api/repository/tasks.py                41      0   100%
+03-development/src/taskq_api/service/__init__.py                 0      0   100%
+03-development/src/taskq_api/service/admin.py                   33      0   100%
+03-development/src/taskq_api/service/auth.py                    23      0   100%
+03-development/src/taskq_api/service/dbcall.py                  10      0   100%
+03-development/src/taskq_api/service/health.py                   3      0   100%
+03-development/src/taskq_api/service/rate_limit.py              26      0   100%
+03-development/src/taskq_api/service/runner/__init__.py         37      0   100%
+03-development/src/taskq_api/service/runner/process.py          60      0   100%
+03-development/src/taskq_api/service/runner/runs.py             21      0   100%
+03-development/src/taskq_api/service/tasks.py                   64      0   100%
+------------------------------------------------------------------------------------------
+TOTAL                                                          816      0   100%
+135 passed, 1 warning in 6.36s

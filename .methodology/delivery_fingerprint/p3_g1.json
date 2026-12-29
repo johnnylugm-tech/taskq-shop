@@ -12,7 +12,7 @@
   },
   "coverage": {
     "omit": [],
-    "statements_measured": 720,
+    "statements_measured": 816,
     "statements_omitted": 0
   },
   "gate": 1,
@@ -25,7 +25,7 @@
     },
     {
       "file": "03-development/tests/test_fr06.py",
-      "line": 281,
+      "line": 305,
       "note": "no endpoint returns tasks with embedded relations (SRS FR-01-deferred-6,"
     }
   ],

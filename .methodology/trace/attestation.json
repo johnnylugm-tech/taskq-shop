@@ -1,7 +1,7 @@
 {
   "schema": "harness/traceability/attestation/v1",
-  "git_sha": "3e952771b40a4156dd2064bcb1a4677163252108",
-  "content_sha256": "ea653a917987b36ee1ef47758c54bd8803b3a651d8ecf7d4cd1e464bac22db56",
+  "git_sha": "f8c6d08aa94559b93e47d5945ab451cfc878e186",
+  "content_sha256": "63a3995d2eac39a756794267bc50465e7a5f1e07ef65b648b03be9cdab73390b",
   "tool": "scripts/build_trace_attestation.py",
   "overlay_used": null,
   "overlay_errors": [],
@@ -11,22 +11,18 @@
     "completeness": {
       "total_requirements": 10,
       "srs_coverage": "100.0%",
-      "code_coverage": "50.0%",
-      "test_coverage": "50.0%",
-      "verification_rate": "50.0%",
-      "total_links": 78,
+      "code_coverage": "70.0%",
+      "test_coverage": "70.0%",
+      "verification_rate": "70.0%",
+      "total_links": 96,
       "missing_mappings": {
         "fr_without_srs": [],
         "fr_without_code": [
-          "FR-06",
-          "FR-07",
           "FR-08",
           "FR-09",
           "FR-10"
         ],
         "fr_without_test": [
-          "FR-06",
-          "FR-07",
           "FR-08",
           "FR-09",
           "FR-10"
@@ -37,15 +33,11 @@
     "missing": {
       "fr_without_srs": [],
       "fr_without_code": [
-        "FR-06",
-        "FR-07",
         "FR-08",
         "FR-09",
         "FR-10"
       ],
       "fr_without_test": [
-        "FR-06",
-        "FR-07",
         "FR-08",
         "FR-09",
         "FR-10"
@@ -178,19 +170,41 @@
       },
       "FR-06": {
         "fr_id": "FR-06",
-        "status": "in_progress",
+        "status": "verified",
         "srs_section": "SRS.md",
-        "code_files": [],
-        "test_files": [],
+        "code_files": [
+          "03-development/src/taskq_api/__main__.py",
+          "03-development/src/taskq_api/config.py",
+          "03-development/src/taskq_api/repository/orm.py",
+          "03-development/src/taskq_api/repository/session.py",
+          "03-development/src/taskq_api/service/admin.py",
+          "03-development/tests/test_fr06.py"
+        ],
+        "test_files": [
+          "03-development/tests/test_fr06.py"
+        ],
         "sad_module": "taskq_api.repository.session, taskq_api.repository.orm, taskq_api.service.admin",
         "priority": "HIGH"
       },
       "FR-07": {
         "fr_id": "FR-07",
-        "status": "in_progress",
+        "status": "verified",
         "srs_section": "SRS.md",
-        "code_files": [],
-        "test_files": [],
+        "code_files": [
+          "03-development/src/migrations/__init__.py",
+          "03-development/src/migrations/env.py",
+          "03-development/src/migrations/versions/__init__.py",
+          "03-development/src/migrations/versions/v1_initial.py",
+          "03-development/src/migrations/versions/v2_tags.py",
+          "03-development/src/migrations/versions/v3_split_results.py",
+          "03-development/src/taskq_api/__main__.py",
+          "03-development/src/taskq_api/repository/migration_state.py",
+          "03-development/src/taskq_api/service/admin.py",
+          "03-development/tests/test_fr07.py"
+        ],
+        "test_files": [
+          "03-development/tests/test_fr07.py"
+        ],
         "sad_module": "migrations.versions.v1_initial, migrations.versions.v2_tags, migrations.versions.v3_split_results (+1)",
         "priority": "HIGH"
       },
