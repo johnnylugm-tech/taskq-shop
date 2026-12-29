@@ -1,0 +1,63 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Every normative requirement of FR-03 has an assertion that fails when it is violated; all 11 test cases pass on the current code, so none is inverted. (1) Missing key on all /v1/* -> 401 + problem+json: test_fr03.py:156-160 for GET /v1/tasks, and 167-172 for every /v1 operation enumerated from the app's OpenAPI paths. (2) Invalid key -> 401 + problem+json: 186-193 via the helper at 138-144, with a valid-key control at 183. (3) SHA-256 storage in api_keys: 222-224, digest recomputed independently from the printed key. (4) No plaintext stored: 229 over all table columns, 306 over the raw files. (5) hmac.compare_digest: 247 for the function, 255 for the real request path. (6) key create CLI with scope: 272 and 277-279, running the literal SPEC command out of process. (7) Plaintext printed once only: 275 (exactly one occurrence in stdout+stderr), 310 (absent from later logs and output). (8) Non-null revoked_at is invalid: 203-206 for a past time, 209 for a future time, with a control at 199. (9) /healthz and /readyz need no authentication: 344-349, with a control at 354 showing the lookup recorder works.",
+  "citations": [
+    "SPEC.md:103",
+    "SPEC.md:104",
+    "SPEC.md:105",
+    "SPEC.md:106",
+    "SPEC.md:107",
+    "03-development/tests/test_fr03.py:138-144",
+    "03-development/tests/test_fr03.py:156-160",
+    "03-development/tests/test_fr03.py:167-172",
+    "03-development/tests/test_fr03.py:186-193",
+    "03-development/tests/test_fr03.py:222-224",
+    "03-development/tests/test_fr03.py:229",
+    "03-development/tests/test_fr03.py:247",
+    "03-development/tests/test_fr03.py:255",
+    "03-development/tests/test_fr03.py:272-279",
+    "03-development/tests/test_fr03.py:306-310",
+    "03-development/tests/test_fr03.py:203-209",
+    "03-development/tests/test_fr03.py:344-349",
+    "03-development/tests/test_fr03.py:354"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "03-development/tests/test_fr03.py:184",
+      "message": "The invalid-key case is asserted only on GET /v1/tasks, while the missing-key case is swept over every declared /v1 operation. A route that checked only for the presence of the header would not be caught. Not blocking: the sweep at lines 168-172 proves each route is guarded, and both current /v1 routers share the same guard dependency.",
+      "fr_id": "FR-03"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "1786af90a55f2619284c073d74ca2c25f7d039696814f37d2fc4d212b0f870f2",
+    "declared_tests": [
+      "test_fr03_healthz_and_readyz_require_no_api_key",
+      "test_fr03_invalid_api_key_returns_401_problem_json",
+      "test_fr03_key_comparison_uses_hmac_compare_digest",
+      "test_fr03_key_create_cli_prints_plaintext_once_with_scope",
+      "test_fr03_key_stored_as_sha256_64_hex_without_plaintext",
+      "test_fr03_missing_api_key_returns_401_problem_json",
+      "test_fr03_revoked_key_returns_401",
+      "test_nfr04_api_key_plaintext_never_persisted"
+    ],
+    "assertion_digests": {
+      "test_fr03_healthz_and_readyz_require_no_api_key": "351bc24f9ed74a067edff2747dd5a94419dddce08f8f09f15fafe616aff5271a",
+      "test_fr03_invalid_api_key_returns_401_problem_json": "1798e47379a6cdd91fb71f8e1fbb8bff65a6423f2f7820f6ca77bdb12cef45ec",
+      "test_fr03_key_comparison_uses_hmac_compare_digest": "d2a9dc4f80fe955758dedffac6a39e8ab3158c2e59ced11ee20edf0f4cb9f104",
+      "test_fr03_key_create_cli_prints_plaintext_once_with_scope": "78fc685d374480f1b39a03f6de563691978f816d2249e0ae0ef3ce4a1047deeb",
+      "test_fr03_key_stored_as_sha256_64_hex_without_plaintext": "12b9efd5077c4903041b363ebf48852ae03d741ba8573d844b09f8050626dcbe",
+      "test_fr03_missing_api_key_returns_401_problem_json": "630a72a0763af6a82f3ff82faca4de175147bfa785f0026ef04986f60017ffaf",
+      "test_fr03_revoked_key_returns_401": "bfdf333607f390d5d4742d10d8e3ba648955f39dc9344c70ebb4e8aed806721c",
+      "test_nfr04_api_key_plaintext_never_persisted": "228ad6452a6093b0adf7230fbdf402cf4d0643c273bfae070986390a64e89769"
+    },
+    "test_files": [
+      "03-development/tests/test_fr03.py"
+    ]
+  }
+}
