@@ -8,7 +8,7 @@
 <!-- harness:auto-start -->
 ## Harness Status _(auto-generated — do not edit this block)_
 
-> Phase: **4 — Testing** | Last Gate: **Gate 1** | Last FR: FR-09 | Updated: 2026-12-29
+> Phase: **4 — Testing** | Last Gate: **Gate 1** | Last FR: FR-10 | Updated: 2026-12-29
 
 ### Gate Progress
 | Gate | Score / FRs | Status |
@@ -30,7 +30,7 @@
 | FR-07 | 100.0 | ✅ COMPLETE |
 | FR-08 | 100.0 | ✅ COMPLETE |
 | FR-09 | 100.0 | ✅ COMPLETE |
-| FR-10 | 100.0 | ✅ COMPLETE |
+| FR-10 | 99.2 | ✅ COMPLETE |
 
 ### Architecture Constraints
 - {'id': 'layered_architecture', 'executor': 'import-linter', 'contract_type': 'layers', 'contract_name': 'layered_architecture', 'source_modules': ['taskq_api.api', 'taskq_api.service', 'taskq_api.repository', 'taskq_api.models']}
