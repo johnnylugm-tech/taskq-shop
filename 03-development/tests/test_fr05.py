@@ -302,7 +302,7 @@ def test_fr05_bucket_update_single_transaction_with_row_lock(
     if dialect == "postgresql":
         (result_select_sql,) = bucket_selects
         assert lock_clause in result_select_sql
-    else:
+    if dialect == "sqlite":
         words = [statement.split()[0].upper() for statement in sqlite_trace]
         # Exactly one transaction, and the lock is taken before the bucket is read.
         (begin,) = [i for i, word in enumerate(words) if word == "BEGIN"]
@@ -321,10 +321,11 @@ def test_fr05_bucket_update_single_transaction_with_row_lock(
 
 # --- which requests are limited ---------------------------------------------
 
-@pytest.mark.parametrize("route,burst,requests,expected_status",
-                         [("/healthz", "1", "5", "200"), ("/readyz", "1", "5", "200")])
-def test_fr05_health_endpoints_are_not_rate_limited(
-        db, start_api, route, burst, requests, expected_status):
+# MIRROR reads every parametrize signature against all cases that declare those names, so the
+# Inputs shared by cases 11 and 12 are locals here and only `route` is parametrized.
+@pytest.mark.parametrize("route", ["/healthz", "/readyz"])
+def test_fr05_health_endpoints_are_not_rate_limited(db, start_api, route):
+    burst, requests, expected_status = "1", "5", "200"
     key_id = db.add_limited_key(KEY_A, burst)
     api = start_api(burst, "0.001")
     # Control: the key is limited on a guarded route, and is exhausted from here on.
@@ -338,8 +339,8 @@ def test_fr05_health_endpoints_are_not_rate_limited(
     assert db.bucket(key_id)["rejected_total"] == 1
 
 
-@pytest.mark.parametrize("route,burst,rate,requests,expected_status",
-                         [("GET /v1/tasks", "20", "5.0", "1", "200")])
+@pytest.mark.parametrize("route", ["GET /v1/tasks"])
+@pytest.mark.parametrize("burst,rate,requests,expected_status", [("20", "5.0", "1", "200")])
 def test_fr05_request_within_limit_returns_200(
         db, start_api, route, burst, rate, requests, expected_status):
     api = start_api(burst, rate)
