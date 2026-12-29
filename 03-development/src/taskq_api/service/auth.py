@@ -40,6 +40,6 @@ def authenticate(uow: UnitOfWork, presented: str | None) -> ApiKey:
         raise UnauthenticatedError("The X-API-Key header is required.")
     with uow.transaction() as repositories:
         key = repositories.keys.find_by_hash(hash_key(presented))
-    if key is None or not key_matches(presented, key.key_hash) or key.revoked_at is not None:
+    if key is None or not key_matches(presented, key.key_hash) or key.is_revoked:
         raise UnauthenticatedError("The API key is not valid.")
     return key

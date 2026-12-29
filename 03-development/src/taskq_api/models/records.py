@@ -76,6 +76,14 @@ class ApiKey:
     created_at: datetime
     revoked_at: datetime | None
 
+    @property
+    def is_revoked(self) -> bool:
+        """[FR-03] True once `revoked_at` is set, even to a time in the future.
+
+        Citations: SPEC.md:106; SRS.md:63
+        """
+        return self.revoked_at is not None
+
 
 @dataclass(frozen=True)
 class PageKey:

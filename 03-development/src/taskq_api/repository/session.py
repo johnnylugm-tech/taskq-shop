@@ -59,12 +59,17 @@ class UnitOfWork:
             self._session.execute(select(literal(1)))
 
 
-def build_engine(settings: Settings) -> Engine:
-    """[FR-01] Create the database engine; no connection is opened yet.
+@contextmanager
+def open_engine(settings: Settings) -> Iterator[Engine]:
+    """[FR-01] [FR-03] Provide the database engine and dispose of it afterwards.
 
     Citations: SPEC.md:291
     """
-    return create_engine(settings.db_url)
+    engine = create_engine(settings.db_url)
+    try:
+        yield engine
+    finally:
+        engine.dispose()
 
 
 @contextmanager

@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 from taskq_api.config import Settings
 from taskq_api.models.records import ApiKey, Scope
-from taskq_api.repository.session import build_engine, open_unit_of_work
+from taskq_api.repository.session import open_engine, open_unit_of_work
 from taskq_api.service.auth import hash_key
 
 KEY_BYTES = 32
@@ -30,10 +30,10 @@ def create_key(settings: Settings, scope: Scope) -> str:
         created_at=datetime.now(timezone.utc),
         revoked_at=None,
     )
-    engine = build_engine(settings)
-    try:
-        with open_unit_of_work(engine) as uow, uow.transaction() as repositories:
-            repositories.keys.add(key)
-    finally:
-        engine.dispose()
+    with (
+        open_engine(settings) as engine,
+        open_unit_of_work(engine) as uow,
+        uow.transaction() as repositories,
+    ):
+        repositories.keys.add(key)
     return plaintext

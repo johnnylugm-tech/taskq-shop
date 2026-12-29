@@ -10,6 +10,20 @@ from taskq_api.models.records import ApiKey, Scope
 from taskq_api.repository.orm import ApiKeyRow
 
 
+def _to_record(row: ApiKeyRow) -> ApiKey:
+    """[FR-03] Detach a row from the session.
+
+    Citations: SPEC.md:309
+    """
+    return ApiKey(
+        id=row.id,
+        key_hash=row.key_hash,
+        scope=Scope(row.scope),
+        created_at=row.created_at,
+        revoked_at=row.revoked_at,
+    )
+
+
 class KeyRepository:
     """[FR-03] Reads and writes API keys inside the caller's transaction.
 
@@ -42,12 +56,4 @@ class KeyRepository:
         row = self._session.scalars(
             select(ApiKeyRow).where(ApiKeyRow.key_hash == key_hash)
         ).one_or_none()
-        if row is None:
-            return None
-        return ApiKey(
-            id=row.id,
-            key_hash=row.key_hash,
-            scope=Scope(row.scope),
-            created_at=row.created_at,
-            revoked_at=row.revoked_at,
-        )
+        return None if row is None else _to_record(row)
