@@ -10,7 +10,7 @@
 [1mContracts[0m
 [1m---------[0m
 [22m[0m
-[1mAnalyzed 64 files, 164 dependencies.[0m
+[1mAnalyzed 69 files, 177 dependencies.[0m
 [1m------------------------------------[0m
 [22m[0m
 [22mlayered_architecture [0m[32m[22mKEPT[0m[33m[22m[0m[22m[0m

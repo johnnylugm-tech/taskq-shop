@@ -1,0 +1,83 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Every normative clause of FR-09 has an assertion that fails on violation. /healthz unauthenticated 200 with the exact body: test_fr09.py:229,232 (KeyApi.send sends no key). /readyz unauthenticated 200 only when the DB is up and at head: :241, with a control at :246 that goes to 503 after downgrade. DB down gives 503 naming only the database: :261-263 and :272-274, with the single-check rule at :105. Migration not at head fails closed with 503 naming migration for behind, unknown and missing revisions: :296-298. /v1/metrics admin only: 401 without a key at :358, 403 for a write key at :360, 200 for admin at :337. Task counts by status: :340-342. Latency quantiles computed by the endpoint from 100 unsorted seeded rows: :347-349. Rate-limit rejections summed over two keys: :351, with a zero baseline at :315. The seeded values are inputs that the endpoint must aggregate, so these assertions are not tautologies, and none is inverted. I ran the file: 16 passed.",
+  "citations": [
+    "SPEC.md:156",
+    "SPEC.md:157",
+    "SPEC.md:158",
+    "SPEC.md:160",
+    "03-development/tests/test_fr09.py:229",
+    "03-development/tests/test_fr09.py:232",
+    "03-development/tests/test_fr09.py:241",
+    "03-development/tests/test_fr09.py:246",
+    "03-development/tests/test_fr09.py:105",
+    "03-development/tests/test_fr09.py:261-263",
+    "03-development/tests/test_fr09.py:272-274",
+    "03-development/tests/test_fr09.py:296-298",
+    "03-development/tests/test_fr09.py:337",
+    "03-development/tests/test_fr09.py:340-342",
+    "03-development/tests/test_fr09.py:347-349",
+    "03-development/tests/test_fr09.py:351",
+    "03-development/tests/test_fr09.py:358",
+    "03-development/tests/test_fr09.py:360"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "03-development/tests/test_fr09.py:332",
+      "message": "The rejection total is seeded by a direct UPDATE of rejected_total, so the FR-09 tests prove the endpoint's aggregation but not that a real 429 raises the metric. The increment itself is asserted separately in 03-development/tests/test_fr05.py:209. No single test covers the path from a 429 to the metric.",
+      "fr_id": "FR-09"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "03-development/tests/test_fr09.py:340",
+      "message": "Per-status counts are asserted by value only for done and failed. The sum check at line 342 catches spurious extra counts, but no pending, running or other status is seeded, so omitting one of those from the metrics would not fail.",
+      "fr_id": "FR-09"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "03-development/tests/test_fr09.py:354",
+      "message": "The admin-only rule is tested with a write key and with no key. A read key is not tried; it is implied by the scope hierarchy, since write is the closest scope below admin.",
+      "fr_id": "FR-09"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "a8b84b0a400934712d9ed47c4544c5643ee07426c351d478eb010b864a7ce6ca",
+    "declared_tests": [
+      "test_fr09_healthcheck_command_reports_service_health",
+      "test_fr09_healthz_returns_200_status_ok",
+      "test_fr09_host_port_config_defaults",
+      "test_fr09_log_level_and_format_accept_listed_values_with_defaults",
+      "test_fr09_metrics_reports_task_counts_latency_p50_p95_p99_and_rejections",
+      "test_fr09_metrics_requires_admin_scope",
+      "test_fr09_readyz_returns_200_when_db_up_and_at_head",
+      "test_fr09_readyz_returns_503_naming_db_unavailable",
+      "test_fr09_readyz_returns_503_naming_migration_behind_head",
+      "test_fr09_uvicorn_as_stated_command_serves_healthz",
+      "test_fr09_uvicorn_starts_app_on_configured_host_and_port"
+    ],
+    "assertion_digests": {
+      "test_fr09_healthcheck_command_reports_service_health": "29ce2771707a0596a29a5de2bc7ae63cae264a44322943e1b818d2f8b9fe6945",
+      "test_fr09_healthz_returns_200_status_ok": "d8249c70c46cb040afadd796a3f466f5377ad76b10366b43dd388e4a0b8306a5",
+      "test_fr09_host_port_config_defaults": "c8744880090ebf3412afb030e6a7e1e7666f7b289bfa8ee4302ac8288f02b4c5",
+      "test_fr09_log_level_and_format_accept_listed_values_with_defaults": "8b51b11f24538cfc0e87060e13fcf47cdf8b955a61c1b71847eec61d7e829ec3",
+      "test_fr09_metrics_reports_task_counts_latency_p50_p95_p99_and_rejections": "d44b9a0506b1062924bece6d6d1df314e5838a13fdb3e6284265d46b3f7d284c",
+      "test_fr09_metrics_requires_admin_scope": "27f1ac91a29ba26f5b08a328d1bc5160b295f2ed33db8675ab1b3b3c835e8771",
+      "test_fr09_readyz_returns_200_when_db_up_and_at_head": "44bea2ffa02bbd602869f06197ec8578396f030c36020c8f1d48a515ba3037fd",
+      "test_fr09_readyz_returns_503_naming_db_unavailable": "8aa8722855920cdaf87d6e30367e7a0e266c87e9fa6573cd2eb2babc45d50320",
+      "test_fr09_readyz_returns_503_naming_migration_behind_head": "983b8adffc559e2570bcf218bd9fa3bdcec9593a0cfec21f424ad5a3640a8c24",
+      "test_fr09_uvicorn_as_stated_command_serves_healthz": "5e2f6f065768d1d3e3f4d30414d70f48aff91ca20e29222d52a926d39752d1dd",
+      "test_fr09_uvicorn_starts_app_on_configured_host_and_port": "8373fb1a656902bb5e1e683a1dcba7900aef8294a6752251c1ba7ff629c4659e"
+    },
+    "test_files": [
+      "03-development/tests/test_fr09.py"
+    ]
+  }
+}
