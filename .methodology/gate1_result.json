@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-01",
-  "overall_score": 99.13,
+  "fr_id": "FR-02",
+  "overall_score": 99.72,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798556887117\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.307\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798557134204\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.253\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,13 +27,13 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 34,
+      "tool_evidence": "============================= test session starts ==============================\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\nName                                                         Stmts   Miss  Cover   Missing\n03-development/src/migrations/versions/v3_split_results.py      17      8    53%   102, 110-122, 132-134\n03-development/src/taskq_api/api/runs.py                     ",
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "pytest-cov coverage report (FR-01 files)\nName                                               Stmts   Miss  Cover   Missing\n--------------------------------------------------------------------------------\n03-development/src/taskq_api/api/schemas.py           40      0   100%\n03-development/src/taskq_api/api/tasks.py             25      0   100%\n03-development/src/taskq_api/repository/tasks.py      44      6    86%   93-96, 103, 112-118, 125\n03-development/src/taskq_api/service/tasks.py         64      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                173      6    97%\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/johnny/projects/taskq-shop\nconfigfile: pyproject.toml\nplugins: benchmark-5.2.3, platformdirs-4.16.0, cov-7.1.0, hypothesis-6.179.0, anyio-4.16.0\ncollected 34 items\n\n03-development/tests/test_fr01.py ..................................     [100%]\n\n============================== 34 passed in 1.06s ==============================\nWrote JSON report to .sessi-work/coverage_FR-01.json\n",
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-01.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-02.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-01",
+      "coverage_scope_fr": "FR-02",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -93,16 +93,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "bdae23bb7e4046e9754aafae60867394858d3476bd4959bf9af8ebcbc3483c5f",
+      "sha256": "693f7eddc8373156f00101a9644ddcba28a655ed486450255d18785dc1714fea",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798556887117\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.307\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798557134204\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.253\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "54afe3f7a126796e603e16c45fdd807a27b7198384172a2899676b81e6c231cc",
-      "bytes": 1381,
-      "head": "pytest-cov coverage report (FR-01 files)\nName                                               Stmts   Miss  Cover   Missing\n--------------------------------------------------------------------------------\n03-development/src/taskq_api/api/schemas.py           40      0   100%\n03-development/src/taskq_api/api/tasks.py             25      0   100%\n03-development/src/taskq_api/repository/tasks.py      44      6    86%   93-96, 103, 112-118, 125\n03-development/src/taskq_api/service/tasks.py         64      0   100%\n--------------------------------------------------------------------------------\nTOTAL                                                173      6    97%\n============================= test session starts ==============================\nplatform darwin -- Python 3.11.15, pytest-8.4.2, pluggy-1.6.0\nbenchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)\nrootdir: /Users/johnny/projects/taskq-shop\nconfigfile: pyproject.toml\nplugins: benchmark-5.2.3, platformdirs-4.16.0, cov-7.1.0, hypothesis-6.179.0, anyio-4.16.0\ncollected 34 items\n\n03-development/tests/test_fr01.py ..................................     [100%]\n\n============================== 34 passed in 1.06s =============================="
+      "sha256": "57f2b59f740eb29b102ff4af4ba81bb0451cde2a23051cae678c4341332445ed",
+      "bytes": 479,
+      "head": "============================= test session starts ==============================\n================================ tests coverage ================================\n______________ coverage: platform darwin, python 3.11.15-final-0 _______________\nName                                                         Stmts   Miss  Cover   Missing\n03-development/src/migrations/versions/v3_split_results.py      17      8    53%   102, 110-122, 132-134\n03-development/src/taskq_api/api/runs.py"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -112,7 +112,7 @@
       "head": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 71 files, 181 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke"
     }
   },
-  "composite_score": 99.13,
+  "composite_score": 99.72,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
