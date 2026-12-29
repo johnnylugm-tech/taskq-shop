@@ -27,7 +27,7 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "Name                                             Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------\n03-development/src/taskq_api/api/middleware.py      50      0   100%\n03-development/src/taskq_api/api/problem.py         25      0   100%\n03-development/src/taskq_api/errors.py              43      0   100%\n------------------------------------------------------------------------------\nTOTAL                                              118  ",
+      "tool_evidence": "Name                                             Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/api/middleware.py      50      4    92%   94-97, 111-112\n03-development/src/taskq_api/api/problem.py         25      0   100%\n03-development/src/taskq_api/errors.py              43      0   100%\nTOTAL                                              118      4    97%\n",
       "tests_passed": 24,
       "tests_failed": 0,
       "tests_skipped": 0,
@@ -101,9 +101,9 @@
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "7600c8330491728d04bc8f212017e16cb925d6baaa31eb0a47b0ff543583fc4a",
-      "bytes": 498,
-      "head": "Name                                             Stmts   Miss  Cover   Missing\n------------------------------------------------------------------------------\n03-development/src/taskq_api/api/middleware.py      50      0   100%\n03-development/src/taskq_api/api/problem.py         25      0   100%\n03-development/src/taskq_api/errors.py              43      0   100%\n------------------------------------------------------------------------------\nTOTAL                                              118"
+      "sha256": "f6584c08fc166efc8d90c23750ea607e24b89c2861031ebb2d31adcd8f0a8fc2",
+      "bytes": 371,
+      "head": "Name                                             Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/api/middleware.py      50      4    92%   94-97, 111-112\n03-development/src/taskq_api/api/problem.py         25      0   100%\n03-development/src/taskq_api/errors.py              43      0   100%\nTOTAL                                              118      4    97%"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
