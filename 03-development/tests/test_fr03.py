@@ -17,12 +17,15 @@ Names the SAD leaves open, fixed here for the GREEN step:
 #   the database of the /readyz case must be stamped to head.
 """
 
+import asyncio
 import hashlib
 import hmac
 import logging
 import os
+import runpy
 import subprocess
 import sys
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -73,6 +76,10 @@ class KeyDatabase(Database):
                 table.update().where(table.c.key_hash == _sha256(plaintext))
                 .values(revoked_at=revoked_at))
         assert changed.rowcount == 1
+
+    def task_status(self, task_id):
+        (status,) = [row["status"] for row in self.rows("tasks") if row["id"] == task_id]
+        return str(status)
 
     def rows(self, table_name):
         with self.engine.connect() as connection:
@@ -302,6 +309,29 @@ def test_nfr04_api_key_plaintext_never_persisted(
     result_plaintext_hits_in_logs = logs.count(plaintext)
     assert result_plaintext_hits_in_logs == 0
     assert result_plaintext_hits_in_db + result_plaintext_hits_in_logs == int(persisted_hits)
+
+
+def test_fr03_module_entry_point_exits_with_the_command_status(db, monkeypatch, capsys):
+    # What `python -m taskq_api` does, in-process so that coverage measures it.
+    monkeypatch.setattr(sys, "argv", ["taskq_api", "key", "create", "--scope", "read"])
+    with pytest.raises(SystemExit) as exited:
+        runpy.run_module("taskq_api", run_name="__main__")
+    assert exited.value.code == 0
+    (stored,) = db.rows("api_keys")
+    assert stored["key_hash"] == _sha256(_printed_key(capsys.readouterr().out))
+
+
+def test_fr03_valid_key_reaches_the_task_run_route(api, db):
+    db.add_api_key(VALID_KEY, scope="write")
+    task_id = db.add_task(command="true")
+    url = f"/v1/tasks/{task_id}/run"
+    _assert_unauthenticated(api.send("POST", url))
+    assert db.task_status(task_id) == "pending"
+    assert api.send("POST", url, VALID_KEY).status_code == 202
+    deadline = time.monotonic() + CLI_TIMEOUT_S
+    while db.task_status(task_id) == "running" and time.monotonic() < deadline:
+        api.runner.run(asyncio.sleep(0.01))
+    assert db.task_status(task_id) == "done"
 
 
 # --- routes without authentication ------------------------------------------
