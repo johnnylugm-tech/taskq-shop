@@ -79,6 +79,13 @@ class Database:
         with self.engine.connect() as connection:
             return connection.scalar(query)
 
+    def task_command_and_name(self, task_id):
+        table = Base.metadata.tables["tasks"]
+        query = select(table.c.command, table.c.name).where(
+            table.c.id == _encode(table.c.id, task_id))
+        with self.engine.connect() as connection:
+            return tuple(connection.execute(query).one())
+
     def execute(self, ddl):
         with self.engine.begin() as connection:
             connection.execute(text(ddl))
@@ -144,7 +151,7 @@ class Api:
     async def _request(self, method, url, scope, kwargs):
         transport = httpx.ASGITransport(app=self.app, raise_app_exceptions=False)
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
-            headers = {"X-API-Key": f"key-{scope}"}
+            headers = {"X-API-Key": f"key-{scope}", **kwargs.pop("headers_extra", {})}
             return await client.request(method, url, headers=headers, **kwargs)
 
 
@@ -220,6 +227,7 @@ def test_fr01_post_task_valid_write_key_returns_201_with_id(
     assert len(result_task_id) == 36
     assert str(uuid.UUID(result_task_id)) == result_task_id
     assert db.count("tasks", "id", result_task_id) == 1
+    assert db.task_command_and_name(result_task_id) == (command, name)
 
 
 @pytest.mark.parametrize("command", ["echo hello"])
@@ -403,6 +411,13 @@ def test_fr01_invalid_body_returns_422_problem_json(api, command, expected_statu
     result_content_type = response.headers["content-type"]
     assert result_status == int(expected_status)
     assert result_content_type == "application/problem+json"
+    # One body per remaining rule, sent raw: a lone surrogate only travels as a JSON escape.
+    for escaped in ("a" * 1001, "echo a\\u0000", "echo a\\ud800", "echo a; echo b"):
+        rejected = api.request("POST", "/v1/tasks", "write",
+                               content=f'{{"command": "{escaped}"}}'.encode(),
+                               headers_extra={"Content-Type": "application/json"})
+        assert rejected.status_code == int(expected_status), escaped[:20]
+        assert rejected.headers["content-type"] == PROBLEM_JSON
 
 
 # --- name uniqueness --------------------------------------------------------
@@ -415,6 +430,7 @@ def test_fr01_duplicate_name_returns_409(api, db, name, command, expected_status
     response = api.request("POST", "/v1/tasks", "write", json={"command": command, "name": name})
     result_status = response.status_code
     assert result_status == int(expected_status)
+    assert response.headers["content-type"] == PROBLEM_JSON
     result_problem_type = response.json()["type"]
     assert result_problem_type == "/errors/conflict"
     assert db.count("tasks", "name", name) == 1
