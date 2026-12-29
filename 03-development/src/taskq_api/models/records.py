@@ -1,6 +1,6 @@
-"""[FR-01] Task records passed between the layers.
+"""[FR-01] [FR-02] Task and run records passed between the layers.
 
-Citations: SPEC.md:308; SPEC.md:97
+Citations: SPEC.md:308; SPEC.md:312; SPEC.md:97
 """
 
 from dataclasses import dataclass
@@ -34,6 +34,22 @@ class Task:
     name: str | None
     status: TaskStatus
     created_at: datetime
+
+
+@dataclass(frozen=True)
+class RunResult:
+    """[FR-02] One finished run; `exit_code` is None when it hit the timeout.
+
+    Citations: SPEC.md:98; SPEC.md:312; SRS.md:49
+    """
+
+    run_id: str
+    task_id: str
+    exit_code: int | None
+    stdout_tail: str
+    stderr_tail: str
+    duration_ms: int
+    finished_at: datetime
 
 
 @dataclass(frozen=True)

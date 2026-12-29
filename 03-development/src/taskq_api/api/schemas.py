@@ -1,6 +1,6 @@
-"""[FR-01] Request and response bodies of the task endpoints.
+"""[FR-01] [FR-02] Request and response bodies of the task and run endpoints.
 
-Citations: SPEC.md:83-86; SRS.md:26-28
+Citations: SPEC.md:83-86; SPEC.md:95-99; SRS.md:26-28; SRS.md:45-50
 """
 
 from datetime import datetime
@@ -47,3 +47,37 @@ class TaskPage(BaseModel):
 
     items: list[TaskOut]
     next_cursor: str | None
+
+
+class RunAccepted(BaseModel):
+    """[FR-02] Body of the 202 answer; the run appears in the history once it ends.
+
+    Citations: SPEC.md:95; SRS.md:45
+    """
+
+    run_id: str
+
+
+class RunOut(BaseModel):
+    """[FR-02] One finished run; `exit_code` is null when it hit the timeout.
+
+    Citations: SPEC.md:98-99; SRS.md:49-50
+    """
+
+    model_config = ConfigDict(from_attributes=True)
+
+    run_id: str
+    exit_code: int | None
+    stdout_tail: str
+    stderr_tail: str
+    duration_ms: int
+    finished_at: datetime
+
+
+class RunHistory(BaseModel):
+    """[FR-02] All finished runs of a task, newest first.
+
+    Citations: SPEC.md:99; SRS.md:50
+    """
+
+    items: list[RunOut]

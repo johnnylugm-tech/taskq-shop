@@ -1,23 +1,24 @@
-"""[FR-01] Application factory and the ASGI entry point.
+"""[FR-01] [FR-02] Application factory and the ASGI entry point.
 
-Citations: SPEC.md:79-91
+Citations: SPEC.md:79-99
 """
 
 from fastapi import FastAPI
 
-from taskq_api.api import tasks
-from taskq_api.api.deps import database_lifespan
+from taskq_api.api import runs, tasks
+from taskq_api.api.deps import resources_lifespan
 from taskq_api.api.problem import install_error_handlers
 
 
 def create_app() -> FastAPI:
-    """[FR-01] Build the application; settings are read when its lifespan starts.
+    """[FR-01] [FR-02] Build the application; settings are read when its lifespan starts.
 
-    Citations: SPEC.md:79-91; SPEC.md:291
+    Citations: SPEC.md:79-99; SPEC.md:291
     """
-    application = FastAPI(title="taskq-api", lifespan=database_lifespan)
+    application = FastAPI(title="taskq-api", lifespan=resources_lifespan)
     install_error_handlers(application)
     application.include_router(tasks.router)
+    application.include_router(runs.router)
     return application
 
 

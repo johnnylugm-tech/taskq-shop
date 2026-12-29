@@ -11,6 +11,7 @@ from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session
 
 from taskq_api.config import Settings
+from taskq_api.repository.results import ResultRepository
 from taskq_api.repository.tasks import TaskRepository
 
 
@@ -22,6 +23,7 @@ class Repositories:
     """
 
     tasks: TaskRepository
+    results: ResultRepository
 
 
 class UnitOfWork:
@@ -40,7 +42,10 @@ class UnitOfWork:
         Citations: SPEC.md:86; SRS.md:29
         """
         with self._session.begin():
-            yield Repositories(tasks=TaskRepository(self._session))
+            yield Repositories(
+                tasks=TaskRepository(self._session),
+                results=ResultRepository(self._session),
+            )
 
 
 def build_engine(settings: Settings) -> Engine:

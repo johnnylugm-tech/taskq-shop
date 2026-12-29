@@ -1,9 +1,9 @@
-"""[FR-01] Task queries.
+"""[FR-01] [FR-02] Task queries.
 
-Citations: SPEC.md:83-91; SRS.md:26-35
+Citations: SPEC.md:83-91; SPEC.md:97; SRS.md:26-35; SRS.md:48
 """
 
-from sqlalchemy import delete, select, tuple_
+from sqlalchemy import delete, select, tuple_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -76,6 +76,37 @@ class TaskRepository:
         if after is not None:
             query = query.where(tuple_(*sort_columns) < (after.created_at, after.id))
         return [_to_record(row) for row in self._session.scalars(query.limit(limit))]
+
+    def get_command(self, task_id: str) -> str:
+        """[FR-02] Return the command of a task that is known to exist.
+
+        Citations: SPEC.md:96
+        """
+        return self._session.scalars(select(TaskRow.command).where(TaskRow.id == task_id)).one()
+
+    def mark_running_unless_running(self, task_id: str) -> bool:
+        """[FR-02] Set the task to running; False when it is unknown or already running.
+
+        The status is checked in the UPDATE itself, so one of several callers wins.
+
+        Citations: SPEC.md:97; SRS.md:45; SRS.md:48; SAD.md:39
+        """
+        started_ids = self._session.scalars(
+            update(TaskRow)
+            .where(TaskRow.id == task_id, TaskRow.status != TaskStatus.RUNNING.value)
+            .values(status=TaskStatus.RUNNING.value)
+            .returning(TaskRow.id)
+        )
+        return started_ids.first() is not None
+
+    def set_status(self, task_id: str, status: TaskStatus) -> None:
+        """[FR-02] Set the status of a task.
+
+        Citations: SPEC.md:97; SRS.md:48
+        """
+        self._session.execute(
+            update(TaskRow).where(TaskRow.id == task_id).values(status=status.value)
+        )
 
     def delete_unless_running(self, task_id: str) -> bool:
         """[FR-01] Delete the results and the task; False when no task row was deleted.
