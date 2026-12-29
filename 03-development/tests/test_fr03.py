@@ -252,7 +252,9 @@ def test_fr03_key_comparison_uses_hmac_compare_digest(api, db, monkeypatch, pres
 
 @pytest.mark.parametrize("command,scope",
                          [("python -m taskq_api key create --scope write", "write")])
-def test_fr03_key_create_cli_prints_plaintext_once_with_scope(db, command, scope):
+@pytest.mark.parametrize("subprocess_mode,shared_state", [("out_of_process", "sqlite_file")])
+def test_fr03_key_create_cli_prints_plaintext_once_with_scope(
+        db, command, scope, subprocess_mode, shared_state):
     # Out of process, launch="as_stated": the installed package, without PYTHONPATH.
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
@@ -304,10 +306,10 @@ def test_nfr04_api_key_plaintext_never_persisted(
 
 # --- routes without authentication ------------------------------------------
 
-@pytest.mark.parametrize("route,api_key,expected_status",
-                         [("/healthz", "", "200"), ("/readyz", "", "200")])
+@pytest.mark.parametrize("api_key,route,expected_status",
+                         [("", "/healthz", "200"), ("", "/readyz", "200")])
 def test_fr03_healthz_and_readyz_require_no_api_key(
-        api, db, key_lookups, route, api_key, expected_status):
+        api, db, key_lookups, api_key, route, expected_status):
     result_status = api.send("GET", route).status_code
     assert result_status == int(expected_status)
     # An empty or wrong key is not even looked at.
