@@ -318,6 +318,17 @@ def test_fr02_state_failed_on_nonzero_exit(api, db, subprocess_mode):
     assert db.recorded_statuses(task_id) == ["pending", "running", "failed"]
 
 
+@pytest.mark.parametrize("command", ["taskq-no-such-program", "echo 'unbalanced"])
+def test_fr02_command_that_cannot_start_is_a_failed_run(api, db, command):
+    # Not a TEST_SPEC case: unknown program (OSError) and unparsable command (ValueError).
+    db.record_statuses()
+    task_id, _, stored = api.run_to_end(command)
+    assert db.recorded_statuses(task_id) == ["pending", "running", "failed"]
+    assert stored["exit_code"] == 127
+    assert stored["stdout_tail"] == ""
+    assert stored["stderr_tail"] == "The command could not be started."
+
+
 @pytest.mark.parametrize("command,timeout_s", [("sleep 30", "0.5")])
 def test_fr02_state_timeout_on_deadline_exceeded(db, launch, monkeypatch, command, timeout_s):
     monkeypatch.setenv("TASKQ_TASK_TIMEOUT", timeout_s)
