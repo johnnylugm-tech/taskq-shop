@@ -1,8 +1,8 @@
 {
   "gate": 1,
   "phase": 4,
-  "fr_id": "FR-05",
-  "overall_score": 100.0,
+  "fr_id": "FR-06",
+  "overall_score": 98.83,
   "quality_complete": true,
   "rounds_used": 1,
   "breakdown": {
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548204509\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.275\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548448999\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.251\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,14 +27,14 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tests_passed": 48,
+      "tool_evidence": "______________ coverage: platform darwin, python 3.11.15-final-0 _______________\nName                                                         Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/repository/orm.py                  42      0   100%\n03-development/src/taskq_api/repository/session.py              49      2    96%   86-87\n03-development/src/taskq_api/service/admin.py                   37      4    89%   75-76, 84-85\nTOTAL                                                         ",
+      "tests_passed": 22,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_evidence": "TOTAL                                                        86      0   100%\n======================== 48 passed, 1 warning in 2.08s =========================\n",
-      "tool_outputs": ".sessi-work/coverage_FR-05.json",
-      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-05.txt",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
+      "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-06.txt",
       "coverage_scope": "per_fr",
-      "coverage_scope_fr": "FR-05",
+      "coverage_scope_fr": "FR-06",
       "score_source": "framework",
       "effective_threshold": 100.0,
       "passed": true
@@ -94,16 +94,16 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "4cb3f5d805a26c9e7ff18005d7cf3117ae98e5248e694da5203a0d5263e3199c",
+      "sha256": "94d4ea0f0a0d769fc2043681509f78a48091092857da539b120a6837e73141e0",
       "bytes": 250,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548204509\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.275\n    }\n}"
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548448999\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.251\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "cc4f076a696c49eb2ca9ff1570beba426e42d303ba37a546e5af7c74d66bd06b",
-      "bytes": 158,
-      "head": "TOTAL                                                        86      0   100%\n======================== 48 passed, 1 warning in 2.08s ========================="
+      "sha256": "e4c24ed61452c2352ca5e186af23997c823cce05097918a0cc97b3034397c5ec",
+      "bytes": 443,
+      "head": "______________ coverage: platform darwin, python 3.11.15-final-0 _______________\nName                                                         Stmts   Miss  Cover   Missing\n03-development/src/taskq_api/repository/orm.py                  42      0   100%\n03-development/src/taskq_api/repository/session.py              49      2    96%   86-87\n03-development/src/taskq_api/service/admin.py                   37      4    89%   75-76, 84-85\nTOTAL"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
@@ -113,7 +113,7 @@
       "head": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 71 files, 181 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke"
     }
   },
-  "composite_score": 100.0,
+  "composite_score": 98.83,
   "verdict": "PASS",
   "passed": true,
   "spec_undelivered": [],
