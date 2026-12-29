@@ -29,6 +29,7 @@ from sqlalchemy.engine import Engine
 from taskq_api.api.schemas import TaskCreate
 from taskq_api.app import create_app
 from taskq_api.errors import AppError
+from taskq_api.repository.migration_state import head_revision
 from taskq_api.repository.orm import Base
 from taskq_api.service.tasks import validate_command
 
@@ -65,6 +66,17 @@ class Database:
     def __init__(self, url):
         self.engine = create_engine(url)
         Base.metadata.create_all(self.engine)
+        self._stamp_head()
+
+    def _stamp_head(self):
+        """Record the newest revision, as /readyz requires of a current schema."""
+        with self.engine.begin() as connection:
+            connection.execute(text(
+                "CREATE TABLE IF NOT EXISTS alembic_version "
+                "(version_num VARCHAR(32) NOT NULL PRIMARY KEY)"))
+            connection.execute(text("DELETE FROM alembic_version"))
+            connection.execute(text("INSERT INTO alembic_version VALUES (:revision)"),
+                               {"revision": head_revision()})
 
     def insert(self, table_name, **values):
         table = Base.metadata.tables[table_name]

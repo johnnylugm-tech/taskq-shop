@@ -1,0 +1,144 @@
+{
+  "project": "taskq-api",
+  "source": "requirements.lock; licences from pip-licenses",
+  "dependencies": [
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "license": "MIT",
+      "relation": "direct"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "asn1crypto",
+      "version": "1.5.1",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license": "BSD-3-Clause",
+      "relation": "transitive"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.170.1",
+      "license": "MIT",
+      "relation": "direct"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license": "BSD-3-Clause",
+      "relation": "transitive"
+    },
+    {
+      "name": "mako",
+      "version": "1.4.3",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "license": "BSD-3-Clause",
+      "relation": "transitive"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "license": "Apache-2.0",
+      "relation": "transitive"
+    },
+    {
+      "name": "pg8000",
+      "version": "1.31.8",
+      "license": "BSD-3-Clause",
+      "relation": "direct"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT",
+      "relation": "direct"
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "license": "BSD-3-Clause",
+      "relation": "transitive"
+    },
+    {
+      "name": "scramp",
+      "version": "1.5.0",
+      "license": "MIT-0",
+      "relation": "transitive"
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.1.10",
+      "license": "MIT",
+      "relation": "direct"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "license": "BSD-3-Clause",
+      "relation": "transitive"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "relation": "transitive"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT",
+      "relation": "transitive"
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "license": "Apache-2.0",
+      "relation": "transitive"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "license": "BSD-3-Clause",
+      "relation": "direct"
+    }
+  ]
+}

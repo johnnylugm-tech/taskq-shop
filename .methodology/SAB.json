@@ -458,19 +458,19 @@
       "required_by_phase": 3
     },
     {
-      "path": "migrations/env.py",
+      "path": "03-development/src/migrations/env.py",
       "required_by_phase": 3
     },
     {
-      "path": "migrations/versions/v1_initial.py",
+      "path": "03-development/src/migrations/versions/v1_initial.py",
       "required_by_phase": 3
     },
     {
-      "path": "migrations/versions/v2_tags.py",
+      "path": "03-development/src/migrations/versions/v2_tags.py",
       "required_by_phase": 3
     },
     {
-      "path": "migrations/versions/v3_split_results.py",
+      "path": "03-development/src/migrations/versions/v3_split_results.py",
       "required_by_phase": 3
     },
     {

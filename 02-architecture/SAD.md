@@ -531,10 +531,10 @@ sab:
     - {path: "requirements.lock", required_by_phase: 3}
     - {path: "requirements-dev.txt", required_by_phase: 3}
     - {path: "pyproject.toml", required_by_phase: 3}
-    - {path: "migrations/env.py", required_by_phase: 3}
-    - {path: "migrations/versions/v1_initial.py", required_by_phase: 3}
-    - {path: "migrations/versions/v2_tags.py", required_by_phase: 3}
-    - {path: "migrations/versions/v3_split_results.py", required_by_phase: 3}
+    - {path: "03-development/src/migrations/env.py", required_by_phase: 3}
+    - {path: "03-development/src/migrations/versions/v1_initial.py", required_by_phase: 3}
+    - {path: "03-development/src/migrations/versions/v2_tags.py", required_by_phase: 3}
+    - {path: "03-development/src/migrations/versions/v3_split_results.py", required_by_phase: 3}
     - {path: ".methodology/harness_config.json", required_by_phase: 3}
     - {path: "08-config/SBOM.json", required_by_phase: 3}
 ```

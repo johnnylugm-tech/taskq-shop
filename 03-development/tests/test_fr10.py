@@ -87,7 +87,8 @@ def _requests_for(trigger, db):
     if trigger == "429":
         return [("GET", "/v1/tasks", EMPTY_BUCKET_KEY, None)]
     if trigger == "503":
-        # The schema of the fixture carries no revision, so it is not at head.
+        # A schema that records no revision is not at head.
+        db.execute("DELETE FROM alembic_version")
         return [("GET", "/readyz", None, None)]
     if trigger == "500":
         db.execute(FAULTS["error_after_result_delete"])

@@ -407,3 +407,10 @@ Maps each requirement of the specification (`SPEC.md`, restated in `01-requireme
 - **Amended**: layer 'repository'
 - **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
 - **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)
+
+## Architecture Amendment — declared location of the `migrations/` artifacts
+
+- **When**: 2026-12-29, Phase 3 exit (Gate 2)
+- **Amended**: SAB `required_artifacts`: the four `migrations/...` paths now start with `03-development/src/`
+- **Reason**: the package is delivered under the source root, where it is imported as `migrations`, `alembic.ini` points to it and the gates measure it; the declared root-level paths never existed
+- **Recorded by**: Gate 2 orchestrator, edited by hand (`amend-sab` has no option for artifact paths)

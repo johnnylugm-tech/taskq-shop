@@ -34,3 +34,11 @@ useDefault = true
 description = "Framework-produced audit records under .methodology/ trip generic-api-key on test names and coverage summaries, not real credentials"
 targetRules = ["generic-api-key"]
 paths = ['''(^|/)\.methodology(-archive)?/''']
+
+[[allowlists]]
+description = "The made-up key that the redaction cases of TEST_SPEC.md (NFR-04) use as input; not a credential"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)02-architecture/TEST_SPEC\.md$''']
+regexTarget = "secret"
+regexes = ['''^sk-abcdefgh12345678$''']
