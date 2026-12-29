@@ -4,6 +4,9 @@ The app runs in-process with its lifespan entered (helpers shared with test_fr01
 the task command is a child process, and it is always a real one. The event loop, and so
 the runner, advances only inside RunApi calls. Tests wait on the database, not the API.
 
+The scope clauses of SPEC.md:95 and :99 are not asserted here: enforcement belongs to FR-04,
+and TEST_SPEC.md verifies it in test_fr04_each_endpoint_enforces_its_required_scope (14-15).
+
 Names the SAD leaves open, fixed here for the GREEN step:
 # GREEN TODO: taskq_api.config.Settings must have task_timeout: float (TASKQ_TASK_TIMEOUT).
 # GREEN TODO: taskq_api.service.runner.process.run_command(command, timeout) -> Outcome;
@@ -285,8 +288,10 @@ def test_fr02_runner_applies_configured_task_timeout(
     api = launch()
     task_id = api.create_task(command)
     started = time.monotonic()
-    api.wait_for_result(api.start_run(task_id))
+    stored = api.wait_for_result(api.start_run(task_id))
     result_elapsed_s = time.monotonic() - started
+    # The stored duration is the run's own: milliseconds, spanning the deadline it hit.
+    assert float(timeout_s) * 1000 <= stored["duration_ms"] <= result_elapsed_s * 1000
     result_task_status = db.task_status(task_id)
     assert result_task_status == "timeout"
     assert result_elapsed_s < 5
@@ -318,15 +323,16 @@ def test_fr02_state_failed_on_nonzero_exit(api, db, subprocess_mode):
     assert db.recorded_statuses(task_id) == ["pending", "running", "failed"]
 
 
-@pytest.mark.parametrize("command", ["taskq-no-such-program", "echo 'unbalanced"])
-def test_fr02_command_that_cannot_start_is_a_failed_run(api, db, command):
-    # Not a TEST_SPEC case: unknown program (OSError) and unparsable command (ValueError).
+# Not a TEST_SPEC case, so no parametrize row (the mirror check would reject it).
+def test_fr02_command_that_cannot_start_is_a_failed_run(api, db):
     db.record_statuses()
-    task_id, _, stored = api.run_to_end(command)
-    assert db.recorded_statuses(task_id) == ["pending", "running", "failed"]
-    assert stored["exit_code"] == 127
-    assert stored["stdout_tail"] == ""
-    assert stored["stderr_tail"] == "The command could not be started."
+    # An unknown program (OSError) and an unparsable command (ValueError).
+    for command in ("taskq-no-such-program", "echo 'unbalanced"):
+        task_id, _, stored = api.run_to_end(command)
+        assert db.recorded_statuses(task_id) == ["pending", "running", "failed"]
+        assert stored["exit_code"] == 127
+        assert stored["stdout_tail"] == ""
+        assert stored["stderr_tail"] == "The command could not be started."
 
 
 @pytest.mark.parametrize("command,timeout_s", [("sleep 30", "0.5")])
