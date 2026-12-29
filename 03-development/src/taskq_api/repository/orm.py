@@ -35,9 +35,9 @@ class UtcDateTime(TypeDecorator[datetime]):
 
 
 class Base(DeclarativeBase):
-    """[FR-01] Declarative base holding the schema metadata.
+    """[FR-01] [FR-06] Declarative base of the one model set for SQLite and PostgreSQL.
 
-    Citations: SPEC.md:308-313
+    Citations: SPEC.md:308-313; SRS.md:104
     """
 
 

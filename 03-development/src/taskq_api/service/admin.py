@@ -1,6 +1,6 @@
-"""[FR-03] [FR-05] Management operations behind the command line.
+"""[FR-03] [FR-05] [FR-06] Management operations behind the command line.
 
-Citations: SPEC.md:105; SRS.md:62; SAD.md:124; SAD.md:268
+Citations: SPEC.md:54; SPEC.md:105; SRS.md:62; SRS.md:105; SAD.md:124; SAD.md:268
 """
 
 import secrets
@@ -12,8 +12,10 @@ from taskq_api.models.records import ApiKey, Scope
 from taskq_api.repository.session import open_engine, open_unit_of_work
 from taskq_api.service.auth import hash_key
 from taskq_api.service.rate_limit import full_bucket
+from taskq_api.service.tasks import create_task
 
 KEY_BYTES = 32
+SAMPLE_COMMANDS = ("echo hello", "date", "sleep 1")
 
 
 def create_key(settings: Settings, scope: Scope) -> str:
@@ -39,3 +41,16 @@ def create_key(settings: Settings, scope: Scope) -> str:
         repositories.keys.add(key)
         repositories.rate_buckets.add(full_bucket(key.id, settings.rate_burst))
     return plaintext
+
+
+def seed_tasks(settings: Settings) -> int:
+    """[FR-06] Insert the sample tasks, but no API key, and return how many were inserted.
+
+    The tasks have no name, because names are unique and a second run would then fail.
+
+    Citations: SPEC.md:54; SRS.md:105; SAD.md:124
+    """
+    with open_engine(settings) as engine, open_unit_of_work(engine) as uow:
+        for command in SAMPLE_COMMANDS:
+            create_task(uow, command, name=None)
+    return len(SAMPLE_COMMANDS)

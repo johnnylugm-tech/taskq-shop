@@ -1,6 +1,6 @@
-"""[FR-01] [FR-03] [FR-05] Engine, request session and transaction boundary.
+"""[FR-01] [FR-03] [FR-05] [FR-06] Engine, request session and transaction boundary.
 
-Citations: SPEC.md:86; SPEC.md:119; SRS.md:29; SRS.md:87; SAD.md:131
+Citations: SPEC.md:86; SPEC.md:119; SPEC.md:124-128; SRS.md:29; SRS.md:87; SAD.md:131
 """
 
 from collections.abc import Iterator
@@ -79,11 +79,15 @@ class UnitOfWork:
 
 @contextmanager
 def open_engine(settings: Settings) -> Iterator[Engine]:
-    """[FR-01] [FR-03] Provide the database engine and dispose of it afterwards.
+    """[FR-01] [FR-03] [FR-06] Provide the database engine and dispose of it afterwards.
 
-    Citations: SPEC.md:291
+    Pooled connections are tested before use, so a broken one is replaced unnoticed.
+
+    Citations: SPEC.md:128; SPEC.md:291-292; SRS.md:102-103
     """
-    engine = create_engine(settings.db_url)
+    engine = create_engine(
+        settings.db_url, pool_size=settings.db_pool_size, pool_pre_ping=True
+    )
     try:
         yield engine
     finally:
