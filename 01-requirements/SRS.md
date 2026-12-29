@@ -72,8 +72,8 @@ Citation: SPEC.md §3 FR-04; §8 #6; §9 R4.
 - **AC-4.1** 「每把金鑰帶一個 scope:`read` < `write` < `admin`(階層包含)」.
 - **AC-4.2** Each endpoint requires the scope listed for it: `POST /v1/tasks` `write`; `GET /v1/tasks/{id}` `read`; `GET /v1/tasks` `read`; `DELETE /v1/tasks/{id}` `admin`; `POST /v1/tasks/{id}/run` `write`; `GET /v1/tasks/{id}/runs` `read`; `GET /v1/metrics` `admin`.
 - **AC-4.3** Insufficient scope → 「**HTTP 403** + problem+json,且 **body 不得洩漏該資源是否存在**」.
-- DERIVED: SPEC.md §9 R4 — the mitigation column fixes the ordering of the authorization decision relative to the resource lookup.
 - **AC-4.4** 「授權判定在資源查詢之前」.
+  DERIVED: SPEC.md §9 R4 — the mitigation column fixes the ordering of the authorization decision relative to the resource lookup.
 - **AC-4.5** 「授權判定必須在**單一中介層(dependency)**完成,不得散落於各 handler —— 以測試斷言「每個 `/v1` 路由都經過同一個 dependency」」.
 
 ### FR-05: 流量控制
@@ -161,7 +161,7 @@ Citation: SPEC.md §3 FR-10; §7; §8 #19.
 - **AC-10.3** 「**`detail` 不得洩漏內部細節**:不得含 SQL 陳述、堆疊追蹤、檔案路徑、資料庫結構描述」.
 - **AC-10.4** 「`correlation_id` 同時出現在回應 header `X-Correlation-Id` 與伺服器日誌,可用於串接」.
 - **AC-10.5** Status and `type` mapping (SPEC.md §7): 422 `/errors/validation`; 401 `/errors/unauthenticated`; 403 `/errors/forbidden`; 404 `/errors/not-found`; 409 `/errors/conflict`; 429 `/errors/rate-limited` (附 `Retry-After`); 503 `/errors/not-ready`; 500 `/errors/internal`.
-  - DERIVED: SPEC.md:341 — the only 409 row of §7 has `type` `/errors/conflict`; the two 409 cases decided in §7 of this SRS use it.
+  DERIVED: SPEC.md:341 — the only 409 row of §7 has `type` `/errors/conflict`; the two 409 cases decided in §7 of this SRS use it.
   - The 409 responses for `DELETE` of a `running` task (AC-1.10, FR-01-deferred-4) and `run` on a `running` task (AC-2.1, FR-02-deferred) use `type` `/errors/conflict`.
 - **AC-10.6** 「`asyncio.CancelledError` **不屬於**上表任何一列 —— 它必須向上傳播,不得轉成 500」.
 
@@ -178,7 +178,7 @@ DERIVED: SPEC.md:177 — NFR-01 bullets quoted; the coverage note records the sc
 - **AC-N1.1** 「`GET /v1/tasks/{id}` 在 10,000 筆資料下 **p95 < 30ms**(不含網路,以 ASGI transport 量測)」.
 - **AC-N1.2** 「`GET /v1/tasks?limit=50` 在 10,000 筆資料下 **p95 < 80ms**」.
 - **AC-N1.3** 「列表端點回應一次請求所發出的 SQL 陳述數必須是 **常數**(與回傳筆數無關),以 SQLAlchemy event listener 計數斷言」.
-  - coverage note: the `performance` dimension scores benchmark latency only; the statement-count assertion needs its own test.
+  coverage note: the `performance` dimension scores benchmark latency only; the statement-count assertion needs its own test.
 - **AC-N1.4** 「量測方式:`pytest-benchmark`」.
 
 ### NFR-02: HTTP 與資料層安全
@@ -235,9 +235,9 @@ dimension: `documentation`. Citation: SPEC.md §4 NFR-05.
 DERIVED: SPEC.md:214 — NFR-05 bullets quoted; the coverage notes record the scope of the harness dimension
 
 - **AC-N5.1** 「全部公開函式/類別有 docstring 且含 `[FR-XX]` 或 `[NFR-XX]` 引用,覆蓋率 **100%**」.
-  - coverage note: the `documentation` dimension checks docstring presence only, not the `[FR-XX]`/`[NFR-XX]` reference.
+  coverage note: the `documentation` dimension checks docstring presence only, not the `[FR-XX]`/`[NFR-XX]` reference.
 - **AC-N5.2** 「每個 API 端點在 OpenAPI schema 中有 `summary` 與 `description`(FastAPI 自動產生的 `/openapi.json` 以測試斷言)」.
-  - coverage note: the `documentation` dimension does not read `/openapi.json`.
+  coverage note: the `documentation` dimension does not read `/openapi.json`.
 
 ### NFR-06: 架構分層契約
 
@@ -250,7 +250,7 @@ DERIVED: SPEC.md:220 — NFR-06 bullets quoted; AC-N6.5 is the §10 CRG rule
 - **AC-N6.1** 「專案根目錄**必須存在 `.importlinter`**,宣告 layers contract」: `api > service > repository > models`; 「上層可 import 下層,**下層不得 import 上層**;`config` 與 `errors` 為 independence 模組」.
 - **AC-N6.2** 「**額外禁令(forbidden contract)**:`repository` 以外的任何層**不得 import `sqlalchemy`**」.
 - **AC-N6.3** 「`lint-imports` 必須 **exit 0**」, and 「`service`/`api` 層 import `sqlalchemy` 會被擋」.
-  - coverage note: the `architecture_constraints` dimension reads the exit code only; that the forbidden contract rejects such an import needs its own check.
+  coverage note: the `architecture_constraints` dimension reads the exit code only; that the forbidden contract rejects such an import needs its own check.
 - **AC-N6.4** 「禁止以刪除 `.importlinter`、萬用字元 `ignore_imports`、或降級 contract 的方式取得通過」.
 - **AC-N6.5** 「`crg_cohesion_healthy` 保持預設值,不得為了讓專案通過而調降」.
 
@@ -308,9 +308,9 @@ DERIVED: SPEC.md:259 — NFR-10 bullets quoted; AC-N10.4 is §8 #2
 
 - **AC-N10.1** 「`03-development/tests/integration/` 行覆蓋 **≥ 80%**」, measured by `pytest 03-development/tests/integration --cov=03-development/src --cov-report=term`.
 - **AC-N10.2** 「整合測試以 `httpx.AsyncClient(transport=ASGITransport(app))` 驅動,**不得直接呼叫 handler 函式**」.
-  - coverage note: the `integration_coverage` dimension measures line coverage only, not how tests drive the app.
+  coverage note: the `integration_coverage` dimension measures line coverage only, not how tests drive the app.
 - **AC-N10.3** 「至少涵蓋:CRUD 全鏈、401/403/404/409/422/429/503 每個錯誤碼各一例、migration 往返、rate limit 觸發與恢復、graceful drain」.
-  - coverage note: the dimension does not check that these scenarios exist.
+  coverage note: the dimension does not check that these scenarios exist.
 - **AC-N10.4** `pytest 03-development/tests --cov=03-development/src --cov-report=term` reports TOTAL 「**100%**」 (SPEC.md §8 #2).
 
 ### NFR-11: 可讀性

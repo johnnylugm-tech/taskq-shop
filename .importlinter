@@ -1,0 +1,35 @@
+[importlinter]
+root_package = taskq_api
+include_external_packages = True
+
+[importlinter:contract:layered_architecture]
+name = layered_architecture
+type = layers
+layers =
+    taskq_api.api
+    taskq_api.service
+    taskq_api.repository
+    taskq_api.models
+
+[importlinter:contract:config_errors_independent]
+name = config_errors_independent
+type = independence
+modules =
+    taskq_api.config
+    taskq_api.errors
+
+[importlinter:contract:sqlalchemy_only_in_repository]
+name = sqlalchemy_only_in_repository
+type = forbidden
+source_modules =
+    taskq_api.api
+    taskq_api.service
+    taskq_api.models
+    taskq_api.config
+    taskq_api.errors
+    taskq_api.app
+    taskq_api.__main__
+    taskq_api.logging_setup
+forbidden_modules =
+    sqlalchemy
+allow_indirect_imports = True

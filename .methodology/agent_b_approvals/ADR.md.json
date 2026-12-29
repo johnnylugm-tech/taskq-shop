@@ -1,0 +1,73 @@
+{
+  "fr": "ADR.md",
+  "review_status": "APPROVE",
+  "reason": "I read ADR.md in full against SPEC.md, SAD.md, the SRS acceptance criteria and open issues, and the template. The 15 ADRs cover the stack, layering, persistence, migrations, auth, rate limiting, execution, HTTP interface, errors, configuration, observability, dependencies and verification. Each has Status, Context, Decision, Consequences and Alternatives, and they agree with SAD decisions D-1 to D-9 and sections 2 to 4. All are Accepted and none needs a user-only answer that I found: the conditions rest on SPEC.md, approved SRS answers or the approved SAD, though a few do not cite the specific answer. I re-checked the resolved package versions and licences (pip dry-run and PyPI metadata), the Starlette 400 preflight path and the local SQLite version 3.50.4. pg8000 against a real PostgreSQL",
+  "citations": [
+    "02-architecture/adr/ADR.md:5",
+    "02-architecture/adr/ADR.md:52",
+    "02-architecture/adr/ADR.md:104",
+    "02-architecture/adr/ADR.md:175",
+    "02-architecture/adr/ADR.md:261",
+    "02-architecture/adr/ADR.md:308",
+    "02-architecture/adr/ADR.md:334",
+    "02-architecture/adr/ADR.md:348",
+    "harness/templates/ADR.md:27",
+    "02-architecture/SAD.md:35",
+    "02-architecture/SAD.md:236",
+    "01-requirements/SRS.md:116",
+    "01-requirements/SRS.md:149",
+    "01-requirements/SRS.md:398",
+    "01-requirements/SRS.md:400",
+    "SPEC.md:136"
+  ],
+  "docs_embedded": [
+    "ADR.md",
+    "SAD.md",
+    "SRS.md",
+    "SPEC.md"
+  ],
+  "confidence": 0.9,
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "harness/templates/ADR.md:27",
+      "message": "None of the 15 ADRs has the template's '### Rationale' section. The reasons are spread across Context, Consequences and Alternatives considered. Add a short Rationale to each ADR, especially where Decision only states the choice (for example ADR-001 'Use that stack').",
+      "fr_id": null,
+      "category": "nit"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "02-architecture/adr/ADR.md:108",
+      "message": "Some Accepted ADRs do not cite the stakeholder answer they rest on. ADR-005 puts rate_buckets in v1, while the SPEC.md FR-07 table names only tasks and api_keys; this was settled by FR-07-deferred (AC-7.2). Similarly, ADR-008's 409 on a running task rests on FR-02-deferred, and ADR-010's 204 and newest-first order rest on FR-01-deferred-3 and -5. Cite these IDs.",
+      "fr_id": "FR-07",
+      "category": "nit"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "02-architecture/adr/ADR.md:271",
+      "message": "AC-9.6 says the service starts with 'uvicorn taskq_api.app:app' and that TASKQ_HOST and TASKQ_PORT set the listen address. ADR-012 satisfies the second part only through 'make run'. The limitation is disclosed and matches SAD D-9. State in the ADR that this is the chosen reading of AC-9.6, so that tests measure it that way.",
+      "fr_id": "FR-09",
+      "category": "nit"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "02-architecture/adr/ADR.md:308",
+      "message": "ADR-014 limits the licence criterion to the runtime tree but does not say how 'pip-licenses --format=json --with-system' is scoped to it, for example a clean virtual environment built from requirements.lock or an explicit package filter. ADR-001 also records an opentelemetry pin conflict in the project .venv without saying which environment the runtime set is installed into. Name the environment.",
+      "fr_id": null,
+      "category": "nit"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "02-architecture/SAD.md:236",
+      "message": "Carried over from the SAD review: ADR-002 and ADR-003 say api.deps opens the request's unit of work, but no ADR says how it reaches handlers and service calls, since guard is declared to return ApiKey. State the dependency or return type.",
+      "fr_id": "FR-06",
+      "category": "nit"
+    }
+  ],
+  "reviewed_sha256": "bbe7b1e4bf5d42d803bdd48c71519254ba6563c298fbf2e2a84fb96355c4c2b8"
+}

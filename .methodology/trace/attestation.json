@@ -1,7 +1,7 @@
 {
   "schema": "harness/traceability/attestation/v1",
-  "git_sha": "c2b4790365b4a41c53b4a9603bfb86b5f3ec656b",
-  "content_sha256": "c140dc077b41e948fe77f44be26006a07200656507fdf120a2205e4d5b2b74ab",
+  "git_sha": "214731b03e080349fee726a5fdae6b1224f5273e",
+  "content_sha256": "a309c062a727c64f399f95f5e3996636c75ccaca16819563b1d1fc28471c9725",
   "tool": "scripts/build_trace_attestation.py",
   "overlay_used": null,
   "overlay_errors": [],
@@ -41,16 +41,7 @@
           "FR-09",
           "FR-10"
         ],
-        "fr_without_design": [
-          "FR-03",
-          "FR-04",
-          "FR-05",
-          "FR-06",
-          "FR-07",
-          "FR-08",
-          "FR-09",
-          "FR-10"
-        ]
+        "fr_without_design": []
       }
     },
     "missing": {
@@ -79,16 +70,7 @@
         "FR-09",
         "FR-10"
       ],
-      "fr_without_design": [
-        "FR-03",
-        "FR-04",
-        "FR-05",
-        "FR-06",
-        "FR-07",
-        "FR-08",
-        "FR-09",
-        "FR-10"
-      ]
+      "fr_without_design": []
     },
     "requirements": {
       "FR-01": {
@@ -97,88 +79,88 @@
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "app.api.webhooks",
+        "sad_module": "taskq_api.api.tasks, taskq_api.api.schemas, taskq_api.service.tasks (+1)",
         "priority": "HIGH"
       },
       "FR-02": {
         "fr_id": "FR-02",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.api.runs, taskq_api.service.runner.runs, taskq_api.service.runner (+2)",
         "priority": "HIGH"
       },
       "FR-03": {
         "fr_id": "FR-03",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.service.auth, taskq_api.api.deps, taskq_api.repository.keys (+2)",
         "priority": "HIGH"
       },
       "FR-04": {
         "fr_id": "FR-04",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.service.auth, taskq_api.api.deps",
         "priority": "HIGH"
       },
       "FR-05": {
         "fr_id": "FR-05",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.service.rate_limit, taskq_api.repository.rate_buckets, taskq_api.api.deps",
         "priority": "HIGH"
       },
       "FR-06": {
         "fr_id": "FR-06",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.repository.session, taskq_api.repository.orm, taskq_api.service.admin",
         "priority": "HIGH"
       },
       "FR-07": {
         "fr_id": "FR-07",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "migrations.versions.v1_initial, migrations.versions.v2_tags, migrations.versions.v3_split_results (+1)",
         "priority": "HIGH"
       },
       "FR-08": {
         "fr_id": "FR-08",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.service.runner, taskq_api.service.runner.process, taskq_api.app",
         "priority": "HIGH"
       },
       "FR-09": {
         "fr_id": "FR-09",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.api.health, taskq_api.api.metrics, taskq_api.service.health (+2)",
         "priority": "HIGH"
       },
       "FR-10": {
         "fr_id": "FR-10",
-        "status": "pending",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [],
         "test_files": [],
-        "sad_module": "—",
+        "sad_module": "taskq_api.errors, taskq_api.api.problem, taskq_api.api.middleware",
         "priority": "HIGH"
       }
     },
