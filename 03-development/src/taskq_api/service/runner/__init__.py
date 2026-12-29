@@ -42,7 +42,8 @@ class Runner:
     ) -> None:
         self._open_uow = open_uow
         self._task_timeout = task_timeout
-        self._queue: asyncio.Queue[tuple[str, str]] = asyncio.Queue()
+        # Ids of the accepted runs that no worker has taken yet.
+        self._queue: asyncio.Queue[str] = asyncio.Queue()
         # Task id by run id, for every accepted run whose result is not stored yet.
         self._unfinished: dict[str, str] = {}
 
@@ -52,7 +53,7 @@ class Runner:
         Citations: SPEC.md:95; SPEC.md:148; SAD.md:239; SAD.md:284
         """
         self._unfinished[run_id] = task_id
-        self._queue.put_nowait((run_id, task_id))
+        self._queue.put_nowait(run_id)
 
     @asynccontextmanager
     async def serve(self, max_concurrent: int, drain_timeout: float) -> AsyncIterator[None]:
@@ -91,9 +92,9 @@ class Runner:
         # wait_for drops a cancellation that arrives just as the command ends (Python 3.11),
         # so the request itself is checked before another run is taken.
         while not worker.cancelling():
-            run_id, task_id = await self._queue.get()
+            run_id = await self._queue.get()
             try:
-                await self._execute(run_id, task_id)
+                await self._execute(run_id, self._unfinished[run_id])
             except Exception as error:
                 # An escaping error would make the task group shut the service down. Only the
                 # type is logged: database errors quote the command and its output.

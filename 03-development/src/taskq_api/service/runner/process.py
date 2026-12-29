@@ -82,12 +82,29 @@ def _child_environment() -> dict[str, str]:
     return {name: value for name, value in os.environ.items() if not name.startswith("TASKQ_")}
 
 
+async def _start(command: str) -> Process:
+    """[FR-02] [FR-08] Start the command in its own session, with both outputs piped.
+
+    Raises ValueError for an unbalanced quote and OSError for a program that cannot run.
+
+    Citations: SPEC.md:96; SRS.md:46; SAD.md:286-288
+    """
+    return await asyncio.create_subprocess_exec(
+        *shlex.split(command),
+        stdin=DEVNULL,
+        stdout=PIPE,
+        stderr=PIPE,
+        env=_child_environment(),
+        start_new_session=True,
+    )
+
+
 async def _finish(process: Process, stdout: _OutputTail, stderr: _OutputTail) -> int:
     """[FR-02] Drain both pipes together, so neither can block the child, then reap it.
 
     Citations: SAD.md:286-289
     """
-    # Both streams exist because run_command always starts the child with pipes.
+    # Both streams exist because _start always starts the child with pipes.
     await asyncio.gather(
         stdout.read_from(cast(asyncio.StreamReader, process.stdout)),
         stderr.read_from(cast(asyncio.StreamReader, process.stderr)),
@@ -121,14 +138,7 @@ async def run_command(command: str, timeout: float) -> Outcome:
     started = time.monotonic()
     stdout, stderr = _OutputTail(), _OutputTail()
     try:
-        process = await asyncio.create_subprocess_exec(
-            *shlex.split(command),
-            stdin=DEVNULL,
-            stdout=PIPE,
-            stderr=PIPE,
-            env=_child_environment(),
-            start_new_session=True,
-        )
+        process = await _start(command)
     except (OSError, ValueError):
         return Outcome(EXIT_CODE_NOT_STARTED, "", "The command could not be started.", 0)
     try:
