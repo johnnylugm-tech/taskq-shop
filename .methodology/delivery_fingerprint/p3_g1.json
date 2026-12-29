@@ -12,7 +12,7 @@
   },
   "coverage": {
     "omit": [],
-    "statements_measured": 491,
+    "statements_measured": 601,
     "statements_omitted": 0
   },
   "gate": 1,
@@ -20,7 +20,7 @@
   "spec_ambiguity": [
     {
       "file": "03-development/tests/test_fr02.py",
-      "line": 271,
+      "line": 274,
       "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
     }
   ],

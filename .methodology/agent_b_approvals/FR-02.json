@@ -1,0 +1,89 @@
+{
+  "review_status": "REJECT",
+  "reason": "The scope clauses (SPEC.md:95 `write`, SPEC.md:99 `read`) map to no assertion in test_fr02.py. Requests always send a sufficient key, so lines 159 and 429 still pass with scope unenforced, and nothing asserts that a read key is refused on POST /run or that a missing key is refused on GET /runs. test_fr02.py:7-8 says so itself. The violation is live: 03-development/src/taskq_api/api/runs.py:3-4 says scopes are not enforced yet, and all 25 test cases pass. All other requirements map: 202 at 159; run_id at 160-163; create_subprocess_exec with shlex.split at 242-244; no shell=True at 245-247; TASKQ_TASK_TIMEOUT default and override at 279, applied to the run at 294-298; state sequences done 309, failed 323, timeout 345; persisted columns exit_code 372 and 322, stdout_tail and stderr_tail 395 and 400, duration_ms 294 (375 alone would be vacuous), finished_at 377; history of this task only at 431 and 437, newest first at 435 and 440-441.",
+  "citations": [
+    "SPEC.md:95",
+    "SPEC.md:96",
+    "SPEC.md:97",
+    "SPEC.md:98",
+    "SPEC.md:99",
+    "SPEC.md:112",
+    "03-development/tests/test_fr02.py:7-8",
+    "03-development/tests/test_fr02.py:157-163",
+    "03-development/tests/test_fr02.py:242-248",
+    "03-development/tests/test_fr02.py:279",
+    "03-development/tests/test_fr02.py:294-298",
+    "03-development/tests/test_fr02.py:309-311",
+    "03-development/tests/test_fr02.py:320-323",
+    "03-development/tests/test_fr02.py:344-345",
+    "03-development/tests/test_fr02.py:368-377",
+    "03-development/tests/test_fr02.py:394-401",
+    "03-development/tests/test_fr02.py:427-441",
+    "03-development/src/taskq_api/api/runs.py:3-4",
+    "02-architecture/TEST_SPEC.md:252-253"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "high",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "SPEC.md:95",
+      "message": "No FR-02 assertion fails when the `write` scope on POST /v1/tasks/{id}/run or the `read` scope on GET /v1/tasks/{id}/runs is not enforced; the current router has no scope check and the suite is green. The 403 behaviour is specified in FR-04 (SPEC.md:112), and 02-architecture/TEST_SPEC.md:252-253 plans test_fr04_each_endpoint_enforces_its_required_scope for both routes, but that test does not exist yet: 03-development/tests contains only test_fr01.py and test_fr02.py. Fix: either add and declare negative assertions (read key on POST /run gives 403, no key on GET /runs gives 401) together with the guard, or formally assign the scope clauses to the FR-04 review. If they are assigned to FR-04, this review found no other blocking gap.",
+      "fr_id": "FR-02"
+    },
+    {
+      "severity": "low",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "03-development/tests/test_fr02.py:375",
+      "message": "`result_duration_ms >= 0` holds for practically any implementation and is not evidence for duration_ms. Not blocking, because line 294 bounds the stored value between the configured timeout and the measured elapsed time in milliseconds.",
+      "fr_id": "FR-02"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "1429b00a77486459868994c2eb1cb640603e6ec0f11c9cabd1478bb043dc6e11",
+    "declared_tests": [
+      "test_fr02_list_runs_returns_history_newest_first",
+      "test_fr02_output_tails_keep_last_2000_characters",
+      "test_fr02_overlong_output_line_becomes_redacted",
+      "test_fr02_rerun_accepted_from_any_non_running_status",
+      "test_fr02_run_on_running_task_returns_409",
+      "test_fr02_run_result_persisted_with_all_result_columns",
+      "test_fr02_run_returns_202_with_run_id",
+      "test_fr02_run_state_transition_under_concurrent_load",
+      "test_fr02_runner_applies_configured_task_timeout",
+      "test_fr02_runner_uses_create_subprocess_exec_with_shlex_split",
+      "test_fr02_state_failed_on_nonzero_exit",
+      "test_fr02_state_pending_running_done_on_exit_zero",
+      "test_fr02_state_timeout_on_deadline_exceeded",
+      "test_fr02_task_timeout_config_default_and_env_override",
+      "test_fr02_timed_out_task_reads_as_200_with_status_timeout",
+      "test_fr02_unknown_task_id_returns_404_problem_json",
+      "test_sec_t06_subprocess_env_excludes_taskq_variables"
+    ],
+    "assertion_digests": {
+      "test_fr02_list_runs_returns_history_newest_first": "62a709fac7f7fb849938653d964d85a6fc3b0d65d3dc7539e18d1032ec1741a4",
+      "test_fr02_output_tails_keep_last_2000_characters": "b97d8f1963b39b850c5f5b08bb3b4c7b3b0d2a68aebab906b26706f664512421",
+      "test_fr02_overlong_output_line_becomes_redacted": "90bba7619a6b9558c215daaa5b0c065303f69f5a3c500f295fe52bc7d374c526",
+      "test_fr02_rerun_accepted_from_any_non_running_status": "313ca670986d5dc6794ed10ff66006e701eaa9738023117a18c6e7401a38e026",
+      "test_fr02_run_on_running_task_returns_409": "c315f6d00b0cc8959909b681b465167f87168e30b8a063544f90b28c8cfb071d",
+      "test_fr02_run_result_persisted_with_all_result_columns": "2d4546c4f71c628c55d3d8574dc98bf00864b4440ea4c2a52399db12723f989c",
+      "test_fr02_run_returns_202_with_run_id": "c958c49e76c3ea827f56c8be3d9ae36af3596a2dee35fe56cf90f79c6a0dbc87",
+      "test_fr02_run_state_transition_under_concurrent_load": "78a7301976633eb3796cdf92b1ad4792d00b947a1bd8cb557fbcaf78a163e163",
+      "test_fr02_runner_applies_configured_task_timeout": "a74203345052e994cef60609a4c8070a9ddaed8d55b6fc608d88cec10fce44f1",
+      "test_fr02_runner_uses_create_subprocess_exec_with_shlex_split": "03aadaf34e6b40cf56fd1c1c08cd8d58a2d5ab6b85f2b2f686715184d759544b",
+      "test_fr02_state_failed_on_nonzero_exit": "fd7157c39e68bb4bf0f6a68eb37e99c72ed42f96ebdfd239586ae059ad0b9c22",
+      "test_fr02_state_pending_running_done_on_exit_zero": "6ffdfb9c647b1bf024cbb0c6f83b0d66d5261c089fed62e611fa201077b58fb9",
+      "test_fr02_state_timeout_on_deadline_exceeded": "492c5726afa585320d770c201e2476b887fa7f7c153bb50f7219de42280bda39",
+      "test_fr02_task_timeout_config_default_and_env_override": "0cf1a0dcf85d7c9c704545f1432b89d28cfe9e77b1f1c3afabb59ac76b9450ee",
+      "test_fr02_timed_out_task_reads_as_200_with_status_timeout": "0b0916a300a0d678cd817369df390a133d9a7bd2dcd400a724ad16190437f9b6",
+      "test_fr02_unknown_task_id_returns_404_problem_json": "b665f970847beefb220bccade47e3c6dc6091f54366db109ea7748a98e77e37f",
+      "test_sec_t06_subprocess_env_excludes_taskq_variables": "61abaaaee07875f01b48885666df784007fb84e374b71f987f9e051d930f5b10"
+    },
+    "test_files": [
+      "03-development/tests/test_fr02.py"
+    ]
+  }
+}
