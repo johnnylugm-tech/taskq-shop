@@ -1,6 +1,6 @@
 {
   "gate": 1,
-  "phase": 3,
+  "phase": 4,
   "fr_id": "FR-08",
   "overall_score": 100.0,
   "quality_complete": true,
@@ -18,7 +18,7 @@
     "type_safety": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798521901317\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 40,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.19\n    }\n}\n\n",
+      "tool_evidence": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548939320\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.249\n    }\n}\n\n",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/type_safety_harness.txt",
       "effective_threshold": 100.0,
@@ -27,11 +27,11 @@
     "test_coverage": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "============================== 41 passed in 7.67s ==============================\nName                                                      Stmts   Miss  Cover\n-----------------------------------------------------------------------------\n03-development/src/taskq_api/app.py                          13      0   100%\n03-development/src/taskq_api/service/runner/__init__.py      64      0   100%\n03-development/src/taskq_api/service/runner/process.py       62      0   100%\n03-development/src/taskq_api/service/runner/runs.py          21      0   100%\n-----------------------------------------------------------------------------\nTOTAL                                                       160      0   100%\n",
-      "tests_passed": 41,
+      "tool_evidence": "============================== 40 passed in 7.84s ==============================\nTOTAL                                                       173      0   100%\nName                                                      Stmts   Miss  Cover\n03-development/src/taskq_api/app.py                          26      0   100%\n03-development/src/taskq_api/service/runner/__init__.py      64      0   100%\n03-development/src/taskq_api/service/runner/process.py       62      0   100%\n03-development/src/taskq_api/",
+      "tests_passed": 40,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "tool_outputs": ".sessi-work/coverage_FR-08.json",
+      "evidence_file": ".sessi-work/round_1/tools/test_coverage.txt",
       "tool_output": ".methodology/gate_evidence/harness_verification/test_coverage_harness_per_fr_FR-08.txt",
       "coverage_scope": "per_fr",
       "coverage_scope_fr": "FR-08",
@@ -42,33 +42,33 @@
     "architecture_constraints": {
       "score": 100.0,
       "threshold": 100,
-      "tool_evidence": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 62 files, 144 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke",
+      "tool_evidence": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 71 files, 181 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke",
       "score_source": "framework",
       "tool_output": ".methodology/gate_evidence/harness_verification/architecture_constraints_harness.txt",
       "effective_threshold": 100.0,
       "passed": true
     }
   },
-  "enforcer_sha": "22bd013087cd3134c05b6269bd7c66d1f27bc85d",
+  "enforcer_sha": "09ec2ad74c16295708246f8ca1e2c07274af957b",
   "enforcer_surface": {
     "core/quality_gate": "16ee2d82917deca8787ab867aa6e60428bda79e5",
-    "harness/harness_bridge.py": "5e7e1762c9bd3461a5bf57dabc8b423e2496c613",
+    "harness/harness_bridge.py": "40ea6453f748bef440a96eb7795521994b5edf0b",
     "harness/gate_configs": "728791820a784134b75512d6cf1954a79a374742"
   },
   "evidence_digest": {
     "secrets_scanning::.gitleaks.toml": {
       "source": ".gitleaks.toml (score-altering exclusions)",
       "kind": "file",
-      "sha256": "4ee792a8dd8ca8022e0d9f658a30140cb275f083395cff0c5e0d745432f04614",
-      "bytes": 2157,
+      "sha256": "78a3ba2a69b577788ec1d33417f3d367799f4d61967836dd6682b16bf09d8041",
+      "bytes": 2517,
       "head": "# Delivered by `init-project` — templates/.gitleaks.toml is the single\n# source; a project's copy is written once and not re-synced (same shape as\n# harness_quality_gate.yml, see core/ci_template.py). SKIP, never overwrite:\n# unlike the CI workflow this file is one projects already hand-author\n# (three corpus projects shipped their own before this template existed),\n# so init-project never touches an existing copy, with or without\n# --overwrite.\n#\n# Round 92. secrets_scanning (tier-1, threshold 100) treats a clean gitleaks\n# run as proof of no secrets. The framework itself writes free-text agent\n# excerpts (test names, coverage summaries) into `.methodology/*.json` and\n# commits them (Round 90: the record has to reach git). generic-api-key's\n# entropy rule fires on names like `test_invalid_api_key_returns_401` —\n# measured on a real project's committed Gate 1 evidence, which blocked P5.\n# Scoped to that ONE rule so a real credential under .methodology/ is still\n# caught by private-key / aws-access-token / github-pat / etc. — verified:\n# a private key planted under .methodology/ is still flagged under this\n# config; a real secret outside .methodology/ is unaffected.\n#\n# The path is `(^|/)\\.methodology...`, not `^\\.methodology...`: two of the"
     },
     "mutation_testing::setup.cfg": {
       "source": "setup.cfg (score-altering exclusions)",
       "kind": "file",
-      "sha256": "0ddd6a09423cb3e12183ec9ac47a0abd7d92edfc98f34fee784816e46e618c78",
-      "bytes": 311,
-      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n"
+      "sha256": "eb6814001d6183db2387d233535da121098b23a6f034e3f2647671ce706d7be6",
+      "bytes": 389,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/migrations/env.py, 03-development/src/migrations/versions, 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n"
     },
     "test_coverage::pyproject.toml": {
       "source": "pyproject.toml (score-altering exclusions)",
@@ -80,9 +80,9 @@
     "test_coverage::setup.cfg": {
       "source": "setup.cfg (score-altering exclusions)",
       "kind": "file",
-      "sha256": "0ddd6a09423cb3e12183ec9ac47a0abd7d92edfc98f34fee784816e46e618c78",
-      "bytes": 311,
-      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n"
+      "sha256": "eb6814001d6183db2387d233535da121098b23a6f034e3f2647671ce706d7be6",
+      "bytes": 389,
+      "head": "# [mutmut] paths_to_mutate — auto-generated from SAB scope_layers\n# by core.quality_gate.mutmut_scope during advance-phase P2→P3 handoff.\n# Human edits will be overwritten on the next P2→P3 advance.\n[mutmut]\npaths_to_mutate = 03-development/src/migrations/env.py, 03-development/src/migrations/versions, 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service\n"
     },
     "linting": {
       "source": "tool_evidence (inline)",
@@ -94,23 +94,23 @@
     "type_safety": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "25ba85cb7a3bbfe23e441b7040812cd28ac72104346257612ec632510bf3ce0d",
-      "bytes": 249,
-      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798521901317\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 40,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.19\n    }\n}"
+      "sha256": "22b83c18e0cb40ebbb0d48904ede5562a797cdcbf9b341ce83a3f16336296895",
+      "bytes": 250,
+      "head": "{\n    \"version\": \"1.1.409\",\n    \"time\": \"1798548939320\",\n    \"generalDiagnostics\": [],\n    \"summary\": {\n        \"filesAnalyzed\": 44,\n        \"errorCount\": 0,\n        \"warningCount\": 0,\n        \"informationCount\": 0,\n        \"timeInSec\": 1.249\n    }\n}"
     },
     "test_coverage": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "d49957617bbb6fe80fa5543f296b999cd56019a75658ec81e265bed39dc4d3c2",
-      "bytes": 704,
-      "head": "============================== 41 passed in 7.67s ==============================\nName                                                      Stmts   Miss  Cover\n-----------------------------------------------------------------------------\n03-development/src/taskq_api/app.py                          13      0   100%\n03-development/src/taskq_api/service/runner/__init__.py      64      0   100%\n03-development/src/taskq_api/service/runner/process.py       62      0   100%\n03-development/src/taskq_api/service/runner/runs.py          21      0   100%\n-----------------------------------------------------------------------------\nTOTAL                                                       160      0   100%"
+      "sha256": "ecc1123a877d7fd36b91704a78b6ed1c2fb566532c4730572feed9d66be2603b",
+      "bytes": 500,
+      "head": "============================== 40 passed in 7.84s ==============================\nTOTAL                                                       173      0   100%\nName                                                      Stmts   Miss  Cover\n03-development/src/taskq_api/app.py                          26      0   100%\n03-development/src/taskq_api/service/runner/__init__.py      64      0   100%\n03-development/src/taskq_api/service/runner/process.py       62      0   100%\n03-development/src/taskq_api/"
     },
     "architecture_constraints": {
       "source": "tool_evidence (inline)",
       "kind": "inline",
-      "sha256": "66ee9ddd190bece8a4a8401f85093404dccb6d63ad99483472ee8072b67bc45a",
+      "sha256": "f23dcc209f256e7238093033a1b542922921b1cad9ef3cc0d39e5e7d4a93c4ba",
       "bytes": 500,
-      "head": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 62 files, 144 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke"
+      "head": "\u001b[1m=============\u001b[0m\n\u001b[1mImport Linter\u001b[0m\n\u001b[1m=============\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[1mContracts\u001b[0m\n\u001b[1m---------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[1mAnalyzed 71 files, 181 dependencies.\u001b[0m\n\u001b[1m------------------------------------\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mlayered_architecture \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22mconfig_errors_independent \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22msqlalchemy_only_in_repository \u001b[0m\u001b[32m\u001b[22mKEPT\u001b[0m\u001b[33m\u001b[22m\u001b[0m\u001b[22m\u001b[0m\n\u001b[22m\u001b[0m\n\u001b[22mContracts: 3 ke"
     }
   },
   "composite_score": 100.0,
