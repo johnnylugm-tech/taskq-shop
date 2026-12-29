@@ -372,3 +372,38 @@ Maps each requirement of the specification (`SPEC.md`, restated in `01-requireme
 | NFR-11 | Readability | ADR-002 |
 | NFR-12 | System verification target | ADR-015 |
 | NFR-99 | Open specification ambiguities (a) and (b) | ADR-015 (a), ADR-014 (b) |
+
+## Architecture Amendment — `migrations.env` declared in layer `repository`
+
+- **When**: 2026-12-29T05:11:05.936837+00:00
+- **Amended**: layer 'repository'
+- **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
+- **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)
+
+## Architecture Amendment — `migrations.versions` declared in layer `repository`
+
+- **When**: 2026-12-29T05:11:06.050500+00:00
+- **Amended**: layer 'repository'
+- **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
+- **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)
+
+## Architecture Amendment — `migrations.versions.v1_initial` declared in layer `repository`
+
+- **When**: 2026-12-29T05:11:06.164649+00:00
+- **Amended**: layer 'repository'
+- **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
+- **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)
+
+## Architecture Amendment — `migrations.versions.v2_tags` declared in layer `repository`
+
+- **When**: 2026-12-29T05:11:06.278204+00:00
+- **Amended**: layer 'repository'
+- **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
+- **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)
+
+## Architecture Amendment — `migrations.versions.v3_split_results` declared in layer `repository`
+
+- **When**: 2026-12-29T05:11:06.392089+00:00
+- **Amended**: layer 'repository'
+- **Reason**: FR-07 schema migration (SAD 2.7): SQLAlchemy and Alembic persistence code; depends at most on repository.session and config, which the repository layer permits
+- **Recorded by**: `harness_cli.py amend-sab --declare` (Gate 1 Architecture Amendment Protocol)

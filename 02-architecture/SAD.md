@@ -368,6 +368,11 @@ sab:
         - "taskq_api.repository.keys"
         - "taskq_api.repository.rate_buckets"
         - "taskq_api.repository.migration_state"
+        - "migrations.env"
+        - "migrations.versions"
+        - "migrations.versions.v1_initial"
+        - "migrations.versions.v2_tags"
+        - "migrations.versions.v3_split_results"
       allowed_dependencies: ["models", "config", "errors"]
     - name: models
       modules:
