@@ -19,8 +19,16 @@
       "digest_scope": "8336b254e8702cb3"
     },
     "2": {
-      "sha": "214731b03e080349fee726a5fdae6b1224f5273e",
-      "timestamp": "2026-12-29T00:46:19.055226+00:00"
+      "sha": "d948ad84993e82e20af9aac5ecec08cb838a3c7b",
+      "timestamp": "2026-12-29T00:50:37.325334+00:00",
+      "enforcer_sha": "22bd013087cd3134c05b6269bd7c66d1f27bc85d",
+      "enforcer_surface": {
+        "core/quality_gate": "16ee2d82917deca8787ab867aa6e60428bda79e5",
+        "harness/harness_bridge.py": "5e7e1762c9bd3461a5bf57dabc8b423e2496c613",
+        "harness/gate_configs": "728791820a784134b75512d6cf1954a79a374742"
+      },
+      "delivered_tree_sha256": "5bdaddc22ac9158114f457d59219a89150660238ea4c1481e578bf5b12ee5a23",
+      "digest_scope": "8336b254e8702cb3"
     }
   },
   "test_inventory_checksum": "c813341d08fc21b9762a0d1cb81686f5792899d3cc125091419e71ecff994b44",
