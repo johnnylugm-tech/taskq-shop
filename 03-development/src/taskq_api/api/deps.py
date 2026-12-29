@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] [FR-03] Request dependencies and the lifespan of the shared resources.
+"""[FR-01] [FR-02] [FR-03] [FR-04] Request dependencies and the lifespan of the shared resources.
 
-Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:291
+Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:111-112; SPEC.md:291
 """
 
 from collections.abc import AsyncIterator, Iterator
@@ -9,12 +9,12 @@ from functools import partial
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request, Security
-from fastapi.security import APIKeyHeader
+from fastapi.security import APIKeyHeader, SecurityScopes
 
 from taskq_api.config import load_settings
-from taskq_api.models.records import ApiKey
+from taskq_api.models.records import ApiKey, Scope
 from taskq_api.repository.session import UnitOfWork, open_engine, open_unit_of_work
-from taskq_api.service.auth import authenticate
+from taskq_api.service.auth import authenticate, authorize
 from taskq_api.service.dbcall import run_blocking
 from taskq_api.service.runner import Runner
 
@@ -61,12 +61,19 @@ AppRunner = Annotated[Runner, Depends(current_runner)]
 
 
 async def guard(
-    uow: RequestUnitOfWork, presented: Annotated[str | None, Security(API_KEY_HEADER)]
+    security_scopes: SecurityScopes,
+    uow: RequestUnitOfWork,
+    presented: Annotated[str | None, Security(API_KEY_HEADER)],
 ) -> ApiKey:
-    """[FR-03] Authenticate the request; every `/v1` router depends on this.
+    """[FR-03] [FR-04] Authenticate the request, then check the scope its route requires.
 
-    The scope check (FR-04) and the rate limit (FR-05) are added here.
+    Every `/v1` route declares `Security(guard, scopes=[...])` once, with one scope. The decision is
+    made before the handler queries any resource. The rate limit (FR-05) is added here.
 
-    Citations: SPEC.md:103; SRS.md:59; SAD.md:96
+    Citations: SPEC.md:103; SPEC.md:111-113; SPEC.md:394; SRS.md:59; SRS.md:73-77; SAD.md:96; SAD.md:236
     """
-    return await run_blocking(authenticate, uow, presented)
+    key = await run_blocking(authenticate, uow, presented)
+    # A route that names no scope fails here instead of admitting every key.
+    (required,) = security_scopes.scopes
+    authorize(key, Scope(required))
+    return key

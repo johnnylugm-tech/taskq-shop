@@ -1,25 +1,25 @@
-"""[FR-01] Task CRUD endpoints.
+"""[FR-01] [FR-04] Task CRUD endpoints.
 
-Every route requires an API key through `guard` (FR-03). Scopes (FR-04) are not enforced yet.
+Every route names the scope it requires in its `Security(guard, ...)` dependency (FR-04).
 
-Citations: SPEC.md:79-91; SRS.md:26-35
+Citations: SPEC.md:79-91; SPEC.md:112; SRS.md:26-35
 """
 
 from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Query, Security
 
 from taskq_api.api.deps import RequestUnitOfWork, guard
 from taskq_api.api.schemas import TaskCreate, TaskOut, TaskPage
-from taskq_api.models.records import TaskStatus
+from taskq_api.models.records import Scope, TaskStatus
 from taskq_api.service import tasks as service
 from taskq_api.service.dbcall import run_blocking
 
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 200
 
-router = APIRouter(prefix="/v1/tasks", tags=["tasks"], dependencies=[Depends(guard)])
+router = APIRouter(prefix="/v1/tasks", tags=["tasks"])
 
 
 @router.post(
@@ -27,6 +27,7 @@ router = APIRouter(prefix="/v1/tasks", tags=["tasks"], dependencies=[Depends(gua
     status_code=HTTPStatus.CREATED,
     summary="Create a task",
     description="Store a pending task. The optional name must be unique.",
+    dependencies=[Security(guard, scopes=[Scope.WRITE])],
 )
 async def create_task(body: TaskCreate, uow: RequestUnitOfWork) -> TaskOut:
     """[FR-01] Create a task and return it with its id.
@@ -41,6 +42,7 @@ async def create_task(body: TaskCreate, uow: RequestUnitOfWork) -> TaskOut:
     "",
     summary="List tasks",
     description="List tasks newest first. Pass next_cursor as cursor to get the next page.",
+    dependencies=[Security(guard, scopes=[Scope.READ])],
 )
 async def list_tasks(
     uow: RequestUnitOfWork,
@@ -60,6 +62,7 @@ async def list_tasks(
     "/{task_id}",
     summary="Get a task",
     description="Return all fields of one task.",
+    dependencies=[Security(guard, scopes=[Scope.READ])],
 )
 async def get_task(task_id: str, uow: RequestUnitOfWork) -> TaskOut:
     """[FR-01] Return one task.
@@ -74,6 +77,7 @@ async def get_task(task_id: str, uow: RequestUnitOfWork) -> TaskOut:
     status_code=HTTPStatus.NO_CONTENT,
     summary="Delete a task",
     description="Delete a task and its results. A running task is not deleted.",
+    dependencies=[Security(guard, scopes=[Scope.ADMIN])],
 )
 async def delete_task(task_id: str, uow: RequestUnitOfWork) -> None:
     """[FR-01] Delete one task together with its results.

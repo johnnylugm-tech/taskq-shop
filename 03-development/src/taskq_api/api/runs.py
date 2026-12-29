@@ -1,20 +1,21 @@
-"""[FR-02] Task execution endpoints.
+"""[FR-02] [FR-04] Task execution endpoints.
 
-Every route requires an API key through `guard` (FR-03). Scopes (FR-04) are not enforced yet.
+Every route names the scope it requires in its `Security(guard, ...)` dependency (FR-04).
 
-Citations: SPEC.md:95-99; SRS.md:45-51
+Citations: SPEC.md:95-99; SPEC.md:112; SRS.md:45-51
 """
 
 from http import HTTPStatus
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Security
 
 from taskq_api.api.deps import AppRunner, RequestUnitOfWork, guard
 from taskq_api.api.schemas import RunAccepted, RunHistory, RunOut
+from taskq_api.models.records import Scope
 from taskq_api.service.dbcall import run_blocking
 from taskq_api.service.runner import runs as service
 
-router = APIRouter(prefix="/v1/tasks/{task_id}", tags=["runs"], dependencies=[Depends(guard)])
+router = APIRouter(prefix="/v1/tasks/{task_id}", tags=["runs"])
 
 
 @router.post(
@@ -22,6 +23,7 @@ router = APIRouter(prefix="/v1/tasks/{task_id}", tags=["runs"], dependencies=[De
     status_code=HTTPStatus.ACCEPTED,
     summary="Run a task",
     description="Start a run in the background. A task that is already running is rejected.",
+    dependencies=[Security(guard, scopes=[Scope.WRITE])],
 )
 async def run_task(task_id: str, uow: RequestUnitOfWork, runner: AppRunner) -> RunAccepted:
     """[FR-02] Accept a run and return its id.
@@ -35,6 +37,7 @@ async def run_task(task_id: str, uow: RequestUnitOfWork, runner: AppRunner) -> R
     "/runs",
     summary="List the runs of a task",
     description="List the finished runs of a task, newest first.",
+    dependencies=[Security(guard, scopes=[Scope.READ])],
 )
 async def list_runs(task_id: str, uow: RequestUnitOfWork) -> RunHistory:
     """[FR-02] Return the run history of a task.

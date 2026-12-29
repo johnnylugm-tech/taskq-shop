@@ -1,4 +1,4 @@
-"""[FR-01] [FR-03] Domain errors carrying their HTTP status and problem type.
+"""[FR-01] [FR-03] [FR-04] Domain errors carrying their HTTP status and problem type.
 
 Citations: SPEC.md:337-341; SRS.md:30-35
 """
@@ -39,6 +39,17 @@ class UnauthenticatedError(AppError):
     status = 401
     type = "/errors/unauthenticated"
     title = "Unauthenticated"
+
+
+class ForbiddenError(AppError):
+    """[FR-04] The API key does not carry the scope the endpoint requires.
+
+    Citations: SPEC.md:339; SPEC.md:112
+    """
+
+    status = 403
+    type = "/errors/forbidden"
+    title = "Forbidden"
 
 
 class NotFoundError(AppError):
