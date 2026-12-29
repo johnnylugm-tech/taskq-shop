@@ -1,0 +1,58 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Every FR-04 requirement maps to an assertion that fails on violation; the file was also run (20 passed). (1) Hierarchy read<write<admin: test_fr04.py:73 checks all 9 held/required pairs against scope_allows, and :101 checks admin inclusion at every endpoint. (2) Required scope per endpoint: the table at :79-85 matches the scopes in SPEC.md:83-86, 95, 99 and 158. :94 fails if a route is too permissive, :99 fails if it is too strict. (3) Insufficient scope gives 403 + problem+json: :113, :114, :117 and :118. (4) Body must not leak existence: :138 compares the existing-id and unknown-id bodies, :140 adds a running task, and :142 is a control showing that admin does see a 404. :154 fails if tasks/task_results are queried before the refusal, with a control at :158. (5) Single dependency: :182-184 fail unless each of the 7 /v1 routes has exactly one key-reading dependency and it is guard. :194 replaces guard with a read key and fails if a handler does its own key check or refuses on scope.",
+  "citations": [
+    "SPEC.md:111",
+    "SPEC.md:112",
+    "SPEC.md:113",
+    "SPEC.md:83-86",
+    "SPEC.md:95",
+    "SPEC.md:99",
+    "SPEC.md:158",
+    "03-development/tests/test_fr04.py:73",
+    "03-development/tests/test_fr04.py:94",
+    "03-development/tests/test_fr04.py:99",
+    "03-development/tests/test_fr04.py:101",
+    "03-development/tests/test_fr04.py:113-118",
+    "03-development/tests/test_fr04.py:138",
+    "03-development/tests/test_fr04.py:140",
+    "03-development/tests/test_fr04.py:154",
+    "03-development/tests/test_fr04.py:182-184",
+    "03-development/tests/test_fr04.py:194"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "SPEC.md:112",
+      "message": "Non-blocking: the existing-vs-unknown 403 body comparison and the no-task-query check run only on DELETE /v1/tasks/{id}. POST /v1/tasks/{id}/run, the other id-bearing route that can return 403, is checked for its 403 status on an existing task only (test_fr04.py:94). The assertions at :182-184 that all routes share one guard reduce this risk. Adding a (read, POST /v1/tasks/{id}/run) parameter would close it.",
+      "fr_id": "FR-04"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "79747ccba70f8e075711f1ff9e4179f632602f42bc8e1732d62a558c15ff90c7",
+    "declared_tests": [
+      "test_fr04_authorization_decided_before_resource_query",
+      "test_fr04_each_endpoint_enforces_its_required_scope",
+      "test_fr04_every_v1_route_uses_the_same_auth_dependency",
+      "test_fr04_forbidden_body_identical_for_existing_and_unknown_resource",
+      "test_fr04_insufficient_scope_returns_403_problem_json",
+      "test_fr04_scope_hierarchy_read_write_admin_inclusion"
+    ],
+    "assertion_digests": {
+      "test_fr04_authorization_decided_before_resource_query": "85ef933b0fd2d15fbbae74d9c55e2b02f57b466d8a3a9e7655e4e8ec9e39b1c3",
+      "test_fr04_each_endpoint_enforces_its_required_scope": "dc2dcee2b78c26aa04c653b8d4d266900c08f78818b5aebc8f7231c67a2a61a0",
+      "test_fr04_every_v1_route_uses_the_same_auth_dependency": "d8dc56717003a09cb40e0c6b4d8280ef452b8f620f2bcf5c63861227698843c8",
+      "test_fr04_forbidden_body_identical_for_existing_and_unknown_resource": "22cc0da2fb5693bdb60ef673ba7dbd377fba68dfdf7ec264233a7371f112e5d2",
+      "test_fr04_insufficient_scope_returns_403_problem_json": "3ca8a58695d2dd0b406917c873b31ca913ce7f82e664b3f9d7d86a2d266a3be1",
+      "test_fr04_scope_hierarchy_read_write_admin_inclusion": "07087dd561c9984504ad2a77805c2d34fd49ccbee4a2a900a79e4eeeaf6ea115"
+    },
+    "test_files": [
+      "03-development/tests/test_fr04.py"
+    ]
+  }
+}
