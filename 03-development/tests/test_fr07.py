@@ -359,8 +359,9 @@ def test_fr07_roundtrip_downgrade_one_upgrade_head_preserves_every_column(
 
 # --- commands ---------------------------------------------------------------
 
-@pytest.mark.parametrize("command,second_command,launch,shared_state", [
-    ("alembic upgrade head", "alembic downgrade base", "as_stated", "sqlite_file")])
+@pytest.mark.parametrize("second_command", ["alembic downgrade base"])
+@pytest.mark.parametrize("command,launch,shared_state",
+                         [("alembic upgrade head", "as_stated", "sqlite_file")])
 def test_fr07_upgrade_head_and_downgrade_base_leave_no_tables(
         db, command, second_command, launch, shared_state):
     # Out of process, launch="as_stated": the installed alembic, without PYTHONPATH.
