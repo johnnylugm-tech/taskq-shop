@@ -230,9 +230,13 @@ def test_nfr08_mutation_scope_limited_to_service_and_repository_with_reason(scop
     # The reason (run-time budget) must be written down where AC-N8.3 puts it.
     assert "service" in config and "repository" in config, "no scope note in harness_config.json"
     assert re.search(r"執行時間|run[- ]?time|execution time|time budget", config, re.IGNORECASE)
-    assert sorted(scope) == [f"03-development/src/taskq_api/{n}"
-                             for n in ("repository", "service")]
-    assert len(scope) == int(scoped_layers)
+    # The SAB's repository layer also holds migrations, so a layer can span several paths.
+    layers = {"03-development/src/taskq_api/service": "service",
+              "03-development/src/taskq_api/repository": "repository",
+              "03-development/src/migrations/env.py": "repository",
+              "03-development/src/migrations/versions": "repository"}
+    assert sorted(scope) == sorted(layers), scope
+    assert len({layers[p] for p in scope}) == int(scoped_layers)
 
 
 @pytest.mark.parametrize("required_steps,ignored_failures", [("4", "0")])
