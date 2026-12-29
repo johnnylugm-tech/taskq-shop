@@ -3,7 +3,7 @@
 Citations: SPEC.md:83-91; SPEC.md:97; SRS.md:26-35; SRS.md:48
 """
 
-from sqlalchemy import delete, select, tuple_, update
+from sqlalchemy import ColumnElement, and_, delete, select, tuple_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -24,6 +24,14 @@ def _to_record(row: TaskRow) -> Task:
         status=TaskStatus(row.status),
         created_at=row.created_at,
     )
+
+
+def _is_not_running(task_id: str) -> ColumnElement[bool]:
+    """[FR-01] [FR-02] Match the task with this id unless it is running.
+
+    Citations: SPEC.md:86; SPEC.md:97; SRS.md:35; SRS.md:48
+    """
+    return and_(TaskRow.id == task_id, TaskRow.status != TaskStatus.RUNNING.value)
 
 
 class TaskRepository:
@@ -93,7 +101,7 @@ class TaskRepository:
         """
         started_ids = self._session.scalars(
             update(TaskRow)
-            .where(TaskRow.id == task_id, TaskRow.status != TaskStatus.RUNNING.value)
+            .where(_is_not_running(task_id))
             .values(status=TaskStatus.RUNNING.value)
             .returning(TaskRow.id)
         )
@@ -119,7 +127,7 @@ class TaskRepository:
         self._session.execute(delete(TaskResultRow).where(TaskResultRow.task_id == task_id))
         deleted_ids = self._session.scalars(
             delete(TaskRow)
-            .where(TaskRow.id == task_id, TaskRow.status != TaskStatus.RUNNING.value)
+            .where(_is_not_running(task_id))
             .returning(TaskRow.id)
         )
         return deleted_ids.first() is not None

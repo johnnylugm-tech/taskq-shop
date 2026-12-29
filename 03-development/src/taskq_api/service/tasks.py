@@ -77,7 +77,7 @@ def _decode_cursor(cursor: str) -> PageKey:
         raise ValidationFailedError("The cursor is malformed.") from error
 
 
-def _require_task(repositories: Repositories, task_id: str) -> Task:
+def require_task(repositories: Repositories, task_id: str) -> Task:
     """[FR-01] Return the task or raise NotFoundError, inside the caller's transaction.
 
     Citations: SPEC.md:89; SRS.md:32
@@ -112,7 +112,7 @@ def get_task(uow: UnitOfWork, task_id: str) -> Task:
     Citations: SPEC.md:84; SRS.md:27; SRS.md:32
     """
     with uow.transaction() as repositories:
-        return _require_task(repositories, task_id)
+        return require_task(repositories, task_id)
 
 
 def list_tasks(
@@ -136,6 +136,6 @@ def delete_task(uow: UnitOfWork, task_id: str) -> None:
     Citations: SPEC.md:86; SRS.md:29; SRS.md:32; SRS.md:35
     """
     with uow.transaction() as repositories:
-        _require_task(repositories, task_id)
+        require_task(repositories, task_id)
         if not repositories.tasks.delete_unless_running(task_id):
             raise ConflictError("A running task cannot be deleted.")

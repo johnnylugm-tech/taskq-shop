@@ -10,7 +10,7 @@ from taskq_api.models.records import RunResult
 from taskq_api.repository.session import UnitOfWork
 from taskq_api.service.dbcall import run_blocking
 from taskq_api.service.runner import Runner
-from taskq_api.service.tasks import get_task
+from taskq_api.service.tasks import require_task
 
 
 def _mark_running(uow: UnitOfWork, task_id: str) -> None:
@@ -19,10 +19,9 @@ def _mark_running(uow: UnitOfWork, task_id: str) -> None:
     Citations: SPEC.md:97; SRS.md:45; SRS.md:48; SAD.md:39
     """
     with uow.transaction() as repositories:
-        claimed = repositories.tasks.mark_running_unless_running(task_id)
-    if not claimed:
-        get_task(uow, task_id)  # raises NotFoundError for an unknown task
-        raise ConflictError("The task is already running.")
+        if not repositories.tasks.mark_running_unless_running(task_id):
+            require_task(repositories, task_id)
+            raise ConflictError("The task is already running.")
 
 
 async def start_run(uow: UnitOfWork, runner: Runner, task_id: str) -> str:
@@ -41,6 +40,6 @@ def list_runs(uow: UnitOfWork, task_id: str) -> list[RunResult]:
 
     Citations: SPEC.md:99; SRS.md:50
     """
-    get_task(uow, task_id)
     with uow.transaction() as repositories:
+        require_task(repositories, task_id)
         return repositories.results.list_newest_first(task_id)
