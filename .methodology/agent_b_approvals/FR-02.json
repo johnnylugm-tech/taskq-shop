@@ -1,43 +1,35 @@
 {
-  "review_status": "REJECT",
-  "reason": "The scope clauses (SPEC.md:95 `write`, SPEC.md:99 `read`) map to no assertion in test_fr02.py. Requests always send a sufficient key, so lines 159 and 429 still pass with scope unenforced, and nothing asserts that a read key is refused on POST /run or that a missing key is refused on GET /runs. test_fr02.py:7-8 says so itself. The violation is live: 03-development/src/taskq_api/api/runs.py:3-4 says scopes are not enforced yet, and all 25 test cases pass. All other requirements map: 202 at 159; run_id at 160-163; create_subprocess_exec with shlex.split at 242-244; no shell=True at 245-247; TASKQ_TASK_TIMEOUT default and override at 279, applied to the run at 294-298; state sequences done 309, failed 323, timeout 345; persisted columns exit_code 372 and 322, stdout_tail and stderr_tail 395 and 400, duration_ms 294 (375 alone would be vacuous), finished_at 377; history of this task only at 431 and 437, newest first at 435 and 440-441.",
+  "review_status": "APPROVE",
+  "reason": "Every FR-02 clause has an assertion that would fail if it were violated. 202 with run_id: test_fr02.py:159-163. create_subprocess_exec with shlex.split and no shell: :242-247, and the runner calls that same run_command. TASKQ_TASK_TIMEOUT: :279 and :294-298. State machine pending, running, then done, failed or timeout: :309, :323, :345, with :203 for running after the 202. task_results columns: :369-377, :395, :400, with duration_ms bounded at :294 (the >=0 check at :375 is vacuous on its own). History newest first: :431-440, seeded in an insertion order that differs from both age orders. The scope clauses (write on run, read on runs) are not asserted in test_fr02.py; test_fr04.py:83-101 covers them (401 without a key, 403 for a read key on run, success with the required scope). The 25 tests in test_fr02.py pass.",
   "citations": [
     "SPEC.md:95",
     "SPEC.md:96",
     "SPEC.md:97",
     "SPEC.md:98",
     "SPEC.md:99",
-    "SPEC.md:112",
-    "03-development/tests/test_fr02.py:7-8",
-    "03-development/tests/test_fr02.py:157-163",
-    "03-development/tests/test_fr02.py:242-248",
+    "03-development/tests/test_fr02.py:159-163",
+    "03-development/tests/test_fr02.py:203",
+    "03-development/tests/test_fr02.py:242-247",
     "03-development/tests/test_fr02.py:279",
     "03-development/tests/test_fr02.py:294-298",
-    "03-development/tests/test_fr02.py:309-311",
-    "03-development/tests/test_fr02.py:320-323",
-    "03-development/tests/test_fr02.py:344-345",
-    "03-development/tests/test_fr02.py:368-377",
-    "03-development/tests/test_fr02.py:394-401",
-    "03-development/tests/test_fr02.py:427-441",
-    "03-development/src/taskq_api/api/runs.py:3-4",
-    "02-architecture/TEST_SPEC.md:252-253"
+    "03-development/tests/test_fr02.py:309",
+    "03-development/tests/test_fr02.py:323",
+    "03-development/tests/test_fr02.py:345",
+    "03-development/tests/test_fr02.py:369-377",
+    "03-development/tests/test_fr02.py:395",
+    "03-development/tests/test_fr02.py:400",
+    "03-development/tests/test_fr02.py:431-440",
+    "03-development/tests/test_fr04.py:83-101"
   ],
   "docs_embedded": [
     "SPEC.md"
   ],
   "gaps": [
     {
-      "severity": "high",
-      "evidence_type": "methodology_artifact",
-      "canonical_ref": "SPEC.md:95",
-      "message": "No FR-02 assertion fails when the `write` scope on POST /v1/tasks/{id}/run or the `read` scope on GET /v1/tasks/{id}/runs is not enforced; the current router has no scope check and the suite is green. The 403 behaviour is specified in FR-04 (SPEC.md:112), and 02-architecture/TEST_SPEC.md:252-253 plans test_fr04_each_endpoint_enforces_its_required_scope for both routes, but that test does not exist yet: 03-development/tests contains only test_fr01.py and test_fr02.py. Fix: either add and declare negative assertions (read key on POST /run gives 403, no key on GET /runs gives 401) together with the guard, or formally assign the scope clauses to the FR-04 review. If they are assigned to FR-04, this review found no other blocking gap.",
-      "fr_id": "FR-02"
-    },
-    {
       "severity": "low",
       "evidence_type": "methodology_artifact",
-      "canonical_ref": "03-development/tests/test_fr02.py:375",
-      "message": "`result_duration_ms >= 0` holds for practically any implementation and is not evidence for duration_ms. Not blocking, because line 294 bounds the stored value between the configured timeout and the measured elapsed time in milliseconds.",
+      "canonical_ref": "SPEC.md:95",
+      "message": "The scope clauses of FR-02 (SPEC.md:95 and :99) are asserted only in 03-development/tests/test_fr04.py:83-101, not in test_fr02.py. This approval does not pin that file, so an edit to it would not expire the FR-02 review.",
       "fr_id": "FR-02"
     }
   ],

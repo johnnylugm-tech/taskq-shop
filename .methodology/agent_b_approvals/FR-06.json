@@ -1,48 +1,35 @@
 {
-  "review_status": "REJECT",
-  "reason": "SPEC.md:124 requires ALL data access to go through repository/, but no assertion in test_fr06.py fails when the api layer bypasses it. The only layering assertion (test_fr06.py:217) scans the single root taskq_api/service (line 204). I confirmed this by mutation in a scratch copy: GET /v1/tasks/{id} in api/tasks.py was rewritten to import sqlalchemy, open its own Session on the engine and select TaskRow directly, and all 11 FR-06 tests still passed. That mutant also gives the request a second Session (SPEC.md:125), which test_fr06.py:258 misses because it checks only POST /v1/tasks. The other requirements map to real assertions: service holds no Session -> 217 and 221; commit on success -> 251 and 259; rollback on exception -> 271 and 276 (a commit-on-error mutant failed this test); no string-built SQL -> 239; no N+1 -> 309 (a per-row query mutant failed this test); pool_size -> 320; pool_pre_ping -> 332. Fix: extend the sqlalchemy/Session reference scan to every package module outside repository/, and assert one session per request on more than the POST route.",
+  "review_status": "APPROVE",
+  "reason": "Each FR-06 clause has an assertion that fails on violation. Repository-only access with no Session in the business layer: test_fr06.py:223 (also 227). One Session per API request: 264 and 283. Commit on success: 257 and 265. Rollback on exception: 295. No string-built SQL: 245, with controls at 236-238. N+1: 333, comparing statement counts for 1 and 20 rows. pool_size from TASKQ_DB_POOL_SIZE: 344, using the non-default value 7. pool_pre_ping: 356. All 11 cases in the file pass on the current code. No ORM relationship() exists in the source, so the selectinload/joinedload clause is checked only through its N+1 effect.",
   "citations": [
-    "SPEC.md:124",
-    "SPEC.md:125",
-    "SPEC.md:126",
-    "SPEC.md:127",
-    "SPEC.md:128",
-    "03-development/tests/test_fr06.py:204",
-    "03-development/tests/test_fr06.py:217",
-    "03-development/tests/test_fr06.py:221",
-    "03-development/tests/test_fr06.py:239",
-    "03-development/tests/test_fr06.py:251",
-    "03-development/tests/test_fr06.py:258",
-    "03-development/tests/test_fr06.py:259",
-    "03-development/tests/test_fr06.py:271",
-    "03-development/tests/test_fr06.py:276",
-    "03-development/tests/test_fr06.py:309",
-    "03-development/tests/test_fr06.py:320",
-    "03-development/tests/test_fr06.py:332"
+    "SPEC.md:122-128",
+    "03-development/tests/test_fr06.py:223",
+    "03-development/tests/test_fr06.py:227",
+    "03-development/tests/test_fr06.py:245",
+    "03-development/tests/test_fr06.py:257",
+    "03-development/tests/test_fr06.py:264-265",
+    "03-development/tests/test_fr06.py:283",
+    "03-development/tests/test_fr06.py:295",
+    "03-development/tests/test_fr06.py:333",
+    "03-development/tests/test_fr06.py:344",
+    "03-development/tests/test_fr06.py:356"
   ],
   "docs_embedded": [
     "SPEC.md"
   ],
   "gaps": [
     {
-      "severity": "high",
-      "evidence_type": "over_interpretation",
-      "canonical_ref": "SPEC.md:124",
-      "message": "'All data access goes through repository/' is narrowed to 'service/ holds no Session'. The scan root at test_fr06.py:204 is only taskq_api/service, so api/, app.py and __main__.py are unchecked. A mutant whose api handler queried TaskRow through its own sqlalchemy Session passed all 11 FR-06 tests. .importlinter forbids that import, but no test under 03-development/tests runs lint-imports, so it is not an assertion of the declared tests. Scan all of taskq_api except repository/ and assert zero references.",
-      "fr_id": "FR-06"
-    },
-    {
-      "severity": "medium",
-      "evidence_type": "over_interpretation",
-      "canonical_ref": "SPEC.md:125",
-      "message": "'One Session per API request' is asserted only for POST /v1/tasks (test_fr06.py:255-258). The mutant that opened a second Session in GET /v1/tasks/{id} was not detected. Assert a single session identity for the other database-backed routes too.",
+      "severity": "low",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "SPEC.md:127",
+      "message": "No assertion names selectinload or joinedload. The source has no ORM relationship(), so there is no relationship query to preload. The N+1 outcome is checked by statement count (test_fr06.py:333) on the task list and run history only.",
       "fr_id": "FR-06"
     },
     {
       "severity": "low",
-      "evidence_type": "over_interpretation",
-      "canonical_ref": "SPEC.md:127",
-      "message": "The ORM models declare no relationship() and the code uses neither selectinload nor joinedload, so explicit eager loading is checked only through its effect, the constant statement count at test_fr06.py:309. That assertion does catch an N+1 on the list path (confirmed by mutation), so this does not block approval by itself.",
+      "evidence_type": "methodology_artifact",
+      "canonical_ref": "SPEC.md:125",
+      "message": "Rollback is asserted on the unit-of-work context manager (test_fr06.py:295), not by raising inside an HTTP request handler. The one-session check (test_fr06.py:264 and 283) does not cover a successful POST /v1/tasks/{id}/run; only its 409 path is exercised.",
       "fr_id": "FR-06"
     }
   ],
@@ -61,12 +48,12 @@
       "test_fr06_single_orm_model_set_for_sqlite_and_postgresql"
     ],
     "assertion_digests": {
-      "test_fr06_business_layer_holds_no_session": "39b37046becd39913fb883a922ba1b95a87fd7d23b95a7bd9be993d65e74577c",
+      "test_fr06_business_layer_holds_no_session": "b1c320defb363c19efb977fa32019bf260bc23241532122adfb27dfb694c6ff1",
       "test_fr06_db_url_config_default_and_env_override": "06ac06e6ebe0c7fd78629d8f23bbe5cb276acb8e3470d91dab62603c03e24104",
       "test_fr06_engine_uses_configured_pool_size_and_pre_ping": "a06929d96d552786e8d0b198ad2aa5e5a187deac0da2fe3abe5a91d1b2dac2c7",
       "test_fr06_no_string_built_sql_in_data_access": "07d6792237691a10885f9e28b1f2e92a49ca6673f7489fee8f5387cd4ef602ca",
       "test_fr06_relationship_queries_eager_load_with_constant_statement_count": "68d6bf58e8f8d53f0fe6659659d8cfeac8d040e1934b9f6fdb444168b13666e1",
-      "test_fr06_request_session_commits_on_success": "0f922fe930b464904481e72cf899c22c00fda79e1836adab38aa0de602bd5789",
+      "test_fr06_request_session_commits_on_success": "7bc521275aa366160226a72dc69d8e70eadce18ba92af79e8ab1558f1cf2162b",
       "test_fr06_request_session_rolls_back_on_exception": "0351a9220a21655652bfceba8eb96abc700d0488036649aa4e1f42ab518ab60f",
       "test_fr06_seed_command_inserts_sample_tasks_and_no_api_keys": "edac42df38cc08b0c78611c7cfd93b2fa42d000b405a7a66d0b8b6ec00ab05ab",
       "test_fr06_single_orm_model_set_for_sqlite_and_postgresql": "3fa5dd1fca552f5749500060b7336f6ad4b08b70d46f6095f95edfaa65535435"

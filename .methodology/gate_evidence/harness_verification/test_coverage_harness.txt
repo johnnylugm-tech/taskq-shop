@@ -1,10 +1,10 @@
 # Harness-executed: pytest-cov
 # returncode: 0
-# agent_score: 100.0 | threshold: 80.0
+# agent_score: 96.5 | threshold: 80.0
 
-........................................................................ [ 36%]
-........................................................................ [ 72%]
-.......................................................                  [100%]
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+.......................................................................  [100%]
 =============================== warnings summary ===============================
 03-development/tests/test_fr03.py::test_fr03_module_entry_point_exits_with_the_command_status
   <frozen runpy>:128: RuntimeWarning: 'taskq_api.__main__' found in sys.modules after import of package 'taskq_api', but prior to execution of 'taskq_api.__main__'; this may result in unpredictable behaviour
@@ -27,18 +27,19 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/api/deps.py                        41      0   100%
 03-development/src/taskq_api/api/health.py                      12      0   100%
 03-development/src/taskq_api/api/metrics.py                     10      0   100%
-03-development/src/taskq_api/api/middleware.py                  40      0   100%
-03-development/src/taskq_api/api/problem.py                     24      0   100%
+03-development/src/taskq_api/api/middleware.py                  50      0   100%
+03-development/src/taskq_api/api/problem.py                     25      0   100%
 03-development/src/taskq_api/api/runs.py                        15      0   100%
 03-development/src/taskq_api/api/schemas.py                     40      0   100%
 03-development/src/taskq_api/api/tasks.py                       25      0   100%
-03-development/src/taskq_api/app.py                             25      0   100%
-03-development/src/taskq_api/config.py                          24      0   100%
+03-development/src/taskq_api/app.py                             26      0   100%
+03-development/src/taskq_api/config.py                          27      0   100%
 03-development/src/taskq_api/errors.py                          43      0   100%
-03-development/src/taskq_api/logging_setup.py                   19      0   100%
+03-development/src/taskq_api/logging_setup.py                   29      0   100%
 03-development/src/taskq_api/models/__init__.py                  0      0   100%
 03-development/src/taskq_api/models/correlation.py               2      0   100%
 03-development/src/taskq_api/models/records.py                  60      0   100%
+03-development/src/taskq_api/models/redaction.py                 5      0   100%
 03-development/src/taskq_api/repository/__init__.py              0      0   100%
 03-development/src/taskq_api/repository/keys.py                 15      0   100%
 03-development/src/taskq_api/repository/migration_state.py      22      0   100%
@@ -59,5 +60,5 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/runner/runs.py             21      0   100%
 03-development/src/taskq_api/service/tasks.py                   64      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                         1020      0   100%
-199 passed, 1 warning in 16.37s
+TOTAL                                                         1050      0   100%
+215 passed, 1 warning in 17.23s

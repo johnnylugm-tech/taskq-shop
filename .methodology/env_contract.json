@@ -1,13 +1,13 @@
 {
-  "classified_at": "2026-12-29T12:05:49Z",
+  "classified_at": "2026-12-29T12:28:09Z",
   "cli_tools": [
     "alembic",
     "bandit",
     "curl",
     "fastapi",
     "git",
-    "grep",
     "httpx",
+    "hypothesis",
     "lint-imports",
     "make",
     "mutmut",
@@ -17,6 +17,7 @@
     "pytest",
     "pytest_benchmark",
     "pytest_cov",
+    "python",
     "python3.11",
     "radon",
     "scancode",
@@ -44,15 +45,8 @@
   },
   "infra_services": {
     "docker_compose_services": [],
-    "required": [
-      {
-        "checked_via": "python sqlite3: opened a temporary file database and ran json_each (SQLite 3.50.4)",
-        "name": "sqlite",
-        "reachable": true,
-        "type": "SQLite file database (development and test)"
-      }
-    ]
+    "required": []
   },
   "schema_version": 1,
-  "source_sha256": "8afdbb1770d0aad230ceb392dabc5a5b3e7c93306b01bb686f75935b3268d66b"
+  "source_sha256": "9066892e96d3b0d9c69860c7b7b16724e5020f7f9f2100107bd2ec6babe260e7"
 }
