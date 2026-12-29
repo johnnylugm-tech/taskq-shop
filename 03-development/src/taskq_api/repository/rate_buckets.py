@@ -10,6 +10,19 @@ from taskq_api.models.records import Bucket
 from taskq_api.repository.orm import RateBucketRow
 
 
+def _to_record(row: RateBucketRow) -> Bucket:
+    """[FR-05] Detach a row from the session.
+
+    Citations: SPEC.md:313
+    """
+    return Bucket(
+        key_id=row.key_id,
+        tokens=row.tokens,
+        updated_at=row.updated_at,
+        rejected_total=row.rejected_total,
+    )
+
+
 class RateBucketRepository:
     """[FR-05] Reads and writes rate buckets inside the caller's transaction.
 
@@ -43,12 +56,7 @@ class RateBucketRepository:
         row = self._session.scalars(
             select(RateBucketRow).where(RateBucketRow.key_id == key_id).with_for_update()
         ).one()
-        return Bucket(
-            key_id=row.key_id,
-            tokens=row.tokens,
-            updated_at=row.updated_at,
-            rejected_total=row.rejected_total,
-        )
+        return _to_record(row)
 
     def update(self, bucket: Bucket) -> None:
         """[FR-05] Store the new state of a locked bucket.
