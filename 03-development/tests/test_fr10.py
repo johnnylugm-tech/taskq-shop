@@ -20,9 +20,13 @@ import json
 
 import httpx
 import pytest
+from fastapi.responses import StreamingResponse
 from test_fr01 import AMPLE_TOKENS, FAULTS, PROBLEM_JSON
 from test_fr03 import KeyDatabase, _sha256
 from test_fr09 import _logging_restored, _running_app
+
+from taskq_api.api.middleware import CorrelationMiddleware
+from taskq_api.models.correlation import correlation_id
 
 PROBLEM_FIELDS = {"type", "title", "status", "detail", "instance", "correlation_id"}
 EMPTY_BUCKET_KEY = "empty-bucket-key"
@@ -308,3 +312,56 @@ def test_fr10_cancelled_error_is_not_converted_to_500(api, raised):
         result_500_count = statuses.count(500)
         assert result_500_count == 0
         assert statuses == []
+
+
+# --- middleware edge cases --------------------------------------------------
+
+def test_fr10_failure_after_response_start_is_raised_and_not_answered_twice(api):
+    async def stream_then_fail():
+        async def chunks():
+            yield b"first"
+            raise RuntimeError("stream failure")
+
+        return StreamingResponse(chunks())
+
+    api.app.add_api_route("/probe/stream", stream_then_fail)
+    sent = []
+
+    async def app(scope, receive, send):
+        async def recording_send(message):
+            sent.append(message)
+            await send(message)
+
+        await api.app(scope, receive, recording_send)
+
+    async def request():
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            await client.get("/probe/stream")
+
+    with pytest.raises(RuntimeError, match="stream failure"):
+        api.runner.run(request())
+    # The answer that had started stays the only one, and it is never marked as complete.
+    assert [m["status"] for m in sent if m["type"] == "http.response.start"] == [200]
+    bodies = [m for m in sent if m["type"] == "http.response.body"]
+    assert [m["body"] for m in bodies] == [b"first"]
+    assert all(m["more_body"] for m in bodies)
+
+
+def test_fr10_non_http_scope_is_forwarded_unchanged_without_correlation_id():
+    calls = []
+    id_before = correlation_id.get()
+
+    async def inner(*args):
+        calls.append((args, correlation_id.get()))
+
+    async def receive():
+        return {"type": "lifespan.startup"}
+
+    async def send(message):
+        pytest.fail(f"unexpected message {message}")
+
+    scope = {"type": "lifespan"}
+    asyncio.run(CorrelationMiddleware(inner)(scope, receive, send))
+    # The very same send: the middleware did not wrap it.
+    assert calls == [((scope, receive, send), id_before)]
