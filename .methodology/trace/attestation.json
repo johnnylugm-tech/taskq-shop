@@ -1,7 +1,7 @@
 {
   "schema": "harness/traceability/attestation/v1",
-  "git_sha": "f8c6d08aa94559b93e47d5945ab451cfc878e186",
-  "content_sha256": "63a3995d2eac39a756794267bc50465e7a5f1e07ef65b648b03be9cdab73390b",
+  "git_sha": "52c9e44b8e24bf1a76332730803914c0e9218aea",
+  "content_sha256": "bcd31389dfcec7ae430486a8a6ab0a845db76c26184673c9cf0ea1ef3526e849",
   "tool": "scripts/build_trace_attestation.py",
   "overlay_used": null,
   "overlay_errors": [],
@@ -11,37 +11,21 @@
     "completeness": {
       "total_requirements": 10,
       "srs_coverage": "100.0%",
-      "code_coverage": "70.0%",
-      "test_coverage": "70.0%",
-      "verification_rate": "70.0%",
-      "total_links": 96,
+      "code_coverage": "100.0%",
+      "test_coverage": "100.0%",
+      "verification_rate": "90.0%",
+      "total_links": 129,
       "missing_mappings": {
         "fr_without_srs": [],
-        "fr_without_code": [
-          "FR-08",
-          "FR-09",
-          "FR-10"
-        ],
-        "fr_without_test": [
-          "FR-08",
-          "FR-09",
-          "FR-10"
-        ],
+        "fr_without_code": [],
+        "fr_without_test": [],
         "fr_without_design": []
       }
     },
     "missing": {
       "fr_without_srs": [],
-      "fr_without_code": [
-        "FR-08",
-        "FR-09",
-        "FR-10"
-      ],
-      "fr_without_test": [
-        "FR-08",
-        "FR-09",
-        "FR-10"
-      ],
+      "fr_without_code": [],
+      "fr_without_test": [],
       "fr_without_design": []
     },
     "requirements": {
@@ -60,7 +44,6 @@
           "03-development/src/taskq_api/app.py",
           "03-development/src/taskq_api/config.py",
           "03-development/src/taskq_api/errors.py",
-          "03-development/src/taskq_api/logging_setup.py",
           "03-development/src/taskq_api/models/__init__.py",
           "03-development/src/taskq_api/models/records.py",
           "03-development/src/taskq_api/repository/__init__.py",
@@ -170,7 +153,7 @@
       },
       "FR-06": {
         "fr_id": "FR-06",
-        "status": "verified",
+        "status": "in_progress",
         "srs_section": "SRS.md",
         "code_files": [
           "03-development/src/taskq_api/__main__.py",
@@ -210,28 +193,68 @@
       },
       "FR-08": {
         "fr_id": "FR-08",
-        "status": "in_progress",
+        "status": "verified",
         "srs_section": "SRS.md",
-        "code_files": [],
-        "test_files": [],
+        "code_files": [
+          "03-development/src/taskq_api/api/deps.py",
+          "03-development/src/taskq_api/app.py",
+          "03-development/src/taskq_api/config.py",
+          "03-development/src/taskq_api/service/runner/__init__.py",
+          "03-development/src/taskq_api/service/runner/process.py",
+          "03-development/tests/test_fr08.py"
+        ],
+        "test_files": [
+          "03-development/tests/test_fr08.py"
+        ],
         "sad_module": "taskq_api.service.runner, taskq_api.service.runner.process, taskq_api.app",
         "priority": "HIGH"
       },
       "FR-09": {
         "fr_id": "FR-09",
-        "status": "in_progress",
+        "status": "verified",
         "srs_section": "SRS.md",
-        "code_files": [],
-        "test_files": [],
+        "code_files": [
+          "03-development/src/taskq_api/__main__.py",
+          "03-development/src/taskq_api/api/health.py",
+          "03-development/src/taskq_api/api/metrics.py",
+          "03-development/src/taskq_api/api/schemas.py",
+          "03-development/src/taskq_api/app.py",
+          "03-development/src/taskq_api/config.py",
+          "03-development/src/taskq_api/errors.py",
+          "03-development/src/taskq_api/logging_setup.py",
+          "03-development/src/taskq_api/models/records.py",
+          "03-development/src/taskq_api/repository/migration_state.py",
+          "03-development/src/taskq_api/repository/rate_buckets.py",
+          "03-development/src/taskq_api/repository/results.py",
+          "03-development/src/taskq_api/repository/session.py",
+          "03-development/src/taskq_api/repository/tasks.py",
+          "03-development/src/taskq_api/service/admin.py",
+          "03-development/src/taskq_api/service/health.py",
+          "03-development/src/taskq_api/service/metrics.py",
+          "03-development/tests/test_fr09.py"
+        ],
+        "test_files": [
+          "03-development/tests/test_fr09.py"
+        ],
         "sad_module": "taskq_api.api.health, taskq_api.api.metrics, taskq_api.service.health (+2)",
         "priority": "HIGH"
       },
       "FR-10": {
         "fr_id": "FR-10",
-        "status": "in_progress",
+        "status": "verified",
         "srs_section": "SRS.md",
-        "code_files": [],
-        "test_files": [],
+        "code_files": [
+          "03-development/src/taskq_api/api/middleware.py",
+          "03-development/src/taskq_api/api/problem.py",
+          "03-development/src/taskq_api/app.py",
+          "03-development/src/taskq_api/errors.py",
+          "03-development/src/taskq_api/logging_setup.py",
+          "03-development/src/taskq_api/models/correlation.py",
+          "03-development/tests/test_fr10.py"
+        ],
+        "test_files": [
+          "03-development/tests/test_fr10.py"
+        ],
         "sad_module": "taskq_api.errors, taskq_api.api.problem, taskq_api.api.middleware",
         "priority": "HIGH"
       }

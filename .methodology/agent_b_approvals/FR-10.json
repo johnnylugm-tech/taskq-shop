@@ -1,0 +1,55 @@
+{
+  "review_status": "APPROVE",
+  "reason": "Every normative bullet of FR-10 maps to an assertion that fails on violation. (1) Content-Type: the literal 'application/problem+json' check at test_fr10.py:135 runs for 422/401/403/404/409/429/503/500, plus an unknown route and a 405. (2) Body fields: line 181 checks all six names. Lines 113-117 also check that status equals the HTTP status, instance equals the path, and type/title/detail/correlation_id are non-empty strings. (3) No leak in detail: a real SQLite trigger raises a message containing SQL, a path and 'Traceback'. Lines 200-204 reject SELECT, Traceback, .py, DELETE and sqlite in the body, and line 207 rejects the table name in detail. Line 210 confirms the fault really occurred and was logged, so the absence checks are not vacuous. (4) correlation_id: lines 231-233 require a non-empty header id that equals the body id and appears in the captured server log. Line 242 requires ids to be unique, so a constant id fails. (5) Error code table: lines 162 and 164 check status and type URI for all eight codes, using real triggers and values that match SPEC.md:168 and SPEC.md:337-345. No assertion is inverted or tautological. I ran the file: 24 passed.",
+  "citations": [
+    "SPEC.md:164",
+    "SPEC.md:165",
+    "SPEC.md:166",
+    "SPEC.md:167",
+    "SPEC.md:168",
+    "SPEC.md:337-345",
+    "03-development/tests/test_fr10.py:111-118",
+    "03-development/tests/test_fr10.py:133-136",
+    "03-development/tests/test_fr10.py:162-164",
+    "03-development/tests/test_fr10.py:181",
+    "03-development/tests/test_fr10.py:200-207",
+    "03-development/tests/test_fr10.py:210",
+    "03-development/tests/test_fr10.py:231-233",
+    "03-development/tests/test_fr10.py:242"
+  ],
+  "docs_embedded": [
+    "SPEC.md"
+  ],
+  "gaps": [
+    {
+      "severity": "low",
+      "evidence_type": "over_interpretation",
+      "canonical_ref": "SPEC.md:166",
+      "message": "The no-leak rule covers the detail of every error, but the leak assertions at 03-development/tests/test_fr10.py:200-207 run only on the 500 path. For the 4xx and 503 responses, this file checks only that detail is a non-empty string (line 117), so a leak confined to one of those details would not fail here. Not blocking: the requirement has a real failing assertion on the unexpected-exception path, which is the one SPEC.md:345 singles out. Applying the same absence checks inside _problem() would close the gap.",
+      "fr_id": "FR-10"
+    }
+  ],
+  "criteria_review": {
+    "requirement_path": "SPEC.md",
+    "requirement_digest": "0b12866fa2df149d2e95731bdd7ef5bd954d18d1ba1657f7b7033d85fffd0f96",
+    "declared_tests": [
+      "test_fr10_all_non_2xx_responses_are_problem_json",
+      "test_fr10_cancelled_error_is_not_converted_to_500",
+      "test_fr10_correlation_id_matches_header_body_and_log",
+      "test_fr10_internal_error_detail_leaks_no_sql_trace_path_or_schema",
+      "test_fr10_problem_body_has_all_required_fields",
+      "test_fr10_status_to_type_uri_mapping_matches_table"
+    ],
+    "assertion_digests": {
+      "test_fr10_all_non_2xx_responses_are_problem_json": "d45bec75a9c5494d8aeeea20730c7fd164d6fd09c9b54ecbf1fbec2802e6bd6f",
+      "test_fr10_cancelled_error_is_not_converted_to_500": "284ab4f0e4c563ec49028f81538fcc40b42aa025996e9fb8623a2fbf7ee96201",
+      "test_fr10_correlation_id_matches_header_body_and_log": "9a40e61bc21c35ce3a164c48a25996a5b5fadb2d82c66a6be35d5915ebfe1ebd",
+      "test_fr10_internal_error_detail_leaks_no_sql_trace_path_or_schema": "a09a1a3792ce94c72b35b55219ff93dde1d2f68841c9d0766d420b8900e27f59",
+      "test_fr10_problem_body_has_all_required_fields": "f481ceb7193c89b39118f3cb07a3395a3baa5f2c3c192175f13455746731e469",
+      "test_fr10_status_to_type_uri_mapping_matches_table": "ae8e0ad58321e978d6e5e7954eab9ad23a485222ac20f440a6c6f17b987f36db"
+    },
+    "test_files": [
+      "03-development/tests/test_fr10.py"
+    ]
+  }
+}
