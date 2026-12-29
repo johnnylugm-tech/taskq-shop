@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] [FR-03] [FR-04] Application factory and the ASGI entry point.
+"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] Application factory and the ASGI entry point.
 
-Citations: SPEC.md:79-99
+Citations: SPEC.md:79-99; SPEC.md:147
 """
 
 from fastapi import FastAPI
@@ -11,9 +11,11 @@ from taskq_api.api.problem import install_error_handlers
 
 
 def create_app() -> FastAPI:
-    """[FR-01] [FR-02] Build the application; settings are read when its lifespan starts.
+    """[FR-01] [FR-02] [FR-08] Build the application.
 
-    Citations: SPEC.md:79-99; SPEC.md:291
+    Its lifespan reads the settings and starts the runner, and drains it on shutdown.
+
+    Citations: SPEC.md:79-99; SPEC.md:147; SPEC.md:291
     """
     application = FastAPI(title="taskq-api", lifespan=resources_lifespan)
     install_error_handlers(application)

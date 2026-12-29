@@ -1,6 +1,6 @@
-"""[FR-02] Run one task command as a child process, without a shell.
+"""[FR-02] [FR-08] Run one task command as a child process, without a shell.
 
-Citations: SPEC.md:96; SRS.md:46; SAD.md:286-290
+Citations: SPEC.md:96; SPEC.md:149-150; SRS.md:46; SAD.md:286-290
 """
 
 import asyncio
@@ -96,12 +96,12 @@ async def _finish(process: Process, stdout: _OutputTail, stderr: _OutputTail) ->
 
 
 async def _kill_and_reap(process: Process) -> None:
-    """[FR-02] Kill what is left of the process group and reap the child.
+    """[FR-02] [FR-08] Kill what is left of the process group and reap the child.
 
     The group may be gone already; macOS reports a group of zombies as a
     permission error.
 
-    Citations: SAD.md:286-288; SRS.md:135
+    Citations: SPEC.md:149; SAD.md:286-288; SRS.md:135
     """
     with suppress(ProcessLookupError, PermissionError):
         os.killpg(process.pid, signal.SIGKILL)
@@ -111,12 +111,12 @@ async def _kill_and_reap(process: Process) -> None:
 
 
 async def run_command(command: str, timeout: float) -> Outcome:
-    """[FR-02] Run the command and return its outcome; no child outlives this call.
+    """[FR-02] [FR-08] Run the command and return its outcome; no child outlives this call.
 
     A command that cannot be started (unbalanced quote, unknown program) is an
     ordinary failed run, not an error of the service.
 
-    Citations: SPEC.md:96; SRS.md:46-47; SAD.md:286-290
+    Citations: SPEC.md:96; SPEC.md:149-150; SRS.md:46-47; SRS.md:135-136; SAD.md:286-290
     """
     started = time.monotonic()
     stdout, stderr = _OutputTail(), _OutputTail()

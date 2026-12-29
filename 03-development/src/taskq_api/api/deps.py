@@ -1,6 +1,7 @@
-"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-05] Request dependencies and the application lifespan.
+"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-05] [FR-08] Request dependencies and app lifespan.
 
-Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:111-112; SPEC.md:117-120; SPEC.md:291
+Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:111-112; SPEC.md:117-120; SPEC.md:147;
+SPEC.md:291
 """
 
 from collections.abc import AsyncIterator, Iterator
@@ -25,9 +26,11 @@ API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 @asynccontextmanager
 async def resources_lifespan(app: FastAPI) -> AsyncIterator[None]:
-    """[FR-01] [FR-02] [FR-05] Hold the settings, engine and runner while the application runs.
+    """[FR-01] [FR-02] [FR-05] [FR-08] Hold the settings, engine and runner of the application.
 
-    Citations: SPEC.md:291; SPEC.md:293; SPEC.md:296-297
+    Leaving the lifespan drains the runner before the engine is disposed of.
+
+    Citations: SPEC.md:147; SPEC.md:291; SPEC.md:293-297; SAD.md:291-292
     """
     settings = load_settings()
     with open_engine(settings) as engine:
@@ -35,10 +38,8 @@ async def resources_lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.settings = settings
         app.state.engine = engine
         app.state.runner = runner
-        try:
+        async with runner.serve(settings.max_concurrent, settings.drain_timeout):
             yield
-        finally:
-            await runner.stop()
 
 
 def unit_of_work(request: Request) -> Iterator[UnitOfWork]:
