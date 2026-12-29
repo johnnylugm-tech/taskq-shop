@@ -47,13 +47,13 @@ DRAIN_ATTEMPTS = 20
 class BucketDatabase(KeyDatabase):
     """Adds direct access to the rate_buckets table."""
 
-    def add_limited_key(self, plaintext, tokens, scope="read"):
-        """Insert a key whose bucket holds the given tokens now; return the key id."""
+    def add_limited_key(self, plaintext, tokens, scope="read", updated_at=None):
+        """Insert a key whose bucket held the given tokens at updated_at (default: now)."""
         key_id = str(uuid.uuid4())
         self.insert("api_keys", id=key_id, key_hash=_sha256(plaintext), scope=scope,
                     created_at=EPOCH, revoked_at=None)
         self.insert("rate_buckets", key_id=key_id, tokens=float(tokens),
-                    updated_at=datetime.now(timezone.utc), rejected_total=0)
+                    updated_at=updated_at or datetime.now(timezone.utc), rejected_total=0)
         return key_id
 
     def bucket(self, key_id):
@@ -155,6 +155,19 @@ def test_fr05_token_bucket_refills_at_rate_and_caps_at_burst(
     result_tokens = refill(tokens_now=float(tokens), elapsed_s=float(elapsed_s),
                            rate_per_sec=float(rate), capacity=int(burst))
     assert result_tokens == float(expected_tokens)
+
+
+def test_fr05_configured_burst_is_the_enforced_capacity(db, start_api):
+    burst = 3  # not the default, so a constant capacity in the service is seen
+    api = start_api(str(burst), "1.0")
+    create_key(load_settings(), Scope.READ)
+    (created,) = db.rows("rate_buckets")
+    assert created["tokens"] == burst
+
+    # Idle since EPOCH: the request refills to the configured capacity, then takes one token.
+    idle_id = db.add_limited_key(KEY_A, 0, updated_at=EPOCH)
+    assert _list_status(api, KEY_A) == 200
+    assert db.bucket(idle_id)["tokens"] == burst - 1
 
 
 # --- refusal and recovery ---------------------------------------------------
