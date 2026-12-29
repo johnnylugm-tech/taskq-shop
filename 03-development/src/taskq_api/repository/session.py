@@ -31,9 +31,9 @@ class Repositories:
 
 
 class UnitOfWork:
-    """[FR-01] Owns the private session of one request.
+    """[FR-01] [FR-06] Owns the private session of one request.
 
-    Citations: SPEC.md:86; SRS.md:29
+    Citations: SPEC.md:86; SPEC.md:124-125; SRS.md:29
     """
 
     def __init__(self, session: Session) -> None:
@@ -41,9 +41,9 @@ class UnitOfWork:
 
     @contextmanager
     def transaction(self) -> Iterator[Repositories]:
-        """[FR-01] Commit on success, roll back on any exception.
+        """[FR-01] [FR-06] Commit on success, roll back on any exception.
 
-        Citations: SPEC.md:86; SRS.md:29
+        Citations: SPEC.md:86; SPEC.md:125; SRS.md:29
         """
         with self._session.begin():
             yield Repositories(
@@ -96,9 +96,9 @@ def open_engine(settings: Settings) -> Iterator[Engine]:
 
 @contextmanager
 def open_unit_of_work(engine: Engine) -> Iterator[UnitOfWork]:
-    """[FR-01] Provide a unit of work and close its session afterwards.
+    """[FR-01] [FR-06] Provide a unit of work and close its session afterwards.
 
-    Citations: SPEC.md:86; SRS.md:29
+    Citations: SPEC.md:86; SPEC.md:125; SRS.md:29
     """
     with Session(engine) as session:
         yield UnitOfWork(session)
