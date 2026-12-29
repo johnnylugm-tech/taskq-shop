@@ -15,7 +15,8 @@
         "api",
         "service",
         "models",
-        "config"
+        "config",
+        "errors"
       ]
     },
     {
@@ -114,7 +115,8 @@
       "api",
       "service",
       "models",
-      "config"
+      "config",
+      "errors"
     ],
     "api": [
       "service",

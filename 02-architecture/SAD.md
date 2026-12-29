@@ -80,7 +80,7 @@ subpackage `service/runner/` to bound their community; its `__init__` keeps the 
 | Module | Responsibility | External interface | Depends on |
 |--------|----------------|--------------------|------------|
 | `taskq_api.app` | Build the app, register routers, middleware, error handlers, lifespan (runner start and drain) | `app` | api, service, config, logging_setup |
-| `taskq_api.__main__` | CLI: `migrate`, `seed`, `healthcheck`, `key create --scope` | argv, exit code | service, config, logging_setup |
+| `taskq_api.__main__` | CLI: `migrate`, `seed`, `healthcheck`, `key create --scope` | argv, exit code | service, config, errors, models |
 | `taskq_api.config` | Read the 12 `TASKQ_*` variables | `Settings`, `load_settings()` | stdlib |
 | `taskq_api.errors` | Domain exceptions with status, `type` URI, title and safe `detail` | `AppError` and subclasses | stdlib |
 | `taskq_api.logging_setup` | json/text logging with level, redaction filter, correlation id | `configure_logging(settings)` | config, models |
@@ -194,6 +194,7 @@ graph TD
     service --> errors
     repository --> errors
     entry --> config
+    entry --> errors
     api --> config
     service --> config
     repository --> config
@@ -331,7 +332,7 @@ sab:
         - "taskq_api.app"
         - "taskq_api.__main__"
         - "taskq_api.logging_setup"
-      allowed_dependencies: ["api", "service", "models", "config"]
+      allowed_dependencies: ["api", "service", "models", "config", "errors"]
     - name: api
       modules:
         - "taskq_api.api"
@@ -394,6 +395,7 @@ sab:
     - {from: composition, to: service}
     - {from: composition, to: models}
     - {from: composition, to: config}
+    - {from: composition, to: errors}
     - {from: api, to: service}
     - {from: api, to: repository}
     - {from: api, to: models}
