@@ -38,7 +38,7 @@
       "category": "nit"
     }
   ],
-  "reviewed_sha256": "c8ba0d990c334dac9db1e137e134f24c6edcc534b233c4f1a72658c2024de49d",
+  "reviewed_sha256": "9049f4a38bc84c23a92c142ef424d3d867fc95e51e29edde03ddcc483646f1ac",
   "change_reviews": [
     {
       "from": "2362f302ce2f8f04090611a037853f3d36be2ae911df5d6944f0dd844eba3c14",
@@ -62,6 +62,24 @@
           "message": "The 2.1 directory tree still places migrations/ at the repository root, beside alembic.ini. SAB required_artifacts (lines 534-537) and the code place it under 03-development/src/migrations/. Move it in the tree at the next SAD edit."
         }
       ]
+    },
+    {
+      "from": "c8ba0d990c334dac9db1e137e134f24c6edcc534b233c4f1a72658c2024de49d",
+      "to": "9049f4a38bc84c23a92c142ef424d3d867fc95e51e29edde03ddcc483646f1ac",
+      "reason": "The diff only adds the composition -> errors edge, in four places that agree with each other: the module table, the dependency graph, and both SAB allow-lists. It matches the code (__main__.py imports NotReadyError) and SAB.json. SPEC NFR-06 still holds, since errors remains an independent leaf and composition modules sit above the layers. No requirement, constraint, threat or high-risk module is removed or weakened, and lint-imports keeps all 3 contracts. Non-blocking, not introduced by this diff: __main__.py also imports models.records, but the __main__ row (line 83) does not list models and the graph has no entry --> models edge, although the SAB permits it (lines 335, 396).",
+      "citations": [
+        "02-architecture/SAD.md:12",
+        "02-architecture/SAD.md:83",
+        "02-architecture/SAD.md:197",
+        "02-architecture/SAD.md:335",
+        "02-architecture/SAD.md:398",
+        "02-architecture/SAD.md:501",
+        "02-architecture/SAD.md:520",
+        "02-architecture/SAD.md:567",
+        "SPEC.md:229",
+        "03-development/src/taskq_api/__main__.py:12"
+      ],
+      "gaps": []
     }
   ]
 }
