@@ -2,5 +2,6 @@
   "version": 1,
   "features": {
     "mutation_testing": true
-  }
+  },
+  "mutation_scope_note": "NFR-08 (AC-N8.3): mutation testing is limited to the SAB service and repository layers (the repository layer includes migrations). Reason: execution time budget."
 }
