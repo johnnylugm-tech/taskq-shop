@@ -1,21 +1,20 @@
 """[FR-02] Task execution endpoints.
 
-Authentication and scopes (FR-03, FR-04) are not enforced here yet; they belong to
-the single guard dependency that those requirements add to this router.
+Every route requires an API key through `guard` (FR-03). Scopes (FR-04) are not enforced yet.
 
 Citations: SPEC.md:95-99; SRS.md:45-51
 """
 
 from http import HTTPStatus
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
-from taskq_api.api.deps import AppRunner, RequestUnitOfWork
+from taskq_api.api.deps import AppRunner, RequestUnitOfWork, guard
 from taskq_api.api.schemas import RunAccepted, RunHistory, RunOut
 from taskq_api.service.dbcall import run_blocking
 from taskq_api.service.runner import runs as service
 
-router = APIRouter(prefix="/v1/tasks/{task_id}", tags=["runs"])
+router = APIRouter(prefix="/v1/tasks/{task_id}", tags=["runs"], dependencies=[Depends(guard)])
 
 
 @router.post(

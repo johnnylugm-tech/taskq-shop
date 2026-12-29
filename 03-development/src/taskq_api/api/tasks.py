@@ -1,7 +1,6 @@
 """[FR-01] Task CRUD endpoints.
 
-Authentication and scopes (FR-03, FR-04) are not enforced here yet; they belong to
-the single guard dependency that those requirements add to this router.
+Every route requires an API key through `guard` (FR-03). Scopes (FR-04) are not enforced yet.
 
 Citations: SPEC.md:79-91; SRS.md:26-35
 """
@@ -9,9 +8,9 @@ Citations: SPEC.md:79-91; SRS.md:26-35
 from http import HTTPStatus
 from typing import Annotated
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Depends, Query
 
-from taskq_api.api.deps import RequestUnitOfWork
+from taskq_api.api.deps import RequestUnitOfWork, guard
 from taskq_api.api.schemas import TaskCreate, TaskOut, TaskPage
 from taskq_api.models.records import TaskStatus
 from taskq_api.service import tasks as service
@@ -20,7 +19,7 @@ from taskq_api.service.dbcall import run_blocking
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 200
 
-router = APIRouter(prefix="/v1/tasks", tags=["tasks"])
+router = APIRouter(prefix="/v1/tasks", tags=["tasks"], dependencies=[Depends(guard)])
 
 
 @router.post(

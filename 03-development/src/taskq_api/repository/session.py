@@ -1,4 +1,4 @@
-"""[FR-01] Engine, request session and transaction boundary.
+"""[FR-01] [FR-03] Engine, request session and transaction boundary.
 
 Citations: SPEC.md:86; SRS.md:29; SAD.md:131
 """
@@ -7,10 +7,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, literal, select
 from sqlalchemy.orm import Session
 
 from taskq_api.config import Settings
+from taskq_api.repository.keys import KeyRepository
 from taskq_api.repository.results import ResultRepository
 from taskq_api.repository.tasks import TaskRepository
 
@@ -24,6 +25,7 @@ class Repositories:
 
     tasks: TaskRepository
     results: ResultRepository
+    keys: KeyRepository
 
 
 class UnitOfWork:
@@ -45,7 +47,16 @@ class UnitOfWork:
             yield Repositories(
                 tasks=TaskRepository(self._session),
                 results=ResultRepository(self._session),
+                keys=KeyRepository(self._session),
             )
+
+    def ping(self) -> None:
+        """[FR-03] Make one round trip to the database; raises when it is unreachable.
+
+        Citations: SPEC.md:157
+        """
+        with self._session.begin():
+            self._session.execute(select(literal(1)))
 
 
 def build_engine(settings: Settings) -> Engine:

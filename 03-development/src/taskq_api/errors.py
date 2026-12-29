@@ -1,4 +1,4 @@
-"""[FR-01] Domain errors carrying their HTTP status and problem type.
+"""[FR-01] [FR-03] Domain errors carrying their HTTP status and problem type.
 
 Citations: SPEC.md:337-341; SRS.md:30-35
 """
@@ -28,6 +28,17 @@ class ValidationFailedError(AppError):
     status = 422
     type = "/errors/validation"
     title = "Validation failed"
+
+
+class UnauthenticatedError(AppError):
+    """[FR-03] The request carries no valid API key.
+
+    Citations: SPEC.md:338; SRS.md:59
+    """
+
+    status = 401
+    type = "/errors/unauthenticated"
+    title = "Unauthenticated"
 
 
 class NotFoundError(AppError):

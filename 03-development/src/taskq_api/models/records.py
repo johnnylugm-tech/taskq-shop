@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] Task and run records passed between the layers.
+"""[FR-01] [FR-02] [FR-03] Task, run and API key records passed between the layers.
 
-Citations: SPEC.md:308; SPEC.md:312; SPEC.md:97
+Citations: SPEC.md:308-309; SPEC.md:312; SPEC.md:97
 """
 
 from dataclasses import dataclass
@@ -50,6 +50,31 @@ class RunResult:
     stderr_tail: str
     duration_ms: int
     finished_at: datetime
+
+
+class Scope(StrEnum):
+    """[FR-03] Scopes an API key can carry.
+
+    Citations: SPEC.md:69; SPEC.md:105
+    """
+
+    READ = "read"
+    WRITE = "write"
+    ADMIN = "admin"
+
+
+@dataclass(frozen=True)
+class ApiKey:
+    """[FR-03] One API key; only its hash is known.
+
+    Citations: SPEC.md:104; SPEC.md:309; SRS.md:60
+    """
+
+    id: str
+    key_hash: str
+    scope: Scope
+    created_at: datetime
+    revoked_at: datetime | None
 
 
 @dataclass(frozen=True)

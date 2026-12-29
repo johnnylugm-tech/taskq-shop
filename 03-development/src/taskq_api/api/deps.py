@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] Request dependencies and the lifespan of the shared resources.
+"""[FR-01] [FR-02] [FR-03] Request dependencies and the lifespan of the shared resources.
 
-Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:291
+Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:291
 """
 
 from collections.abc import AsyncIterator, Iterator
@@ -8,11 +8,18 @@ from contextlib import asynccontextmanager
 from functools import partial
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Request, Security
+from fastapi.security import APIKeyHeader
 
 from taskq_api.config import load_settings
+from taskq_api.models.records import ApiKey
 from taskq_api.repository.session import UnitOfWork, build_engine, open_unit_of_work
+from taskq_api.service.auth import authenticate
+from taskq_api.service.dbcall import run_blocking
 from taskq_api.service.runner import Runner
+
+# auto_error is off so that `guard` renders a missing key as problem+json.
+API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
 
 
 @asynccontextmanager
@@ -52,3 +59,15 @@ def current_runner(request: Request) -> Runner:
 
 RequestUnitOfWork = Annotated[UnitOfWork, Depends(unit_of_work)]
 AppRunner = Annotated[Runner, Depends(current_runner)]
+
+
+async def guard(
+    uow: RequestUnitOfWork, presented: Annotated[str | None, Security(API_KEY_HEADER)]
+) -> ApiKey:
+    """[FR-03] Authenticate the request; every `/v1` router depends on this.
+
+    The scope check (FR-04) and the rate limit (FR-05) are added here.
+
+    Citations: SPEC.md:103; SRS.md:59; SAD.md:96
+    """
+    return await run_blocking(authenticate, uow, presented)
