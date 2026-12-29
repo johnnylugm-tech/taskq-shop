@@ -1,0 +1,52 @@
+.........                                                                [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.15-final-0 _______________
+
+Name                                                         Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------------
+03-development/src/migrations/__init__.py                        0      0   100%
+03-development/src/migrations/env.py                            26      2    92%   49, 70
+03-development/src/migrations/versions/__init__.py               0      0   100%
+03-development/src/migrations/versions/v1_initial.py            14      3    79%   51-53
+03-development/src/migrations/versions/v2_tags.py               12      3    75%   36-38
+03-development/src/migrations/versions/v3_split_results.py      17      0   100%
+03-development/src/taskq_api/__init__.py                         0      0   100%
+03-development/src/taskq_api/__main__.py                        38      1    97%   67
+03-development/src/taskq_api/api/__init__.py                     0      0   100%
+03-development/src/taskq_api/api/deps.py                        41      0   100%
+03-development/src/taskq_api/api/health.py                      12      1    92%   25
+03-development/src/taskq_api/api/metrics.py                     10      0   100%
+03-development/src/taskq_api/api/middleware.py                  40      8    80%   46-47, 72-78
+03-development/src/taskq_api/api/problem.py                     24      3    88%   75, 79-80
+03-development/src/taskq_api/api/runs.py                        15      0   100%
+03-development/src/taskq_api/api/schemas.py                     40      0   100%
+03-development/src/taskq_api/api/tasks.py                       25      0   100%
+03-development/src/taskq_api/app.py                             25      0   100%
+03-development/src/taskq_api/config.py                          24      1    96%   48
+03-development/src/taskq_api/errors.py                          43      0   100%
+03-development/src/taskq_api/logging_setup.py                   19      0   100%
+03-development/src/taskq_api/models/__init__.py                  0      0   100%
+03-development/src/taskq_api/models/correlation.py               2      0   100%
+03-development/src/taskq_api/models/records.py                  60      0   100%
+03-development/src/taskq_api/repository/__init__.py              0      0   100%
+03-development/src/taskq_api/repository/keys.py                 15      0   100%
+03-development/src/taskq_api/repository/migration_state.py      22      2    91%   40-41
+03-development/src/taskq_api/repository/orm.py                  42      0   100%
+03-development/src/taskq_api/repository/rate_buckets.py         19      0   100%
+03-development/src/taskq_api/repository/results.py              15      0   100%
+03-development/src/taskq_api/repository/session.py              49      2    96%   86-87
+03-development/src/taskq_api/repository/tasks.py                44      1    98%   83
+03-development/src/taskq_api/service/__init__.py                 0      0   100%
+03-development/src/taskq_api/service/admin.py                   37      0   100%
+03-development/src/taskq_api/service/auth.py                    23      1    96%   47
+03-development/src/taskq_api/service/dbcall.py                  10      0   100%
+03-development/src/taskq_api/service/health.py                   6      0   100%
+03-development/src/taskq_api/service/metrics.py                 14      1    93%   20
+03-development/src/taskq_api/service/rate_limit.py              26      0   100%
+03-development/src/taskq_api/service/runner/__init__.py         64      3    95%   98-101, 149
+03-development/src/taskq_api/service/runner/process.py          62      1    98%   43
+03-development/src/taskq_api/service/runner/runs.py             21      2    90%   23-24
+03-development/src/taskq_api/service/tasks.py                   64      8    88%   40, 42, 46, 51-52, 76-77, 141
+------------------------------------------------------------------------------------------
+TOTAL                                                         1020     43    96%
+9 passed in 2.68s

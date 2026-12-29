@@ -1,10 +1,10 @@
 # Harness-executed: pytest-cov
-# returncode: 1
+# returncode: 0
 # agent_score: 100.0 | threshold: 80.0
 
-....................................................................F... [ 37%]
-..............................F....F.................................... [ 75%]
-..............................................                           [100%]
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+.......................................................                  [100%]
 =============================== warnings summary ===============================
 03-development/tests/test_fr03.py::test_fr03_module_entry_point_exits_with_the_command_status
   <frozen runpy>:128: RuntimeWarning: 'taskq_api.__main__' found in sys.modules after import of package 'taskq_api', but prior to execution of 'taskq_api.__main__'; this may result in unpredictable behaviour
@@ -60,8 +60,4 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/tasks.py                   64      0   100%
 ------------------------------------------------------------------------------------------
 TOTAL                                                         1020      0   100%
-=========================== short test summary info ============================
-FAILED 03-development/tests/test_fr03.py::test_fr03_healthz_and_readyz_require_no_api_key[-/readyz-200]
-FAILED 03-development/tests/test_fr05.py::test_fr05_health_endpoints_are_not_rate_limited[/readyz]
-FAILED 03-development/tests/test_fr06.py::test_fr06_request_session_commits_on_success[job-a]
-3 failed, 187 passed, 1 warning in 13.56s
+199 passed, 1 warning in 16.37s

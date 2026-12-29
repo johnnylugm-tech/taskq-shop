@@ -1,0 +1,74 @@
+{
+  "acceptance_criteria": {
+    "parse_gap": 0,
+    "uncited_by_test_spec": 6,
+    "unnumbered": 0
+  },
+  "architecture": {
+    "declared_only": [],
+    "modules_outside_every_contract": [
+      "taskq_api"
+    ]
+  },
+  "coverage": {
+    "omit": [],
+    "statements_measured": 1020,
+    "statements_omitted": 0
+  },
+  "gate": 2,
+  "phase": 3,
+  "spec_ambiguity": [
+    {
+      "file": "03-development/tests/test_fr02.py",
+      "line": 274,
+      "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr06.py",
+      "line": 305,
+      "note": "no endpoint returns tasks with embedded relations (SRS FR-01-deferred-6,"
+    },
+    {
+      "file": "03-development/tests/test_fr08.py",
+      "line": 239,
+      "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr08.py",
+      "line": 294,
+      "note": "env_value=\"\" is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr09.py",
+      "line": 410,
+      "note": "an empty env value is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr09.py",
+      "line": 439,
+      "note": "an empty env value is read as \"variable not set\", the case of the default."
+    },
+    {
+      "file": "03-development/tests/test_fr09.py",
+      "line": 480,
+      "note": "no document says what healthcheck contacts. The SAD gives the command the"
+    },
+    {
+      "file": "03-development/tests/test_fr10.py",
+      "line": 142,
+      "note": "SPEC.md 7 has no 405 row, so the type of a 405 is not asserted."
+    }
+  ],
+  "stubbed_boundaries": {
+    "count": 0,
+    "modules": []
+  },
+  "test_seams": [],
+  "verify_system": {
+    "obligations_unmet": [],
+    "reach_status": "measured",
+    "status": "unmeasured",
+    "swallowed": null,
+    "tautological": null
+  }
+}

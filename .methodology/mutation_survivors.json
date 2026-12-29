@@ -1,0 +1,543 @@
+{
+  "generated_at": "2026-12-29T07:34:28.403901+00:00",
+  "tool": "mutmut",
+  "survivor_count": 89,
+  "survivors": [
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "292",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "1",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "3",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "4",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "5",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "6",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "8",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "9",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/migration_state.py",
+      "line": null,
+      "mutant_id": "128",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/migration_state.py",
+      "line": null,
+      "mutant_id": "129",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "45",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "46",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "51",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "54",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "58",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "62",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "65",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "67",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "68",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "69",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "73",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "77",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "78",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "80",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "81",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "82",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "83",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "87",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "90",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "91",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "92",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "93",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "94",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "95",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "97",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "103",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "105",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "106",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/rate_buckets.py",
+      "line": null,
+      "mutant_id": "16",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/session.py",
+      "line": null,
+      "mutant_id": "107",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/session.py",
+      "line": null,
+      "mutant_id": "116",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/tasks.py",
+      "line": null,
+      "mutant_id": "21",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "216",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "217",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "218",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "219",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "220",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "134",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "137",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "142",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "145",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "226",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "228",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "229",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/health.py",
+      "line": null,
+      "mutant_id": "215",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "149",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "151",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "154",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "159",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "160",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "161",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "255",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "257",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "263",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "265",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "267",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "268",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "269",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "286",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "298",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "303",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/runs.py",
+      "line": null,
+      "mutant_id": "306",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "164",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "166",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "167",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "168",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "170",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "172",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "175",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "177",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "180",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "182",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "184",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "190",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "196",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "199",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "205",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "210",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "213",
+      "mutator": null
+    }
+  ],
+  "raw": "To apply a mutant on disk:\n    mutmut apply <id>\n\nTo show a mutant:\n    mutmut show <id>\n\n\nSuspicious 🤔 (1)\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py (1) ----\n\n292\n\nSurvived 🙁 (88)\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py (7) ----\n\n1, 3-6, 8-9\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/migration_state.py (2) ----\n\n128-129\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py (28) ----\n\n45-46, 51, 54, 58, 62, 65, 67-69, 73, 77-78, 80-83, 87, 90-95, 97, 103, 105-106\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/rate_buckets.py (1) ----\n\n16\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/session.py (2) ----\n\n107, 116\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/tasks.py (1) ----\n\n21\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py (5) ----\n\n216-220\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py (4) ----\n\n134, 137, 142, 145\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py (3) ----\n\n226, 228-229\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/health.py (1) ----\n\n215\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py (6) ----\n\n149, 151, 154, 159-161\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py (10) ----\n\n255, 257, 263, 265, 267-269, 286, 298, 303\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/runs.py (1) ----\n\n306\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py (17) ----\n\n164, 166-168, 170, 172, 175, 177, 180, 182, 184, 190, 196, 199, 205, 210, 213",
+  "reported_total": 88
+}

@@ -1,0 +1,48 @@
+{
+  "community_cohesion": {
+    "score": 85.7,
+    "healthy": 6,
+    "total": 7,
+    "total_all": 26,
+    "excluded_test_communities": 19,
+    "unhealthy": [
+      {
+        "name": "taskq-api-key",
+        "cohesion": 0.2671,
+        "size": 63,
+        "issues": [
+          "oversized(63)"
+        ]
+      }
+    ],
+    "low_cohesion": [
+      {
+        "name": "taskq-api-key",
+        "cohesion": 0.2671,
+        "size": 63
+      },
+      {
+        "name": "api-error",
+        "cohesion": 0.2316,
+        "size": 20
+      }
+    ],
+    "_formula": "size<=50; cohesion reported, not scored (Round 113)",
+    "_cohesion_threshold": 0.3,
+    "_community_oversized": 50,
+    "_community_min_size": 5,
+    "_extra_excludes": [],
+    "excludes_matched": {},
+    "excludes_files_matched": {}
+  },
+  "large_functions_critical": [],
+  "large_functions_penalty": 0,
+  "architecture_score": 85.7,
+  "_source": "framework-independent",
+  "_graph_files": 55,
+  "_source_files": 55,
+  "_unparsed_files": [],
+  "_build_type": "update",
+  "_baseline_sha": "7d42e53f53069fab79b3442e8b9b6d203af4e4f4",
+  "_baseline_phase": 3
+}

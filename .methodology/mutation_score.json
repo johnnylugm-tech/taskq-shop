@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-29T07:34:28.405629+00:00",
+  "tool": "mutmut",
+  "score": 71.0,
+  "killed": 218,
+  "survived": 89,
+  "paths_to_mutate": "03-development/src/migrations/env.py, 03-development/src/migrations/versions, 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service",
+  "paths_to_exclude": [
+    "__init__.py",
+    "v1_initial.py",
+    "v2_tags.py",
+    "v3_split_results.py"
+  ],
+  "mutated_files": 23,
+  "cache_sha256": "1670b52e7d0b5acdfd80a67eb86f622cf5169a7bd9d56c14a3271f10f5110b70",
+  "enforcer_sha": "22bd013087cd3134c05b6269bd7c66d1f27bc85d"
+}

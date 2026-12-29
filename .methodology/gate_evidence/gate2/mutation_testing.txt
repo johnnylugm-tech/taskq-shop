@@ -1,0 +1,1 @@
+{"success": true, "score": 71.0, "message": "killed=218 survived=89 score=71.0 [scope: 03-development/src/migrations/env.py, 03-development/src/migrations/versions, 03-development/src/taskq_api/repository, 03-development/src/taskq_api/service]", "cache_path": "/Users/johnny/projects/taskq-shop/.mutmut-cache"}
