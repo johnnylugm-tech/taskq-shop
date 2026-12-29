@@ -303,7 +303,18 @@ def test_fr08_max_concurrent_config_default_8(monkeypatch, env_value):
 
 @pytest.mark.parametrize("timeout_s", ["0.5"])
 @pytest.mark.parametrize("command", ["sh -c 'sleep 30 & wait'"])
-def test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan(children, command, timeout_s):
+def test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan(
+        children, monkeypatch, command, timeout_s):
+    # SPEC.md:149 names the mechanism; the outcome alone would not tell it from another one.
+    real_wait_for = asyncio.wait_for
+    waited_timeouts = []
+
+    async def recording_wait_for(awaitable, timeout):
+        waited_timeouts.append(timeout)
+        return await real_wait_for(awaitable, timeout)
+
+    monkeypatch.setattr(asyncio, "wait_for", recording_wait_for)
+
     async def run_and_find_grandchild():
         run = asyncio.create_task(run_command(command, float(timeout_s)))
         grandchildren = []
@@ -327,6 +338,7 @@ def test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan(children, com
     result_returncode = child.returncode
     assert result_returncode != None  # noqa: E711 - TEST_SPEC predicate FR-08-S11
     assert outcome.exit_code is None
+    assert waited_timeouts == [float(timeout_s)]
 
 
 @pytest.mark.parametrize("cancel_after_s", ["0.2"])
@@ -417,12 +429,13 @@ def test_fr08_finished_run_is_listed(db, launch):
     assert (item["run_id"], item["exit_code"], item["stdout_tail"]) == (run_id, 0, "hi\n")
 
 
-@pytest.mark.parametrize("command", ["echo 'unbalanced", "/nonexistent/program"])
-def test_fr08_command_that_cannot_start_is_a_failed_run(command):
-    outcome = asyncio.run(run_command(command, 10.0))
-    assert outcome.exit_code == 127
-    assert outcome.stdout_tail == ""
-    assert outcome.stderr_tail == "The command could not be started."
+def test_fr08_command_that_cannot_start_is_a_failed_run():
+    # Not parametrized: the mirror check rejects rows that TEST_SPEC does not declare.
+    for command in ("echo 'unbalanced", "/nonexistent/program"):
+        outcome = asyncio.run(run_command(command, 10.0))
+        assert outcome.exit_code == 127
+        assert outcome.stdout_tail == ""
+        assert outcome.stderr_tail == "The command could not be started."
 
 
 def test_fr08_overlong_output_line_is_redacted():
