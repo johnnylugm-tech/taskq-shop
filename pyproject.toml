@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskq-api"
+version = "0.1.0"
+description = "Task queue HTTP service"
+requires-python = ">=3.11"
+# Runtime dependencies are pinned in requirements.txt (NFR-07), not repeated here.
+
+[tool.setuptools.packages.find]
+where = ["03-development/src"]
