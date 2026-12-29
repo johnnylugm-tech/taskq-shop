@@ -212,6 +212,12 @@ def test_fr06_business_layer_holds_no_session(uow, scan_root):
     trees = _parse_sources(scan_root)
     result_files_scanned = len(trees)
     assert result_files_scanned > 0
+    # All data access goes through repository/, so no other module may reach the database
+    # either: the api layer, the app factory and the command line are held to the same rule.
+    package_root = PROJECT_ROOT / Path(scan_root).parent
+    trees.update({source: tree
+                  for source, tree in _parse_sources(Path(scan_root).parent).items()
+                  if source.relative_to(package_root).parts[0] != "repository"})
     result_session_references = [f"{source.name}:{reference}" for source, tree in trees.items()
                                  for reference in _session_references(tree)]
     assert len(result_session_references) == 0, result_session_references
@@ -257,6 +263,24 @@ def test_fr06_request_session_commits_on_success(db, api, uow, sessions, name):
     assert response.status_code == 201
     assert len({id(session) for session in sessions}) == 1
     assert db.count("tasks", "name", "job-over-http") == 1
+
+    # The same holds for every other route that reaches the database. The task to run is
+    # already running, so that no background run adds a session of its own.
+    db.add_key("admin")
+    task_id = db.add_task(name="job-to-read")
+    running_id = db.add_task(name="job-running", status="running")
+    for method, url, scope, expected_status in (
+            ("GET", "/v1/tasks", "read", 200),
+            ("GET", f"/v1/tasks/{task_id}", "read", 200),
+            ("GET", f"/v1/tasks/{task_id}/runs", "read", 200),
+            ("POST", f"/v1/tasks/{running_id}/run", "write", 409),
+            ("DELETE", f"/v1/tasks/{task_id}", "admin", 204),
+            ("GET", "/v1/metrics", "admin", 200),
+            ("GET", "/readyz", "read", 200)):
+        sessions.clear()
+        response = api.request(method, url, scope=scope)
+        assert response.status_code == expected_status, (method, url)
+        assert len({id(session) for session in sessions}) == 1, (method, url)
 
 
 @pytest.mark.parametrize("name,fault", [("job-a", "raise_after_insert")])
