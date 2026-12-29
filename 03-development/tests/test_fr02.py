@@ -160,8 +160,10 @@ def test_fr02_run_returns_202_with_run_id(api, db, scope, command, expected_stat
     assert api.wait_for_result(result_run_id)["task_id"] == task_id
 
 
-@pytest.mark.parametrize("start_status", ["pending", "done", "failed", "timeout", "interrupted"])
-@pytest.mark.parametrize("expected_status", ["202"])
+@pytest.mark.parametrize("start_status,expected_status", [
+    ("pending", "202"), ("done", "202"), ("failed", "202"), ("timeout", "202"),
+    ("interrupted", "202"),
+])
 def test_fr02_rerun_accepted_from_any_non_running_status(api, db, start_status, expected_status):
     task_id = db.add_task(status=start_status, command="echo hi")
     earlier_runs = 0 if start_status == "pending" else 1
@@ -198,11 +200,10 @@ def test_fr02_run_state_transition_under_concurrent_load(
     assert db.task_status(task_id) == "running"
 
 
-@pytest.mark.parametrize("route,scope", [
-    ("POST /v1/tasks/{id}/run", "write"), ("GET /v1/tasks/{id}/runs", "read"),
+@pytest.mark.parametrize("route,scope,task_id,expected_status", [
+    ("POST /v1/tasks/{id}/run", "write", "00000000-0000-0000-0000-000000000000", "404"),
+    ("GET /v1/tasks/{id}/runs", "read", "00000000-0000-0000-0000-000000000000", "404"),
 ])
-@pytest.mark.parametrize("task_id", ["00000000-0000-0000-0000-000000000000"])
-@pytest.mark.parametrize("expected_status", ["404"])
 def test_fr02_unknown_task_id_returns_404_problem_json(
         api, route, scope, task_id, expected_status):
     method, url = route.split(" ")
@@ -218,8 +219,9 @@ def test_fr02_unknown_task_id_returns_404_problem_json(
 
 # GREEN TODO: process.py must call it as asyncio.create_subprocess_exec(...), so that the
 #   recording wrapper below, which still starts the real child, sees the call.
-@pytest.mark.parametrize("command", ["printf '%s' 'a b'"])
-def test_fr02_runner_uses_create_subprocess_exec_with_shlex_split(monkeypatch, command):
+@pytest.mark.parametrize("subprocess_mode", ["in_process"])
+def test_fr02_runner_uses_create_subprocess_exec_with_shlex_split(monkeypatch, subprocess_mode):
+    command = "printf '%s' 'a b'"
     exec_calls, shell_flags = [], []
     real_exec, real_popen_init = asyncio.create_subprocess_exec, subprocess.Popen.__init__
 
@@ -293,8 +295,9 @@ def test_fr02_runner_applies_configured_task_timeout(
 
 # --- state machine ----------------------------------------------------------
 
-@pytest.mark.parametrize("command", ["true"])
-def test_fr02_state_pending_running_done_on_exit_zero(api, db, command):
+@pytest.mark.parametrize("subprocess_mode", ["in_process"])
+def test_fr02_state_pending_running_done_on_exit_zero(api, db, subprocess_mode):
+    command = "true"
     db.record_statuses()
     task_id, _, stored = api.run_to_end(command)
     result_state_sequence = db.recorded_statuses(task_id)
@@ -303,8 +306,9 @@ def test_fr02_state_pending_running_done_on_exit_zero(api, db, command):
     assert result_exit_code == 0
 
 
-@pytest.mark.parametrize("command", ["false"])
-def test_fr02_state_failed_on_nonzero_exit(api, db, command):
+@pytest.mark.parametrize("subprocess_mode", ["in_process"])
+def test_fr02_state_failed_on_nonzero_exit(api, db, subprocess_mode):
+    command = "false"
     db.record_statuses()
     task_id, _, stored = api.run_to_end(command)
     result_task_status, result_exit_code = db.task_status(task_id), stored["exit_code"]
@@ -339,8 +343,9 @@ def test_fr02_timed_out_task_reads_as_200_with_status_timeout(
 
 # --- results ----------------------------------------------------------------
 
-@pytest.mark.parametrize("command", ["echo hi"])
-def test_fr02_run_result_persisted_with_all_result_columns(api, db, command):
+@pytest.mark.parametrize("subprocess_mode", ["in_process"])
+def test_fr02_run_result_persisted_with_all_result_columns(api, db, subprocess_mode):
+    command = "echo hi"
     before = datetime.now(timezone.utc)
     task_id, run_id, _ = api.run_to_end(command)
     (stored,) = db.rows("task_results", "task_id", task_id)
