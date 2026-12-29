@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from functools import partial
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request, Security
+from fastapi import Depends, FastAPI, Request, Security, params
 from fastapi.security import APIKeyHeader, SecurityScopes
 
 from taskq_api.config import load_settings
@@ -67,8 +67,8 @@ async def guard(
 ) -> ApiKey:
     """[FR-03] [FR-04] Authenticate the request, then check the scope its route requires.
 
-    Every `/v1` route declares `Security(guard, scopes=[...])` once, with one scope. The decision is
-    made before the handler queries any resource. The rate limit (FR-05) is added here.
+    Every `/v1` route declares this guard once, through `requires`. The decision is made
+    before the handler queries any resource. The rate limit (FR-05) is added here.
 
     Citations: SPEC.md:103; SPEC.md:111-113; SPEC.md:394; SRS.md:59; SRS.md:73-77; SAD.md:96; SAD.md:236
     """
@@ -77,3 +77,11 @@ async def guard(
     (required,) = security_scopes.scopes
     authorize(key, Scope(required))
     return key
+
+
+def requires(scope: Scope) -> params.Security:
+    """[FR-04] Return the route dependency that admits only keys whose scope includes `scope`.
+
+    Citations: SPEC.md:112-113; SRS.md:73; SAD.md:96
+    """
+    return Security(guard, scopes=[scope])
