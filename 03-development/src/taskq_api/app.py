@@ -1,13 +1,29 @@
-"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] Application factory and the ASGI entry point.
+"""[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] [FR-09] Application factory and ASGI entry point.
 
-Citations: SPEC.md:79-99; SPEC.md:147
+Citations: SPEC.md:54; SPEC.md:79-99; SPEC.md:147; SPEC.md:299-300; SAD.md:82
 """
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
 from taskq_api.api import health, metrics, runs, tasks
 from taskq_api.api.deps import resources_lifespan
 from taskq_api.api.problem import install_error_handlers
+from taskq_api.config import load_settings
+from taskq_api.logging_setup import configure_logging
+
+
+@asynccontextmanager
+async def _lifespan(application: FastAPI) -> AsyncIterator[None]:
+    """[FR-09] Configure logging, then hold the resources of the application.
+
+    Citations: SPEC.md:299-300; SRS.md:150; SAD.md:82
+    """
+    configure_logging(load_settings())
+    async with resources_lifespan(application):
+        yield
 
 
 def create_app() -> FastAPI:
@@ -17,7 +33,7 @@ def create_app() -> FastAPI:
 
     Citations: SPEC.md:79-99; SPEC.md:147; SPEC.md:291
     """
-    application = FastAPI(title="taskq-api", lifespan=resources_lifespan)
+    application = FastAPI(title="taskq-api", lifespan=_lifespan)
     install_error_handlers(application)
     application.include_router(tasks.router)
     application.include_router(runs.router)

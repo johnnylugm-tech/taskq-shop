@@ -1,9 +1,9 @@
-"""[FR-05] Rate bucket queries.
+"""[FR-05] [FR-09] Rate bucket queries.
 
-Citations: SPEC.md:119; SPEC.md:313; SRS.md:87; SAD.md:136
+Citations: SPEC.md:119; SPEC.md:158; SPEC.md:313; SRS.md:87; SAD.md:136
 """
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from taskq_api.models.records import Bucket
@@ -72,3 +72,11 @@ class RateBucketRepository:
                 rejected_total=bucket.rejected_total,
             )
         )
+
+    def total_rejections(self) -> int:
+        """[FR-09] Return the number of rejected requests of all keys together.
+
+        Citations: SPEC.md:158; SRS.md:148; SAD.md:40
+        """
+        query = select(func.coalesce(func.sum(RateBucketRow.rejected_total), 0))
+        return self._session.scalars(query).one()

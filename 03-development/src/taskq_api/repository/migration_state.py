@@ -1,4 +1,4 @@
-"""[FR-07] Schema revision of the database, and the upgrade to the newest one.
+"""[FR-07] [FR-09] Schema revision of the database, and the upgrade to the newest one.
 
 Citations: SPEC.md:54; SPEC.md:140; SRS.md:124; SAD.md:137
 """
@@ -10,7 +10,7 @@ from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import Engine
+from sqlalchemy import Connection, Engine
 
 
 def _alembic_config() -> Config:
@@ -24,13 +24,21 @@ def _alembic_config() -> Config:
     return config
 
 
+def revision_on(connection: Connection) -> str | None:
+    """[FR-07] [FR-09] Return the revision seen by this connection, or None without one.
+
+    Citations: SPEC.md:140; SPEC.md:157; SAD.md:137
+    """
+    return MigrationContext.configure(connection).get_current_revision()
+
+
 def current_revision(engine: Engine) -> str | None:
     """[FR-07] Return the revision of the database, or None before the first migration.
 
     Citations: SPEC.md:140; SAD.md:137
     """
     with engine.connect() as connection:
-        return MigrationContext.configure(connection).get_current_revision()
+        return revision_on(connection)
 
 
 def head_revision() -> str:

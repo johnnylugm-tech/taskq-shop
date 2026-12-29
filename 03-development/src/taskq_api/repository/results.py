@@ -1,6 +1,6 @@
-"""[FR-02] Run result queries.
+"""[FR-02] [FR-09] Run result queries.
 
-Citations: SPEC.md:98-99; SRS.md:49-50
+Citations: SPEC.md:98-99; SPEC.md:158; SRS.md:49-50
 """
 
 from sqlalchemy import select
@@ -58,3 +58,11 @@ class ResultRepository:
             )
             for row in self._session.scalars(query)
         ]
+
+    def list_durations_ascending(self) -> list[int]:
+        """[FR-09] Return the duration of every stored run in ms, shortest first.
+
+        Citations: SPEC.md:158; SRS.md:148; SAD.md:317
+        """
+        query = select(TaskResultRow.duration_ms).order_by(TaskResultRow.duration_ms)
+        return list(self._session.scalars(query))

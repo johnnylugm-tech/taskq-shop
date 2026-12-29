@@ -1,17 +1,19 @@
-"""[FR-03] Readiness check used by the unauthenticated `/readyz` route.
+"""[FR-03] [FR-09] Readiness check behind the `/readyz` route and the `healthcheck` command.
 
-Citations: SPEC.md:107; SPEC.md:157; SAD.md:123
+Citations: SPEC.md:107; SPEC.md:157; SPEC.md:160; SAD.md:123
 """
 
+from taskq_api.errors import NotReadyError
+from taskq_api.repository.migration_state import head_revision
 from taskq_api.repository.session import UnitOfWork
 
 
 def check_ready(uow: UnitOfWork) -> None:
-    """[FR-03] Raise when the database cannot be reached.
+    """[FR-03] [FR-09] Raise NotReadyError unless the database answers and is at head.
 
-    The migration check and the 503 problem document belong to FR-09. Until then a
-    failure surfaces as a 500, so the service never reports ready without a database.
+    Any other revision fails, also a missing one or one that this code does not know.
 
-    Citations: SPEC.md:157; SRS.md:64
+    Citations: SPEC.md:157; SPEC.md:160; SRS.md:145-147
     """
-    uow.ping()
+    if uow.schema_revision() != head_revision():
+        raise NotReadyError("The migration of the schema to the newest revision is missing.")

@@ -1,6 +1,6 @@
-"""[FR-01] [FR-02] [FR-03] [FR-05] Records passed between the layers.
+"""[FR-01] [FR-02] [FR-03] [FR-05] [FR-09] Records passed between the layers.
 
-Citations: SPEC.md:308-309; SPEC.md:312-313; SPEC.md:97
+Citations: SPEC.md:308-309; SPEC.md:312-313; SPEC.md:97; SPEC.md:158
 """
 
 from dataclasses import dataclass
@@ -96,6 +96,30 @@ class Bucket:
     tokens: float
     updated_at: datetime
     rejected_total: int
+
+
+@dataclass(frozen=True)
+class LatencyQuantiles:
+    """[FR-09] Quantiles of the run durations in ms; None while there are no runs.
+
+    Citations: SPEC.md:158; SRS.md:148
+    """
+
+    p50: int | None
+    p95: int | None
+    p99: int | None
+
+
+@dataclass(frozen=True)
+class ServiceMetrics:
+    """[FR-09] Figures of the whole service; `tasks` has a count for every status.
+
+    Citations: SPEC.md:158; SRS.md:148
+    """
+
+    tasks: dict[TaskStatus, int]
+    latency_ms: LatencyQuantiles
+    rate_limit_rejections: int
 
 
 @dataclass(frozen=True)

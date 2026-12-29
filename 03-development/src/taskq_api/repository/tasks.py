@@ -1,9 +1,9 @@
-"""[FR-01] [FR-02] Task queries.
+"""[FR-01] [FR-02] [FR-09] Task queries.
 
-Citations: SPEC.md:83-91; SPEC.md:97; SRS.md:26-35; SRS.md:48
+Citations: SPEC.md:83-91; SPEC.md:97; SPEC.md:158; SRS.md:26-35; SRS.md:48
 """
 
-from sqlalchemy import ColumnElement, and_, delete, select, tuple_, update
+from sqlalchemy import ColumnElement, and_, delete, func, select, tuple_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -84,6 +84,16 @@ class TaskRepository:
         if after is not None:
             query = query.where(tuple_(*sort_columns) < (after.created_at, after.id))
         return [_to_record(row) for row in self._session.scalars(query.limit(limit))]
+
+    def count_by_status(self) -> dict[TaskStatus, int]:
+        """[FR-09] Return the number of tasks of each status that occurs.
+
+        Citations: SPEC.md:158; SRS.md:148
+        """
+        rows = self._session.execute(
+            select(TaskRow.status, func.count()).group_by(TaskRow.status)
+        )
+        return {TaskStatus(status): number for status, number in rows}
 
     def get_command(self, task_id: str) -> str:
         """[FR-02] Return the command of a task that is known to exist.

@@ -1,6 +1,6 @@
-"""[FR-01] [FR-03] [FR-04] [FR-05] Domain errors carrying their HTTP status and problem type.
+"""[FR-01] [FR-03] [FR-04] [FR-05] [FR-09] Domain errors carrying their HTTP status and problem type.
 
-Citations: SPEC.md:337-342; SRS.md:30-35; SRS.md:86
+Citations: SPEC.md:337-343; SRS.md:30-35; SRS.md:86; SRS.md:145-147
 """
 
 from collections.abc import Mapping
@@ -90,3 +90,14 @@ class RateLimitedError(AppError):
     def __init__(self, retry_after_s: int) -> None:
         super().__init__("The rate limit of this API key is exceeded.")
         self.headers = {"Retry-After": str(retry_after_s)}
+
+
+class NotReadyError(AppError):
+    """[FR-09] The service cannot work yet; `detail` names the readiness check that failed.
+
+    Citations: SPEC.md:157; SPEC.md:343; SRS.md:145-147
+    """
+
+    status = 503
+    type = "/errors/not-ready"
+    title = "Not ready"

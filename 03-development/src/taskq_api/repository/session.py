@@ -1,17 +1,21 @@
-"""[FR-01] [FR-03] [FR-05] [FR-06] Engine, request session and transaction boundary.
+"""[FR-01] [FR-03] [FR-05] [FR-06] [FR-09] Engine, request session and transaction boundary.
 
-Citations: SPEC.md:86; SPEC.md:119; SPEC.md:124-128; SRS.md:29; SRS.md:87; SAD.md:131
+Citations: SPEC.md:86; SPEC.md:119; SPEC.md:124-128; SPEC.md:157; SRS.md:29; SRS.md:87;
+SAD.md:131
 """
 
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 
-from sqlalchemy import Engine, create_engine, literal, select
+from sqlalchemy import Engine, create_engine
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from taskq_api.config import Settings
+from taskq_api.errors import NotReadyError
 from taskq_api.repository.keys import KeyRepository
+from taskq_api.repository.migration_state import revision_on
 from taskq_api.repository.rate_buckets import RateBucketRepository
 from taskq_api.repository.results import ResultRepository
 from taskq_api.repository.tasks import TaskRepository
@@ -68,13 +72,19 @@ class UnitOfWork:
                 connection.exec_driver_sql("BEGIN IMMEDIATE")
             yield repositories
 
-    def ping(self) -> None:
-        """[FR-03] Make one round trip to the database; raises when it is unreachable.
+    def schema_revision(self) -> str | None:
+        """[FR-03] [FR-09] Return the schema revision, or None before the first migration.
 
-        Citations: SPEC.md:157
+        Raises NotReadyError when the database cannot be used. There is one attempt only,
+        and the detail leaves out the driver's message, which can quote the address.
+
+        Citations: SPEC.md:157; SPEC.md:202; SPEC.md:211; SRS.md:146
         """
-        with self._session.begin():
-            self._session.execute(select(literal(1)))
+        try:
+            with self._session.begin():
+                return revision_on(self._session.connection())
+        except SQLAlchemyError as error:
+            raise NotReadyError("The database is not available.") from error
 
 
 @contextmanager
