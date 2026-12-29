@@ -9,6 +9,7 @@ from collections.abc import Mapping
 class AppError(Exception):
     """[FR-01] [FR-10] Base error; `detail` must be safe to show to a client.
 
+    `headers` are sent with the answer, next to those that every answer has.
     The base class itself stands for an unexpected failure.
 
     Citations: SPEC.md:166; SPEC.md:337-344; SRS.md:161
@@ -18,10 +19,10 @@ class AppError(Exception):
     type = "/errors/internal"
     title = "Internal server error"
 
-    def __init__(self, detail: str) -> None:
+    def __init__(self, detail: str, headers: Mapping[str, str] | None = None) -> None:
         super().__init__(detail)
         self.detail = detail
-        self.headers: Mapping[str, str] = {}
+        self.headers = headers or {}
 
 
 class ValidationFailedError(AppError):
@@ -103,8 +104,10 @@ class RateLimitedError(AppError):
     title = "Too many requests"
 
     def __init__(self, retry_after_s: int) -> None:
-        super().__init__("The rate limit of this API key is exceeded.")
-        self.headers = {"Retry-After": str(retry_after_s)}
+        super().__init__(
+            "The rate limit of this API key is exceeded.",
+            headers={"Retry-After": str(retry_after_s)},
+        )
 
 
 class NotReadyError(AppError):

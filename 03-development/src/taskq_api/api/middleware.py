@@ -17,6 +17,17 @@ from taskq_api.models.correlation import correlation_id
 logger = logging.getLogger(__name__)
 
 
+def _trace_answer(scope: Scope, start: Message) -> None:
+    """[FR-10] Put the correlation id on the answer that starts; log it unless it is a 2xx.
+
+    Citations: SPEC.md:167; SRS.md:162
+    """
+    MutableHeaders(scope=start)["X-Correlation-Id"] = str(correlation_id.get())
+    status = start["status"]
+    if status >= HTTPStatus.MULTIPLE_CHOICES:
+        logger.warning("%s %s answered %d", scope["method"], request_path(scope), status)
+
+
 class CorrelationMiddleware:
     """[FR-10] Gives each request an id that its response and its log records carry.
 
@@ -53,11 +64,7 @@ class CorrelationMiddleware:
             nonlocal started
             if message["type"] == "http.response.start":
                 started = True
-                MutableHeaders(scope=message)["X-Correlation-Id"] = str(correlation_id.get())
-                if message["status"] >= HTTPStatus.MULTIPLE_CHOICES:
-                    logger.warning(
-                        "%s %s answered %d", scope["method"], request_path(scope), message["status"]
-                    )
+                _trace_answer(scope, message)
             await send(message)
 
         try:

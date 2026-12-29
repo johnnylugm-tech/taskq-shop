@@ -77,6 +77,4 @@ def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(HTTPException)
     async def _framework_error(request: Request, error: HTTPException) -> JSONResponse:
         error_class, detail = FRAMEWORK_ERRORS[error.status_code]
-        problem = error_class(detail)
-        problem.headers = error.headers or {}
-        return render_problem(request.scope, problem)
+        return render_problem(request.scope, error_class(detail, error.headers))
