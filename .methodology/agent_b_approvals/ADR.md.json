@@ -69,5 +69,23 @@
       "category": "nit"
     }
   ],
-  "reviewed_sha256": "bbe7b1e4bf5d42d803bdd48c71519254ba6563c298fbf2e2a84fb96355c4c2b8"
+  "reviewed_sha256": "b39cf8514eea81d4e1623932196b97b645739c40b1686b085b94012115cb7714",
+  "change_reviews": [
+    {
+      "from": "bbe7b1e4bf5d42d803bdd48c71519254ba6563c298fbf2e2a84fb96355c4c2b8",
+      "to": "b39cf8514eea81d4e1623932196b97b645739c40b1686b085b94012115cb7714",
+      "reason": "The diff only appends six amendments and drops or weakens no requirement, constraint, threat or high-risk module. The five migrations modules in layer `repository` match SAB.json and the SAD SAB block, and fit NFR-06 (sqlalchemy only in repository): env.py imports only alembic, sqlalchemy, taskq_api.config and repository.session. The artifact path change has a recorded reason. It matches alembic.ini, the files on disk and SAD required_artifacts, and it puts migrations under 03-development/src, which SPEC's coverage and scan commands measure. v3_split_results stays high-risk. Non-blocking note: the SAD section 2.1 directory tree (SAD.md:54-59) still draws migrations/ at the root; that is a SAD documentation lag, not an ADR defect. lint-imports (root_package=taskq_api) does not check migrations, which was already so before this change.",
+      "citations": [
+        "02-architecture/adr/ADR.md:376",
+        "02-architecture/adr/ADR.md:380",
+        "02-architecture/adr/ADR.md:408",
+        "02-architecture/adr/ADR.md:411",
+        "02-architecture/adr/ADR.md:414",
+        "02-architecture/adr/ADR.md:415",
+        "02-architecture/adr/ADR.md:111",
+        "02-architecture/adr/ADR.md:37"
+      ],
+      "gaps": []
+    }
+  ]
 }

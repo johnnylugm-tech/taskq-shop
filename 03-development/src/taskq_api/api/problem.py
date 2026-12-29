@@ -19,6 +19,7 @@ from taskq_api.errors import (
     ValidationFailedError,
 )
 from taskq_api.models.correlation import correlation_id
+from taskq_api.models.redaction import redact
 
 # The statuses the framework itself answers with. SPEC.md 7 has no 400, so a body that
 # cannot be read is a validation failure.
@@ -38,7 +39,7 @@ def request_path(scope: Scope) -> str:
 
 
 def render_problem(scope: Scope, error: AppError) -> JSONResponse:
-    """[FR-01] [FR-05] [FR-10] Build the problem response of an error, with its headers.
+    """[FR-01] [FR-05] [FR-10] [NFR-04] Build the problem response of an error, with its headers.
 
     Citations: SPEC.md:164-168; SPEC.md:337-344; SRS.md:86; SRS.md:159-163
     """
@@ -50,8 +51,8 @@ def render_problem(scope: Scope, error: AppError) -> JSONResponse:
             "type": error.type,
             "title": error.title,
             "status": error.status,
-            "detail": error.detail,
-            "instance": request_path(scope),
+            "detail": redact(error.detail),
+            "instance": redact(request_path(scope)),
             "correlation_id": correlation_id.get(),
         },
     )

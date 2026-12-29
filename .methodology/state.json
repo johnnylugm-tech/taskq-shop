@@ -33,7 +33,7 @@
   },
   "test_inventory_checksum": "c813341d08fc21b9762a0d1cb81686f5792899d3cc125091419e71ecff994b44",
   "phase_truth_passed": true,
-  "last_milestone_command": "push-milestone --type p3-pre-gate2",
+  "last_milestone_command": "push-milestone --type p3-post-gate2",
   "integrity": 100.0,
   "last_milestone_head": {
     "p3-mid": "6919a60280cbd621874867a06c2ff907b886f374",

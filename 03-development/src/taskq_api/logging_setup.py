@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 
 from taskq_api.config import Settings
 from taskq_api.models.correlation import correlation_id
+from taskq_api.models.redaction import redact
 
 TEXT_FORMAT = "%(asctime)s %(levelname)s %(name)s [%(correlation_id)s]: %(message)s"
 
@@ -19,6 +20,20 @@ def _add_correlation_id(record: logging.LogRecord) -> bool:
     Citations: SPEC.md:167; SRS.md:162; SAD.md:86
     """
     record.correlation_id = correlation_id.get()
+    return True
+
+
+def _redact_record(record: logging.LogRecord) -> bool:
+    """[NFR-04] Redact the message and traceback of the record; keep every record.
+
+    Citations: SPEC.md:209-210; SRS.md:225; SAD.md:306
+    """
+    record.msg, record.args = redact(record.getMessage()), ()
+    if record.exc_info:
+        record.exc_text = redact(logging.Formatter().formatException(record.exc_info))
+        record.exc_info = None
+    if record.stack_info:
+        record.stack_info = redact(record.stack_info)
     return True
 
 
@@ -40,7 +55,7 @@ class JsonFormatter(logging.Formatter):
                 "logger": record.name,
                 "correlation_id": getattr(record, "correlation_id", None),
                 "message": record.getMessage(),
-                "exception": record.exc_info and self.formatException(record.exc_info),
+                "exception": record.exc_text,
             }
         )
 
@@ -57,6 +72,7 @@ def configure_logging(settings: Settings) -> None:
         JsonFormatter() if settings.log_format == "json" else logging.Formatter(TEXT_FORMAT)
     )
     handler.addFilter(_add_correlation_id)
+    handler.addFilter(_redact_record)
     package_logger = logging.getLogger("taskq_api")
     package_logger.setLevel(settings.log_level)
     package_logger.handlers = [handler]

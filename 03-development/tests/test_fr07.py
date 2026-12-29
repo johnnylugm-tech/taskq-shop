@@ -22,11 +22,14 @@ import os
 import sqlite3
 import subprocess
 import sys
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
 import alembic.config
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 from alembic import command as alembic_command
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect
@@ -496,3 +499,32 @@ def test_fr07_schema_columns_match_spec_tables(db, table, columns):
         assert result_columns == {column.name: column.nullable for column in model.columns}
         assert {(tuple(column.name for column in index.columns), bool(index.unique))
                 for index in model.indexes} <= db.indexes(table)
+
+
+# Stored tails never hold NUL (the runner replaces it) and are always valid UTF-8.
+TAILS = st.text(st.characters(codec="utf-8", exclude_characters="\0"), max_size=40)
+RUNS = st.fixed_dictionaries({
+    "exit_code": st.none() | st.integers(min_value=-(2**31), max_value=2**31 - 1),
+    "stdout_tail": TAILS,
+    "stderr_tail": TAILS,
+})
+
+
+@settings(max_examples=25, deadline=None)
+@given(runs_by_task=st.lists(st.lists(RUNS, max_size=5), min_size=1, max_size=3))
+def test_fr07_v3_result_data_roundtrip_property(runs_by_task):
+    with tempfile.TemporaryDirectory() as directory, pytest.MonkeyPatch.context() as patch:
+        db = MigratedDatabase(Path(directory) / "taskq.db")
+        patch.setenv("TASKQ_DB_URL", db.url)
+        _upgrade("head")
+        for number, runs in enumerate(runs_by_task):
+            db.insert("tasks", **_task(number))
+            for index, run in enumerate(runs):
+                db.insert("task_results", task_id=TASK_IDS[number],
+                          **_result(0, id=f"{number}-{index}", **run))
+        result_rows = db.rows("task_results")
+
+        _downgrade(_revision("v2"))
+        _upgrade("head")
+
+        assert db.rows("task_results") == result_rows

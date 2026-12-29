@@ -22,6 +22,8 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 from pydantic import ValidationError
 from sqlalchemy import create_engine, event, func, insert, select, text
 from sqlalchemy.engine import Engine
@@ -29,9 +31,10 @@ from sqlalchemy.engine import Engine
 from taskq_api.api.schemas import TaskCreate
 from taskq_api.app import create_app
 from taskq_api.errors import AppError
+from taskq_api.models.records import PageKey, Task, TaskStatus
 from taskq_api.repository.migration_state import head_revision
 from taskq_api.repository.orm import Base
-from taskq_api.service.tasks import validate_command
+from taskq_api.service.tasks import _decode_cursor, _encode_cursor, validate_command
 
 EPOCH = datetime(2026, 1, 1, tzinfo=timezone.utc)
 PROBLEM_JSON = "application/problem+json"
@@ -560,3 +563,10 @@ def test_fr01_malformed_cursor_returns_422_problem_json(api, cursor, expected_st
     assert response.headers["content-type"] == PROBLEM_JSON
     result_problem_type = response.json()["type"]
     assert result_problem_type == "/errors/validation"
+
+
+@given(created_at=st.datetimes(timezones=st.just(timezone.utc)), task_id=st.uuids())
+def test_fr01_cursor_codec_roundtrip_property(created_at, task_id):
+    task = Task(id=str(task_id), command="echo", name=None, status=TaskStatus.PENDING,
+                created_at=created_at)
+    assert _decode_cursor(_encode_cursor(task)) == PageKey(created_at=created_at, id=str(task_id))

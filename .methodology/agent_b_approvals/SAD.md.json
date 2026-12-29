@@ -38,5 +38,30 @@
       "category": "nit"
     }
   ],
-  "reviewed_sha256": "2362f302ce2f8f04090611a037853f3d36be2ae911df5d6944f0dd844eba3c14"
+  "reviewed_sha256": "c8ba0d990c334dac9db1e137e134f24c6edcc534b233c4f1a72658c2024de49d",
+  "change_reviews": [
+    {
+      "from": "2362f302ce2f8f04090611a037853f3d36be2ae911df5d6944f0dd844eba3c14",
+      "to": "c8ba0d990c334dac9db1e137e134f24c6edcc534b233c4f1a72658c2024de49d",
+      "reason": "The diff makes two changes, both recorded in ADR.md amendments (lines 376-416). (1) Five migrations modules are declared in the repository layer. This matches FR-07 traceability and high_risk_modules, and closes the undeclared-module gap from the earlier approval. env.py imports only alembic, sqlalchemy, taskq_api.config and repository.session, which that layer permits, and setup.cfg already includes migrations in the mutation scope. (2) Four required_artifacts paths move to 03-development/src/migrations/. The files exist there and alembic.ini's script_location points there. SPEC.md names migrations/versions/ without fixing a root, and SAD 1.2 states SPEC has no canonical tree. I found no requirement, constraint, threat or high-risk module dropped or weakened. One non-blocking leftover: the directory tree in 2.1 still shows migrations/ at the repository root.",
+      "citations": [
+        "02-architecture/SAD.md:54",
+        "02-architecture/SAD.md:159",
+        "02-architecture/SAD.md:371",
+        "02-architecture/SAD.md:375",
+        "02-architecture/SAD.md:376",
+        "02-architecture/SAD.md:485",
+        "02-architecture/SAD.md:524",
+        "02-architecture/SAD.md:534",
+        "02-architecture/SAD.md:537"
+      ],
+      "gaps": [
+        {
+          "severity": "low",
+          "canonical_ref": "02-architecture/SAD.md:54",
+          "message": "The 2.1 directory tree still places migrations/ at the repository root, beside alembic.ini. SAB required_artifacts (lines 534-537) and the code place it under 03-development/src/migrations/. Move it in the tree at the next SAD edit."
+        }
+      ]
+    }
+  ]
 }

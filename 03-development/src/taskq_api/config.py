@@ -68,3 +68,14 @@ def load_settings() -> Settings:
         host=os.environ.get("TASKQ_HOST", "127.0.0.1"),
         port=int(os.environ.get("TASKQ_PORT", "8000")),
     )
+
+
+def load_cors_origins() -> tuple[str, ...]:
+    """[NFR-02] Read the comma-separated origins that CORS admits; none by default.
+
+    Read apart from the other settings because the middleware is built with the application.
+
+    Citations: SPEC.md:193; SPEC.md:298; SRS.md:199
+    """
+    listed = os.environ.get("TASKQ_CORS_ORIGINS", "").split(",")
+    return tuple(origin.strip() for origin in listed if origin.strip())

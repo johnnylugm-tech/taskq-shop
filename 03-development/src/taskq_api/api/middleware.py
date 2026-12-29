@@ -1,4 +1,4 @@
-"""[FR-10] Correlation id of each request and the last-resort 500 answer.
+"""[FR-10] [NFR-02] Correlation id of each request, the last-resort 500 answer and CORS.
 
 Citations: SPEC.md:164-168; SPEC.md:344-347; SRS.md:159-166; SAD.md:103
 """
@@ -7,11 +7,13 @@ import logging
 import uuid
 from http import HTTPStatus
 
-from starlette.datastructures import MutableHeaders
+from starlette.datastructures import Headers, MutableHeaders
+from starlette.middleware.cors import CORSMiddleware
+from starlette.responses import Response
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from taskq_api.api.problem import render_problem, request_path
-from taskq_api.errors import AppError
+from taskq_api.errors import AppError, ForbiddenError
 from taskq_api.models.correlation import correlation_id
 
 logger = logging.getLogger(__name__)
@@ -76,3 +78,35 @@ class CorrelationMiddleware:
                 raise
             response = render_problem(scope, AppError("An unexpected error occurred."))
             await response(scope, receive, send_traced)
+
+
+class _RejectedPreflight(Response):
+    """[FR-10] [NFR-02] The problem answer to a preflight that CORS does not admit.
+
+    Citations: SPEC.md:164; SPEC.md:193; SAD.md:107-110
+    """
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """[FR-10] [NFR-02] Send the 403 problem, which needs the path of this request.
+
+        Citations: SPEC.md:164; SAD.md:108-109
+        """
+        error = ForbiddenError(
+            "The cross-origin request is not allowed.", headers={"Vary": "Origin"}
+        )
+        await render_problem(scope, error)(scope, receive, send)
+
+
+class ProblemCORSMiddleware(CORSMiddleware):
+    """[FR-10] [NFR-02] CORS whose rejected preflight is a problem document, not plain text.
+
+    Citations: SPEC.md:164; SPEC.md:193; SAD.md:107-110
+    """
+
+    def preflight_response(self, request_headers: Headers) -> Response:
+        """[FR-10] [NFR-02] Answer a preflight; replace Starlette's plain-text rejection.
+
+        Citations: SPEC.md:164; SAD.md:107-109
+        """
+        response = super().preflight_response(request_headers)
+        return response if response.status_code == HTTPStatus.OK else _RejectedPreflight()

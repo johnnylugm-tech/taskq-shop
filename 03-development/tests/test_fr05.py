@@ -25,6 +25,8 @@ from datetime import datetime, timedelta, timezone
 from threading import Barrier
 
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 from sqlalchemy import event
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.orm import Session
@@ -392,3 +394,12 @@ def test_fr05_token_buckets_are_independent_per_key(
     assert db.bucket(key_b_id)["tokens"] == int(burst)
     (result_status,) = [_list_status(api, KEY_B) for _ in range(int(requests_key_b))]
     assert result_status == int(expected_status)
+
+
+@given(data=st.data(), capacity=st.integers(min_value=1, max_value=10**9),
+       elapsed_s=st.floats(min_value=0, allow_nan=False, allow_infinity=False),
+       rate_per_sec=st.floats(min_value=0, exclude_min=True, allow_nan=False,
+                              allow_infinity=False))
+def test_fr05_refill_stays_within_bounds_property(data, capacity, elapsed_s, rate_per_sec):
+    tokens_now = data.draw(st.floats(min_value=0, max_value=capacity))
+    assert 0 <= refill(tokens_now, elapsed_s, rate_per_sec, capacity) <= capacity

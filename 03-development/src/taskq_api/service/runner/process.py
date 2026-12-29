@@ -13,9 +13,10 @@ from contextlib import suppress
 from dataclasses import dataclass
 from typing import cast
 
+from taskq_api.models.redaction import REDACTED, redact
+
 TAIL_CHARACTERS = 2000
 LINE_LIMIT_BYTES = 64 * 1024
-REDACTED = "[REDACTED]"
 EXIT_CODE_NOT_STARTED = 127  # what a shell reports for a command it cannot find
 
 
@@ -33,7 +34,7 @@ class Outcome:
 
 
 def _line_text(line: bytes) -> str:
-    """[FR-02] Decode a line; an overlong one is not kept.
+    """[FR-02] [NFR-04] Decode and redact a line; an overlong one is not kept.
 
     PostgreSQL text cannot hold NUL, so it is replaced like an undecodable byte.
 
@@ -41,7 +42,7 @@ def _line_text(line: bytes) -> str:
     """
     if len(line) > LINE_LIMIT_BYTES:
         return REDACTED
-    return line.decode("utf-8", errors="replace").replace("\0", "\ufffd")
+    return redact(line.decode("utf-8", errors="replace").replace("\0", "\ufffd"))
 
 
 class _OutputTail:

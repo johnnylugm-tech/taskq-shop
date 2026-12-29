@@ -17,6 +17,7 @@ ENV/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.hypothesis/
 .coverage
 htmlcov/
 .mutmut-cache/
