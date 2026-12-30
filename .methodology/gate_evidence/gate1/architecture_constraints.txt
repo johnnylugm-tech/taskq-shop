@@ -1,0 +1,16 @@
+[1m=============[0m
+[1mImport Linter[0m
+[1m=============[0m
+[22m[0m
+[1m---------[0m
+[1mContracts[0m
+[1m---------[0m
+[22m[0m
+[1mAnalyzed 71 files, 182 dependencies.[0m
+[1m------------------------------------[0m
+[22m[0m
+[22mlayered_architecture [0m[32m[22mKEPT[0m[33m[22m[0m[22m[0m
+[22mconfig_errors_independent [0m[32m[22mKEPT[0m[33m[22m[0m[22m[0m
+[22msqlalchemy_only_in_repository [0m[32m[22mKEPT[0m[33m[22m[0m[22m[0m
+[22m[0m
+[22mContracts: 3 kept, 0 broken.[0m
