@@ -1,4 +1,4 @@
-"""[FR-02] Failing tests for the task execution endpoints (TEST_SPEC.md, FR-02 cases 1-24).
+"""[FR-02] Tests for the task execution endpoints (TEST_SPEC.md, FR-02 cases 1-24).
 
 The app runs in-process with its lifespan entered (helpers shared with test_fr01); only
 the task command is a child process, and it is always a real one. The event loop, and so
@@ -6,19 +6,10 @@ the runner, advances only inside RunApi calls. Tests wait on the database, not t
 
 The scope clauses of SPEC.md:95 and :99 are not asserted here: enforcement belongs to FR-04,
 and TEST_SPEC.md verifies it in test_fr04_each_endpoint_enforces_its_required_scope (14-15).
-
-Names the SAD leaves open, fixed here for the GREEN step:
-# GREEN TODO: taskq_api.config.Settings must have task_timeout: float (TASKQ_TASK_TIMEOUT).
-# GREEN TODO: taskq_api.service.runner.process.run_command(command, timeout) -> Outcome;
-#   Outcome must have exit_code, stdout_tail and stderr_tail.
-# GREEN TODO: GET /v1/tasks/{id}/runs returns {"items": [...]}, each item with run_id,
-#   exit_code, stdout_tail, stderr_tail, duration_ms and finished_at.
-# GREEN TODO: run_id is the id of the task_results row, which is inserted in the same
-#   transaction that sets the final task status (SAD 3.5).
-# GREEN TODO: leaving the app lifespan must not leave a task command running.
 """
 
 import asyncio
+import logging
 import os
 import shlex
 import subprocess
@@ -28,53 +19,26 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
-from test_fr01 import AMPLE_TOKENS, EPOCH, PROBLEM_JSON
+from sqlalchemy.orm import Session
+from test_fr01 import EPOCH, PROBLEM_JSON
 
 from taskq_api.app import create_app
 from taskq_api.config import load_settings
+from taskq_api.repository.results import ResultRepository
+from taskq_api.repository.session import open_unit_of_work
+from taskq_api.repository.tasks import TaskRepository
+from taskq_api.service.runner import Runner
 from taskq_api.service.runner.process import run_command
-from support.fr02 import (
+from support.fr02 import (  # noqa: F401  (fixtures and re-exports)
     RunApi,
     RunDatabase,
+    api as api,
+    db as db,
+    fail_to_store,
+    launch as launch,
 )
 
 RESULT_COLUMNS = ("exit_code", "stdout_tail", "stderr_tail", "duration_ms", "finished_at")
-
-
-@pytest.fixture
-def db(tmp_path, monkeypatch):
-    url = f"sqlite:///{tmp_path / 'taskq.db'}"
-    monkeypatch.setenv("TASKQ_DB_URL", url)
-    monkeypatch.setenv("TASKQ_RATE_BURST", str(AMPLE_TOKENS))
-    # Tests that leave a run in flight must not wait for the default 30 s drain (FR-08).
-    monkeypatch.setenv("TASKQ_DRAIN_TIMEOUT", "0.1")
-    monkeypatch.delenv("TASKQ_TASK_TIMEOUT", raising=False)
-    database = RunDatabase(url)
-    for scope in ("read", "write", "admin"):
-        database.add_key(scope)
-    yield database
-    database.engine.dispose()
-
-
-@pytest.fixture
-def launch(db):
-    """Start the app on demand, after the test has prepared the environment."""
-    clients = []
-
-    def start():
-        client = RunApi(create_app(), db)
-        client.start()
-        clients.append(client)
-        return client
-
-    yield start
-    for client in clients:
-        client.stop()
-
-
-@pytest.fixture
-def api(launch):
-    return launch()
 
 
 # --- start a run ------------------------------------------------------------
@@ -367,3 +331,69 @@ def test_fr02_list_runs_returns_history_newest_first(
                      run["duration_ms"]) for run in result_runs]
     assert newest_first == [(age, f"out-{age}", f"err-{age}", age)
                             for age in range(int(seeded_runs))]
+
+
+# --- runner failure paths ---------------------------------------------------
+# Not TEST_SPEC cases, so no parametrize rows.
+
+def test_fr02_run_that_cannot_be_recorded_is_marked_interrupted(api, db, monkeypatch, caplog):
+    monkeypatch.setattr(ResultRepository, "add", fail_to_store)
+    task_id = api.create_task("echo hi")
+    run_id = api.start_run(task_id)
+    api.wait_until(lambda: db.task_status(task_id) == "interrupted")
+    assert db.count("task_results", "task_id", task_id) == 0
+    assert f"Run {run_id} was not completed: RuntimeError" in caplog.messages
+    assert "secret output" not in caplog.text
+
+
+def test_fr02_run_that_cannot_be_reconciled_is_marked_at_shutdown(db, monkeypatch, caplog):
+    real_set_status, refused = TaskRepository.set_status, []
+
+    def refuse_first_interrupted(self, task_id, status):
+        if status == "interrupted" and not refused:
+            refused.append(task_id)
+            raise OSError("database unavailable")
+        real_set_status(self, task_id, status)
+
+    monkeypatch.setattr(ResultRepository, "add", fail_to_store)
+    monkeypatch.setattr(TaskRepository, "set_status", refuse_first_interrupted)
+    api = RunApi(create_app(), db)  # not the fixture: this test does the shutdown itself
+    api.start()
+    task_id = api.create_task("echo hi")
+    run_id = api.start_run(task_id)
+    message = f"Run {run_id} was not reconciled: OSError"
+    api.wait_until(lambda: message in caplog.messages)
+    assert db.task_status(task_id) == "running"
+    api.stop()
+    assert db.task_status(task_id) == "interrupted"
+
+
+def test_fr02_run_id_taken_twice_is_logged_and_keeps_the_worker(db, caplog):
+    task_id = db.add_task(status="running", command="true")
+    runner = Runner(lambda: open_unit_of_work(db.engine), 5.0)
+
+    async def scenario():
+        async with runner.serve(max_concurrent=1, drain_timeout=5.0):
+            runner.submit("run-1", task_id)
+            runner.submit("run-1", task_id)
+
+    with caplog.at_level(logging.ERROR):
+        asyncio.run(scenario())
+    assert caplog.messages == ["Run run-1 was not completed: KeyError"]
+    assert db.task_status(task_id) == "done"
+    assert db.count("task_results", "task_id", task_id) == 1
+
+
+def test_fr02_run_completes_when_the_child_closes_its_pipes_before_exiting():
+    script = "import os, time; os.close(1); os.close(2); time.sleep(0.3); os._exit(3)"
+    outcome = asyncio.run(run_command(shlex.join([sys.executable, "-c", script]), 10.0))
+    assert (outcome.exit_code, outcome.stdout_tail, outcome.stderr_tail) == (3, "", "")
+
+
+def test_fr02_stored_durations_are_listed_shortest_first(db):
+    task_id = db.add_task(status="done")
+    for duration_ms in (30, 10, 20):
+        db.insert("task_results", id=str(uuid.uuid4()), task_id=task_id, exit_code=0,
+                  stdout_tail="", stderr_tail="", duration_ms=duration_ms, finished_at=EPOCH)
+    with Session(db.engine) as session:
+        assert ResultRepository(session).list_durations_ascending() == [10, 20, 30]

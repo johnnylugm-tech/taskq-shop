@@ -5,8 +5,9 @@ import time
 
 import pytest
 from sqlalchemy import select, text
-from test_fr01 import Api, Database
+from test_fr01 import AMPLE_TOKENS, Api, Database
 
+from taskq_api.app import create_app
 from taskq_api.repository.orm import Base
 
 RUN_DEADLINE_S = 20.0
@@ -77,8 +78,56 @@ class RunApi(Api):
             self.runner.run(asyncio.sleep(0.02))
         pytest.fail(f"run {run_id} stored no result within {RUN_DEADLINE_S} s")
 
+    def wait_until(self, condition):
+        """Let the runner work until the condition holds."""
+        deadline = time.monotonic() + RUN_DEADLINE_S
+        while not condition():
+            assert time.monotonic() < deadline, "condition not reached in time"
+            self.runner.run(asyncio.sleep(0.02))
+
     def run_to_end(self, command):
         """Create a task, run it and return (task_id, run_id, result row)."""
         task_id = self.create_task(command)
         run_id = self.start_run(task_id)
         return task_id, run_id, self.wait_for_result(run_id)
+
+
+def fail_to_store(repository, result):
+    """Stand-in for ResultRepository.add on a database that rejects the result."""
+    raise RuntimeError("secret output")
+
+
+@pytest.fixture
+def db(tmp_path, monkeypatch):
+    url = f"sqlite:///{tmp_path / 'taskq.db'}"
+    monkeypatch.setenv("TASKQ_DB_URL", url)
+    monkeypatch.setenv("TASKQ_RATE_BURST", str(AMPLE_TOKENS))
+    # Tests that leave a run in flight must not wait for the default 30 s drain (FR-08).
+    monkeypatch.setenv("TASKQ_DRAIN_TIMEOUT", "0.1")
+    monkeypatch.delenv("TASKQ_TASK_TIMEOUT", raising=False)
+    database = RunDatabase(url)
+    for scope in ("read", "write", "admin"):
+        database.add_key(scope)
+    yield database
+    database.engine.dispose()
+
+
+@pytest.fixture
+def launch(db):
+    """Start the app on demand, after the test has prepared the environment."""
+    clients = []
+
+    def start():
+        client = RunApi(create_app(), db)
+        client.start()
+        clients.append(client)
+        return client
+
+    yield start
+    for client in clients:
+        client.stop()
+
+
+@pytest.fixture
+def api(launch):
+    return launch()
