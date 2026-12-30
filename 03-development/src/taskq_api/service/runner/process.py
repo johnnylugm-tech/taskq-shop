@@ -18,6 +18,8 @@ from taskq_api.models.redaction import REDACTED, redact
 TAIL_CHARACTERS = 2000
 LINE_LIMIT_BYTES = 64 * 1024
 EXIT_CODE_NOT_STARTED = 127  # what a shell reports for a command it cannot find
+EXIT_POLL_S = 0.02  # how often to check for the child's exit while draining its pipes
+DRAIN_AFTER_EXIT_S = 0.25  # how long to keep draining the pipes once the child has exited
 
 
 @dataclass(frozen=True)
@@ -101,35 +103,61 @@ async def _start(command: str) -> Process:
 
 
 async def _finish(process: Process, stdout: _OutputTail, stderr: _OutputTail) -> int:
-    """[FR-02] Drain both pipes together, so neither can block the child, then reap it.
+    """[FR-02] Drain both pipes while waiting for the child to exit, then return its code.
+
+    Completion follows the child's exit, not pipe EOF: `process.wait()` resolves only once
+    the pipes reach EOF, which a descendant that inherits and holds them open can prevent,
+    so the exit is observed from `returncode` instead. The pipes are drained throughout so
+    a full one cannot block the child, and once it has exited the drains get a short grace
+    to flush what is buffered before they are abandoned.
 
     Citations: SAD.md:286-289
     """
     # Both streams exist because _start always starts the child with pipes.
-    await asyncio.gather(
-        stdout.read_from(cast(asyncio.StreamReader, process.stdout)),
-        stderr.read_from(cast(asyncio.StreamReader, process.stderr)),
-    )
-    return await process.wait()
+    drains = [
+        asyncio.ensure_future(stdout.read_from(cast(asyncio.StreamReader, process.stdout))),
+        asyncio.ensure_future(stderr.read_from(cast(asyncio.StreamReader, process.stderr))),
+    ]
+    try:
+        while process.returncode is None:
+            _, pending = await asyncio.wait(drains, timeout=EXIT_POLL_S)
+            if not pending:  # both pipes reached EOF; the exit status is imminent
+                break
+        if process.returncode is None:
+            await process.wait()
+        else:
+            await asyncio.wait(drains, timeout=DRAIN_AFTER_EXIT_S)
+        return cast(int, process.returncode)
+    finally:
+        for drain in drains:
+            drain.cancel()
+        await asyncio.gather(*drains, return_exceptions=True)
 
 
 async def _kill_and_reap(process: Process) -> None:
     """[FR-02] [FR-08] Kill what is left of the process group and reap the child.
 
-    The group may be gone already; macOS reports a group of zombies as a
-    permission error.
+    The group is signalled only while the leader has not exited yet, so its id is still
+    reserved and the signal cannot land on a recycled, unrelated group. The group may be
+    gone already; macOS reports a group of zombies as a permission error.
 
     Citations: SPEC.md:149; SAD.md:286-288; SRS.md:135
     """
-    with suppress(ProcessLookupError, PermissionError):
-        os.killpg(process.pid, signal.SIGKILL)
+    if process.returncode is None:
+        with suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, signal.SIGKILL)
     with suppress(ProcessLookupError):
         process.kill()
     await process.wait()
 
 
 async def run_command(command: str, timeout: float) -> Outcome:
-    """[FR-02] [FR-08] Run the command and return its outcome; no child outlives this call.
+    """[FR-02] [FR-08] Run the command and return its outcome; the child and its group are reaped.
+
+    On timeout or cancellation the child's process group is killed and the child reaped,
+    so no supervised process survives. A descendant that puts itself in a new session
+    (setsid/daemon) leaves that group and cannot be reached; such a process may outlive
+    the call, as with ordinary shell backgrounding.
 
     A command that cannot be started (unbalanced quote, unknown program) is an
     ordinary failed run, not an error of the service.
