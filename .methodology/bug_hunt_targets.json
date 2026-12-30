@@ -1,0 +1,909 @@
+{
+  "generated_at": "2026-12-29T15:42:49.985342+00:00",
+  "git_sha": "e85c117764ae370527fdab3757b380b548ae6e22",
+  "language": "python",
+  "high_risk": [
+    {
+      "path": "03-development/src/migrations/env.py",
+      "name": "env",
+      "reasons": [
+        "mutation_survivors:7"
+      ]
+    },
+    {
+      "path": "03-development/src/migrations/versions/v3_split_results.py",
+      "name": "v3_split_results",
+      "reasons": [
+        "declared"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/api/deps.py",
+      "name": "deps",
+      "reasons": [
+        "threat_model:T-02 elevation_of_privilege"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/api/middleware.py",
+      "name": "middleware",
+      "reasons": [
+        "threat_model:T-04 information_disclosure"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/api/problem.py",
+      "name": "problem",
+      "reasons": [
+        "threat_model:T-10 information_disclosure"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/models/redaction.py",
+      "name": "redaction",
+      "reasons": [
+        "threat_model:T-11 information_disclosure"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/orm.py",
+      "name": "orm",
+      "reasons": [
+        "mutation_survivors:28"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/session.py",
+      "name": "session",
+      "reasons": [
+        "declared"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/tasks.py",
+      "name": "tasks",
+      "reasons": [
+        "threat_model:T-08 tampering"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/admin.py",
+      "name": "admin",
+      "reasons": [
+        "mutation_survivors:5",
+        "threat_model:T-09 information_disclosure"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/auth.py",
+      "name": "auth",
+      "reasons": [
+        "declared",
+        "mutation_survivors:4",
+        "threat_model:T-01 spoofing"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/dbcall.py",
+      "name": "dbcall",
+      "reasons": [
+        "mutation_survivors:3"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/metrics.py",
+      "name": "metrics",
+      "reasons": [
+        "mutation_survivors:6"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/rate_limit.py",
+      "name": "rate_limit",
+      "reasons": [
+        "threat_model:T-03 denial_of_service"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/runner/__init__.py",
+      "name": "__init__",
+      "reasons": [
+        "declared"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/runner/process.py",
+      "name": "process",
+      "reasons": [
+        "declared",
+        "mutation_survivors:11",
+        "threat_model:T-06 information_disclosure",
+        "threat_model:T-07 denial_of_service"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/runner/runs.py",
+      "name": "runs",
+      "reasons": [
+        "declared"
+      ]
+    },
+    {
+      "path": "03-development/src/taskq_api/service/tasks.py",
+      "name": "tasks",
+      "reasons": [
+        "mutation_survivors:17",
+        "threat_model:T-05 tampering"
+      ]
+    }
+  ],
+  "standard": [
+    {
+      "path": "03-development/src/migrations/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/migrations/versions/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/migrations/versions/v1_initial.py",
+      "name": "v1_initial"
+    },
+    {
+      "path": "03-development/src/migrations/versions/v2_tags.py",
+      "name": "v2_tags"
+    },
+    {
+      "path": "03-development/src/taskq_api/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/taskq_api/__main__.py",
+      "name": "__main__"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/health.py",
+      "name": "health"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/metrics.py",
+      "name": "metrics"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/runs.py",
+      "name": "runs"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/schemas.py",
+      "name": "schemas"
+    },
+    {
+      "path": "03-development/src/taskq_api/api/tasks.py",
+      "name": "tasks"
+    },
+    {
+      "path": "03-development/src/taskq_api/app.py",
+      "name": "app"
+    },
+    {
+      "path": "03-development/src/taskq_api/config.py",
+      "name": "config"
+    },
+    {
+      "path": "03-development/src/taskq_api/errors.py",
+      "name": "errors"
+    },
+    {
+      "path": "03-development/src/taskq_api/logging_setup.py",
+      "name": "logging_setup"
+    },
+    {
+      "path": "03-development/src/taskq_api/models/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/taskq_api/models/correlation.py",
+      "name": "correlation"
+    },
+    {
+      "path": "03-development/src/taskq_api/models/records.py",
+      "name": "records"
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/keys.py",
+      "name": "keys"
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/migration_state.py",
+      "name": "migration_state",
+      "survivors": 2
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/rate_buckets.py",
+      "name": "rate_buckets",
+      "survivors": 1
+    },
+    {
+      "path": "03-development/src/taskq_api/repository/results.py",
+      "name": "results"
+    },
+    {
+      "path": "03-development/src/taskq_api/service/__init__.py",
+      "name": "__init__"
+    },
+    {
+      "path": "03-development/src/taskq_api/service/health.py",
+      "name": "health",
+      "survivors": 1
+    }
+  ],
+  "mutation_survivors": [
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "292",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "1",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "3",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "4",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "5",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "6",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "8",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/migrations/env.py",
+      "line": null,
+      "mutant_id": "9",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/migration_state.py",
+      "line": null,
+      "mutant_id": "128",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/migration_state.py",
+      "line": null,
+      "mutant_id": "129",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "45",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "46",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "51",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "54",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "58",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "62",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "65",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "67",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "68",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "69",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "73",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "77",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "78",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "80",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "81",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "82",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "83",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "87",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "90",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "91",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "92",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "93",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "94",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "95",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "97",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "103",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "105",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/orm.py",
+      "line": null,
+      "mutant_id": "106",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/rate_buckets.py",
+      "line": null,
+      "mutant_id": "16",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/session.py",
+      "line": null,
+      "mutant_id": "107",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/session.py",
+      "line": null,
+      "mutant_id": "116",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/repository/tasks.py",
+      "line": null,
+      "mutant_id": "21",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "216",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "217",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "218",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "219",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/admin.py",
+      "line": null,
+      "mutant_id": "220",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "134",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "137",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "142",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/auth.py",
+      "line": null,
+      "mutant_id": "145",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "226",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "228",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/dbcall.py",
+      "line": null,
+      "mutant_id": "229",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/health.py",
+      "line": null,
+      "mutant_id": "215",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "149",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "151",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "154",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "159",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "160",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/metrics.py",
+      "line": null,
+      "mutant_id": "161",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "255",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "257",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "263",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "265",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "267",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "268",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "269",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "286",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "298",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "303",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/runner/runs.py",
+      "line": null,
+      "mutant_id": "306",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "164",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "166",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "167",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "168",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "170",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "172",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "175",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "177",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "180",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "182",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "184",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "190",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "196",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "199",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "205",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "210",
+      "mutator": null
+    },
+    {
+      "file": "03-development/src/taskq_api/service/tasks.py",
+      "line": null,
+      "mutant_id": "213",
+      "mutator": null
+    }
+  ],
+  "integration_coverage": {
+    "gate": 2,
+    "score": 96.0
+  },
+  "threat_model": [
+    {
+      "threat_id": "T-01",
+      "category": "spoofing",
+      "description": "missing, forged or revoked API key is used to call /v1",
+      "owner_module": "taskq_api.service.auth",
+      "path": "03-development/src/taskq_api/service/auth.py",
+      "boundary": "TB-01",
+      "mitigation": "single guard dependency, SHA-256 hash lookup, hmac.compare_digest, revoked_at check",
+      "verified_by": "test_fr03_invalid_api_key_returns_401_problem_json"
+    },
+    {
+      "threat_id": "T-02",
+      "category": "elevation_of_privilege",
+      "description": "a lower-scope key performs an operation or probes whether a resource exists",
+      "owner_module": "taskq_api.api.deps",
+      "path": "03-development/src/taskq_api/api/deps.py",
+      "boundary": "TB-01",
+      "mitigation": "scope hierarchy checked in guard before any resource lookup; identical 403 body",
+      "verified_by": "test_fr04_forbidden_body_identical_for_existing_and_unknown_resource"
+    },
+    {
+      "threat_id": "T-03",
+      "category": "denial_of_service",
+      "description": "one key floods the API",
+      "owner_module": "taskq_api.service.rate_limit",
+      "path": "03-development/src/taskq_api/service/rate_limit.py",
+      "boundary": "TB-01",
+      "mitigation": "per-key token bucket in the database under a lock; 429 with Retry-After",
+      "verified_by": "test_fr05_bucket_update_single_transaction_with_row_lock"
+    },
+    {
+      "threat_id": "T-04",
+      "category": "information_disclosure",
+      "description": "a browser page from another origin reads API responses",
+      "owner_module": "taskq_api.api.middleware",
+      "path": "03-development/src/taskq_api/api/middleware.py",
+      "boundary": "TB-01",
+      "mitigation": "CORS allow-list from TASKQ_CORS_ORIGINS, empty by default",
+      "verified_by": "test_nfr02_cors_rejects_all_origins_by_default"
+    },
+    {
+      "threat_id": "T-05",
+      "category": "tampering",
+      "description": "shell metacharacters in a command chain additional programs",
+      "owner_module": "taskq_api.service.tasks",
+      "path": "03-development/src/taskq_api/service/tasks.py",
+      "boundary": "TB-02",
+      "mitigation": "character blacklist on create; shlex.split with create_subprocess_exec, no shell",
+      "verified_by": "test_fr01_rejects_each_injection_blacklist_character"
+    },
+    {
+      "threat_id": "T-06",
+      "category": "information_disclosure",
+      "description": "a task prints TASKQ_* variables, including the database URL, into its stored output",
+      "owner_module": "taskq_api.service.runner.process",
+      "path": "03-development/src/taskq_api/service/runner/process.py",
+      "boundary": "TB-02",
+      "mitigation": "subprocess environment excludes TASKQ_* variables",
+      "verified_by": "test_sec_t06_subprocess_env_excludes_taskq_variables"
+    },
+    {
+      "threat_id": "T-07",
+      "category": "denial_of_service",
+      "description": "long-running, flooding or child-spawning commands exhaust resources or leave orphans",
+      "owner_module": "taskq_api.service.runner.process",
+      "path": "03-development/src/taskq_api/service/runner/process.py",
+      "boundary": "TB-02",
+      "mitigation": "worker cap, timeout, process-group kill and reap, bounded output buffer",
+      "verified_by": "test_fr08_timeout_kills_and_reaps_subprocess_leaving_no_orphan"
+    },
+    {
+      "threat_id": "T-08",
+      "category": "tampering",
+      "description": "client input alters SQL statements",
+      "owner_module": "taskq_api.repository.tasks",
+      "path": "03-development/src/taskq_api/repository/tasks.py",
+      "boundary": "TB-03",
+      "mitigation": "ORM and bound parameters only; no string-built SQL",
+      "verified_by": "test_nfr02_no_sql_built_by_fstring_percent_or_plus"
+    },
+    {
+      "threat_id": "T-09",
+      "category": "information_disclosure",
+      "description": "a database copy reveals usable API keys",
+      "owner_module": "taskq_api.service.admin",
+      "path": "03-development/src/taskq_api/service/admin.py",
+      "boundary": "TB-03",
+      "mitigation": "only the SHA-256 hash is stored; plaintext printed once at creation",
+      "verified_by": "test_nfr04_api_key_plaintext_never_persisted"
+    },
+    {
+      "threat_id": "T-10",
+      "category": "information_disclosure",
+      "description": "error bodies expose SQL, stack traces, paths or schema",
+      "owner_module": "taskq_api.api.problem",
+      "path": "03-development/src/taskq_api/api/problem.py",
+      "boundary": "TB-04",
+      "mitigation": "fixed safe detail per error class; generic 500; validation errors do not echo input",
+      "verified_by": "test_fr10_internal_error_detail_leaks_no_sql_trace_path_or_schema"
+    },
+    {
+      "threat_id": "T-11",
+      "category": "information_disclosure",
+      "description": "secrets or the database URL appear in stored output, logs, errors or metrics",
+      "owner_module": "taskq_api.models.redaction",
+      "path": "03-development/src/taskq_api/models/redaction.py",
+      "boundary": "TB-04",
+      "mitigation": "line-based redaction on every output path; database URL never logged",
+      "verified_by": "test_nfr04_secrets_redacted_in_stored_tails_logs_and_error_bodies"
+    }
+  ],
+  "sources": {
+    "declared": 6,
+    "crg_hubs": 0,
+    "mutation_survivors": 89,
+    "integration_coverage": true,
+    "threat_model": 11,
+    "unresolved": []
+  }
+}
