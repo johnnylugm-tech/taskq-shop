@@ -99,6 +99,7 @@ class Runner:
                 # An escaping error would make the task group shut the service down. Only the
                 # type is logged: database errors quote the command and its output.
                 logger.error("Run %s was not completed: %s", run_id, type(error).__name__)
+                await self._abandon(run_id)
             finally:
                 self._queue.task_done()
 
@@ -110,6 +111,32 @@ class Runner:
         command = await run_blocking(self._load_command, task_id)
         outcome = await run_command(command, self._task_timeout)
         await run_blocking(self._record, run_id, task_id, outcome)
+
+    async def _abandon(self, run_id: str) -> None:
+        """[FR-08] Reconcile a run that could not be recorded, so its task is not left running.
+
+        Best effort: the entry is dropped only once a terminal status is stored, so a
+        still-failing database leaves it for the shutdown sweep instead.
+
+        Citations: SPEC.md:147; SRS.md:48; SRS.md:133
+        """
+        task_id = self._unfinished.get(run_id)
+        if task_id is None:
+            return
+        try:
+            await run_blocking(self._set_interrupted, task_id)
+        except Exception as error:
+            logger.error("Run %s was not reconciled: %s", run_id, type(error).__name__)
+            return
+        del self._unfinished[run_id]
+
+    def _set_interrupted(self, task_id: str) -> None:
+        """[FR-08] Mark one task interrupted in its own transaction.
+
+        Citations: SPEC.md:147; SRS.md:48
+        """
+        with self._open_uow() as uow, uow.transaction() as repositories:
+            repositories.tasks.set_status(task_id, TaskStatus.INTERRUPTED)
 
     def _load_command(self, task_id: str) -> str:
         """[FR-02] Read the command to run.
