@@ -2,10 +2,10 @@
 # returncode: 0
 # agent_score: 100.0 | threshold: 80.0
 
-........................................................................ [ 27%]
-........................................................................ [ 54%]
-........................................................................ [ 81%]
-................................................                         [100%]
+........................................................................ [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 78%]
+..........................................................               [100%]
 =============================== warnings summary ===============================
 03-development/tests/test_fr03.py::test_fr03_module_entry_point_exits_with_the_command_status
   <frozen runpy>:128: RuntimeWarning: 'taskq_api.__main__' found in sys.modules after import of package 'taskq_api', but prior to execution of 'taskq_api.__main__'; this may result in unpredictable behaviour
@@ -56,21 +56,21 @@ Name                                                         Stmts   Miss  Cover
 03-development/src/taskq_api/service/health.py                   6      0   100%
 03-development/src/taskq_api/service/metrics.py                 14      0   100%
 03-development/src/taskq_api/service/rate_limit.py              26      0   100%
-03-development/src/taskq_api/service/runner/__init__.py         64      0   100%
-03-development/src/taskq_api/service/runner/process.py          62      0   100%
-03-development/src/taskq_api/service/runner/runs.py             21      0   100%
+03-development/src/taskq_api/service/runner/__init__.py         78      0   100%
+03-development/src/taskq_api/service/runner/process.py          76      0   100%
+03-development/src/taskq_api/service/runner/runs.py             24      0   100%
 03-development/src/taskq_api/service/tasks.py                   64      0   100%
 ------------------------------------------------------------------------------------------
-TOTAL                                                         1050      0   100%
+TOTAL                                                         1081      0   100%
 
 -------------------------------------------------------------------------------------------------------------- benchmark: 2 tests -------------------------------------------------------------------------------------------------------------
 Name (time in ms)                                                                     Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-test_nfr01_get_task_p95_under_30ms_with_10000_rows[10000-30-200]                   1.8963 (1.0)      5.0785 (1.0)      2.1109 (1.0)      0.2462 (1.0)      2.0715 (1.0)      0.1167 (1.0)          9;14  473.7302 (1.0)         200           1
-test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows[10000-50-80-100]     2.4477 (1.29)     6.2374 (1.23)     2.7500 (1.30)     0.3822 (1.55)     2.7202 (1.31)     0.2282 (1.96)          1;1  363.6364 (0.77)        100           1
+test_nfr01_get_task_p95_under_30ms_with_10000_rows[10000-30-200]                   1.9083 (1.0)      4.7663 (1.0)      2.0189 (1.0)      0.2062 (1.0)      1.9954 (1.0)      0.0646 (1.25)         4;10  495.3070 (1.0)         200           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows[10000-50-80-100]     2.3753 (1.24)     5.4042 (1.13)     2.5387 (1.26)     0.3003 (1.46)     2.5005 (1.25)     0.0515 (1.0)           2;7  393.9019 (0.80)        100           1
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Legend:
   Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
   OPS: Operations Per Second, computed as 1 / Mean
-264 passed, 1 warning in 21.60s
+274 passed, 1 warning in 23.03s

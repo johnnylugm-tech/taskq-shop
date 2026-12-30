@@ -1,0 +1,64 @@
+........................                                                 [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.15-final-0 _______________
+
+Name                                                         Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------------
+03-development/src/migrations/__init__.py                        0      0   100%
+03-development/src/migrations/env.py                            26      2    92%   49, 70
+03-development/src/migrations/versions/__init__.py               0      0   100%
+03-development/src/migrations/versions/v1_initial.py            14      3    79%   51-53
+03-development/src/migrations/versions/v2_tags.py               12      3    75%   36-38
+03-development/src/migrations/versions/v3_split_results.py      17      0   100%
+03-development/src/taskq_api/__init__.py                         0      0   100%
+03-development/src/taskq_api/__main__.py                        38      1    97%   67
+03-development/src/taskq_api/api/__init__.py                     0      0   100%
+03-development/src/taskq_api/api/deps.py                        41      0   100%
+03-development/src/taskq_api/api/health.py                      12      0   100%
+03-development/src/taskq_api/api/metrics.py                     10      0   100%
+03-development/src/taskq_api/api/middleware.py                  50      7    86%   48-49, 78, 94-97, 111-112
+03-development/src/taskq_api/api/problem.py                     25      3    88%   76, 80-81
+03-development/src/taskq_api/api/runs.py                        15      0   100%
+03-development/src/taskq_api/api/schemas.py                     40      0   100%
+03-development/src/taskq_api/api/tasks.py                       25      0   100%
+03-development/src/taskq_api/app.py                             26      0   100%
+03-development/src/taskq_api/config.py                          27      1    96%   48
+03-development/src/taskq_api/errors.py                          43      0   100%
+03-development/src/taskq_api/logging_setup.py                   29      1    97%   36
+03-development/src/taskq_api/models/__init__.py                  0      0   100%
+03-development/src/taskq_api/models/correlation.py               2      0   100%
+03-development/src/taskq_api/models/records.py                  60      0   100%
+03-development/src/taskq_api/models/redaction.py                 5      0   100%
+03-development/src/taskq_api/repository/__init__.py              0      0   100%
+03-development/src/taskq_api/repository/keys.py                 15      0   100%
+03-development/src/taskq_api/repository/migration_state.py      22      2    91%   40-41
+03-development/src/taskq_api/repository/orm.py                  42      0   100%
+03-development/src/taskq_api/repository/rate_buckets.py         19      0   100%
+03-development/src/taskq_api/repository/results.py              15      0   100%
+03-development/src/taskq_api/repository/session.py              49      0   100%
+03-development/src/taskq_api/repository/tasks.py                44      1    98%   83
+03-development/src/taskq_api/service/__init__.py                 0      0   100%
+03-development/src/taskq_api/service/admin.py                   37      0   100%
+03-development/src/taskq_api/service/auth.py                    23      1    96%   47
+03-development/src/taskq_api/service/dbcall.py                  10      0   100%
+03-development/src/taskq_api/service/health.py                   6      0   100%
+03-development/src/taskq_api/service/metrics.py                 14      0   100%
+03-development/src/taskq_api/service/rate_limit.py              26      0   100%
+03-development/src/taskq_api/service/runner/__init__.py         78     15    81%   98-102, 123-131, 138-139, 176
+03-development/src/taskq_api/service/runner/process.py          76      2    97%   46, 127
+03-development/src/taskq_api/service/runner/runs.py             24      2    92%   24-25
+03-development/src/taskq_api/service/tasks.py                   64      8    88%   40, 42, 46, 51-52, 76-77, 141
+------------------------------------------------------------------------------------------
+TOTAL                                                         1081     52    95%
+
+-------------------------------------------------------------------------------------------------------------- benchmark: 2 tests -------------------------------------------------------------------------------------------------------------
+Name (time in ms)                                                                     Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_nfr01_get_task_p95_under_30ms_with_10000_rows[10000-30-200]                   1.8680 (1.0)      4.6655 (1.0)      2.0386 (1.0)      0.2171 (1.0)      2.0033 (1.0)      0.0990 (1.69)         9;14  490.5370 (1.0)         200           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows[10000-50-80-100]     2.3548 (1.26)     5.5333 (1.19)     2.4871 (1.22)     0.3195 (1.47)     2.4381 (1.22)     0.0587 (1.0)           4;8  402.0782 (0.82)        100           1
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+24 passed in 4.68s

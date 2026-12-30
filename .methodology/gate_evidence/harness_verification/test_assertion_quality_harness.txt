@@ -2,4 +2,4 @@
 # returncode: 0
 # agent_score: 100.0 | threshold: 60.0
 
-{"total": 132, "asserted": 132, "zero_assert": [], "neutralised": []}
+{"total": 194, "asserted": 194, "zero_assert": [], "neutralised": []}

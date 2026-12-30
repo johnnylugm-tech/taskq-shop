@@ -1,0 +1,37 @@
+........................................................................ [ 26%]
+........................................................................ [ 53%]
+........................................................................ [ 80%]
+.....................................................                    [100%]
+=============================== warnings summary ===============================
+03-development/tests/test_fr03.py::test_fr03_module_entry_point_exits_with_the_command_status
+  <frozen runpy>:128: RuntimeWarning: 'taskq_api.__main__' found in sys.modules after import of package 'taskq_api', but prior to execution of 'taskq_api.__main__'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+-------------------------------------------------------------------------------------------------------------- benchmark: 2 tests -------------------------------------------------------------------------------------------------------------
+Name (time in ms)                                                                     Min               Max              Mean            StdDev            Median               IQR            Outliers       OPS            Rounds  Iterations
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+test_nfr01_get_task_p95_under_30ms_with_10000_rows[10000-30-200]                   1.8946 (1.0)      4.9109 (1.0)      2.0339 (1.0)      0.2180 (1.0)      2.0018 (1.0)      0.0676 (1.0)          4;14  491.6782 (1.0)         200           1
+test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows[10000-50-80-100]     2.4068 (1.27)     5.4253 (1.10)     2.8403 (1.40)     0.4235 (1.94)     2.6355 (1.32)     0.6494 (9.61)         11;1  352.0739 (0.72)        100           1
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+269 passed, 1 warning in 24.47s
+INFO:     127.0.0.1:52599 - "GET /healthz HTTP/1.1" 200 OK
+{"status":"ok"}
+INFO:     127.0.0.1:52600 - "GET /readyz HTTP/1.1" 200 OK
+{"status":"ok"}
+verify-system: PASS
+curl: (7) Failed to connect to 127.0.0.1 port 52597 after 0 ms: Could not connect to server
+INFO:     Started server process [31806]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52597 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [31806]
+make[1]: *** [run] Terminated: 15
+/bin/sh: line 1: 31804 Terminated: 15          TASKQ_DB_URL="$db_url" TASKQ_HOST=127.0.0.1 TASKQ_PORT=$port /Library/Developer/CommandLineTools/usr/bin/make -s run

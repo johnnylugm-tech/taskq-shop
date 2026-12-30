@@ -1,0 +1,18 @@
+ssssssssssssss..ssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 26%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 53%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 80%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssss                    [100%]
+Wrote benchmark data in: <_io.BufferedWriter name='.sessi-work/benchmark_report.json'>
+
+
+------------------------------------------------- benchmark: 2 tests ------------------------------------------------
+Name (time in ms)                                                                    Mean               Max          
+---------------------------------------------------------------------------------------------------------------------
+test_nfr01_get_task_p95_under_30ms_with_10000_rows[10000-30-200]                   1.6856 (1.0)      4.9985 (1.08)   
+test_nfr01_list_tasks_limit_50_p95_under_80ms_with_10000_rows[10000-50-80-100]     1.9667 (1.17)     4.6340 (1.0)    
+---------------------------------------------------------------------------------------------------------------------
+
+Legend:
+  Outliers: 1 Standard Deviation from Mean; 1.5 IQR (InterQuartile Range) from 1st Quartile and 3rd Quartile.
+  OPS: Operations Per Second, computed as 1 / Mean
+2 passed, 267 skipped in 1.19s

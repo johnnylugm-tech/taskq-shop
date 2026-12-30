@@ -1,0 +1,12 @@
+# Harness-executed: pytest-benchmark
+# returncode: 2
+# agent_score: 100.0 | threshold: 75.0
+
+=========================== short test summary info ============================
+ERROR harness/tests/test_delayed_blocking_members_can_fire.py - FileNotFoundE...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.62s
+/Users/johnny/projects/taskq-shop/.venv/lib/python3.11/site-packages/pytest_benchmark/logger.py:44: PytestBenchmarkWarning: Not saving anything, no benchmarks have been run!
+  warner(PytestBenchmarkWarning(text))
+=== TOOL_OUTPUT_ARTIFACT ===
+

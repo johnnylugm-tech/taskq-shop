@@ -1,14 +1,8 @@
 {
-  "generated_at": "2026-12-29T07:34:28.403901+00:00",
+  "generated_at": "2026-12-30T16:19:50.657944+00:00",
   "tool": "mutmut",
-  "survivor_count": 89,
+  "survivor_count": 88,
   "survivors": [
-    {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
-      "line": null,
-      "mutant_id": "292",
-      "mutator": null
-    },
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
       "line": null,
@@ -37,18 +31,6 @@
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
       "line": null,
       "mutant_id": "6",
-      "mutator": null
-    },
-    {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
-      "line": null,
-      "mutant_id": "8",
-      "mutator": null
-    },
-    {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py",
-      "line": null,
-      "mutant_id": "9",
       "mutator": null
     },
     {
@@ -328,12 +310,6 @@
       "mutator": null
     },
     {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/health.py",
-      "line": null,
-      "mutant_id": "215",
-      "mutator": null
-    },
-    {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py",
       "line": null,
       "mutant_id": "149",
@@ -384,6 +360,12 @@
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
       "line": null,
+      "mutant_id": "261",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
       "mutant_id": "263",
       "mutator": null
     },
@@ -402,37 +384,55 @@
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
       "line": null,
-      "mutant_id": "268",
-      "mutator": null
-    },
-    {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
-      "line": null,
       "mutant_id": "269",
       "mutator": null
     },
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
       "line": null,
-      "mutant_id": "286",
+      "mutant_id": "270",
       "mutator": null
     },
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
       "line": null,
-      "mutant_id": "298",
+      "mutant_id": "271",
       "mutator": null
     },
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
       "line": null,
-      "mutant_id": "303",
+      "mutant_id": "288",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "299",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "300",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "308",
+      "mutator": null
+    },
+    {
+      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py",
+      "line": null,
+      "mutant_id": "313",
       "mutator": null
     },
     {
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/runs.py",
       "line": null,
-      "mutant_id": "306",
+      "mutant_id": "316",
       "mutator": null
     },
     {
@@ -457,12 +457,6 @@
       "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
       "line": null,
       "mutant_id": "168",
-      "mutator": null
-    },
-    {
-      "file": "/Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py",
-      "line": null,
-      "mutant_id": "170",
       "mutator": null
     },
     {
@@ -538,6 +532,6 @@
       "mutator": null
     }
   ],
-  "raw": "To apply a mutant on disk:\n    mutmut apply <id>\n\nTo show a mutant:\n    mutmut show <id>\n\n\nSuspicious 🤔 (1)\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py (1) ----\n\n292\n\nSurvived 🙁 (88)\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py (7) ----\n\n1, 3-6, 8-9\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/migration_state.py (2) ----\n\n128-129\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py (28) ----\n\n45-46, 51, 54, 58, 62, 65, 67-69, 73, 77-78, 80-83, 87, 90-95, 97, 103, 105-106\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/rate_buckets.py (1) ----\n\n16\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/session.py (2) ----\n\n107, 116\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/tasks.py (1) ----\n\n21\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py (5) ----\n\n216-220\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py (4) ----\n\n134, 137, 142, 145\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py (3) ----\n\n226, 228-229\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/health.py (1) ----\n\n215\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py (6) ----\n\n149, 151, 154, 159-161\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py (10) ----\n\n255, 257, 263, 265, 267-269, 286, 298, 303\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/runs.py (1) ----\n\n306\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py (17) ----\n\n164, 166-168, 170, 172, 175, 177, 180, 182, 184, 190, 196, 199, 205, 210, 213",
+  "raw": "To apply a mutant on disk:\n    mutmut apply <id>\n\nTo show a mutant:\n    mutmut show <id>\n\n\nSurvived 🙁 (88)\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/migrations/env.py (5) ----\n\n1, 3-6\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/migration_state.py (2) ----\n\n128-129\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/orm.py (28) ----\n\n45-46, 51, 54, 58, 62, 65, 67-69, 73, 77-78, 80-83, 87, 90-95, 97, 103, 105-106\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/rate_buckets.py (1) ----\n\n16\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/session.py (2) ----\n\n107, 116\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/repository/tasks.py (1) ----\n\n21\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/admin.py (5) ----\n\n216-220\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/auth.py (4) ----\n\n134, 137, 142, 145\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/dbcall.py (3) ----\n\n226, 228-229\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/metrics.py (6) ----\n\n149, 151, 154, 159-161\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/process.py (14) ----\n\n255, 257, 261, 263, 265, 267, 269-271, 288, 299-300, 308, 313\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/runner/runs.py (1) ----\n\n316\n\n---- /Users/johnny/projects/taskq-shop/03-development/src/taskq_api/service/tasks.py (16) ----\n\n164, 166-168, 172, 175, 177, 180, 182, 184, 190, 196, 199, 205, 210, 213",
   "reported_total": 88
 }

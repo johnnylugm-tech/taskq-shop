@@ -11,7 +11,7 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 
 ## 2. Status at authoring time
 
-- 195 cases: 157 from TEST_INVENTORY.yaml, 38 added for existing test functions that have no inventory entry.
+- 200 cases: 157 from TEST_INVENTORY.yaml, 43 added for existing test functions that have no inventory entry.
 - `present` = a function of that name exists under `03-development/tests` (existence only; this plan records no execution result).
 - `MISSING` = 0 inventory cases whose named function does not exist there.
 - `harness` = 6 cases with no test function, verified by a harness run.
@@ -77,6 +77,11 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 | TC-FR02-16 | - | Negative | P0 | Child environment | command "env" with TASKQ_CANARY and a control variable | control present; no TASKQ_* leaked | `test_sec_t06_subprocess_env_excludes_taskq_variables` | present |
 | TC-FR02-17 | - | Negative | P1 | Command cannot start | command that cannot be executed | failed, exit_code 127, fixed stderr message | `test_fr02_command_that_cannot_start_is_a_failed_run` | present |
 | TC-FR02-18 | - | Boundary | P1 | Overlong output line | 1,000,000 characters without newline | stored as [REDACTED]; run done | `test_fr02_overlong_output_line_becomes_redacted` | present |
+| TC-FR02-19 | - | Edge | P1 | Completion follows process exit, not pipe EOF | sh -c 'sleep 5 & echo done', timeout 3 s | exit_code 0 in under 2.5 s | `test_bughunt_completion_follows_process_exit_not_pipe_eof` | present |
+| TC-FR02-20 | - | Negative | P0 | No group signal to a reaped child | command "true", timeout 5 s | killpg never called with the child pid | `test_bughunt_no_group_signal_to_reaped_child` | present |
+| TC-FR02-21 | - | Edge | P1 | Escaped descendant holding the pipe | grandchild calls setsid() and sleeps 30 s; timeout 3 s | exit_code 0 in under 2.5 s; not reported as timeout | `test_bughunt_escaped_descendant_is_not_a_false_timeout` | present |
+| TC-FR02-22 | - | Negative | P0 | start_run cancelled while marking running | cancel start_run during the mark-running await, then run the shutdown sweep | task status interrupted, not running | `test_bughunt_start_run_cancelled_mid_mark_running_is_not_stranded` | present |
+| TC-FR02-23 | - | Negative | P0 | Run result cannot be recorded | trigger aborts INSERT on task_results; command "true" | task status interrupted before shutdown | `test_bughunt_unrecordable_run_does_not_stay_running` | present |
 
 ### FR-03: API Key 認證
 
@@ -341,25 +346,25 @@ Sources: `01-requirements/SRS.md`, `.methodology/quality_manifest.json`, `TEST_I
 
 | Requirement | Cases | Positive | Negative | Boundary | Edge | present |
 |---|---|---|---|---|---|---|
-| FR-01 | 25 | 5 | 11 | 4 | 5 | 0 |
-| FR-02 | 18 | 6 | 6 | 4 | 2 | 0 |
-| FR-03 | 9 | 4 | 3 | 1 | 1 | 0 |
-| FR-04 | 6 | 1 | 2 | 1 | 2 | 0 |
-| FR-05 | 13 | 2 | 1 | 6 | 4 | 0 |
-| FR-06 | 9 | 3 | 3 | 2 | 1 | 0 |
-| FR-07 | 13 | 7 | 2 | 1 | 3 | 0 |
-| FR-08 | 15 | 3 | 4 | 6 | 2 | 0 |
-| FR-09 | 11 | 5 | 2 | 3 | 1 | 0 |
-| FR-10 | 8 | 3 | 2 | 1 | 2 | 0 |
-| NFR-01 | 4 | 1 | 0 | 2 | 1 | 0 |
-| NFR-02 | 8 | 2 | 5 | 1 | 0 | 0 |
-| NFR-03 | 6 | 0 | 3 | 0 | 3 | 0 |
-| NFR-04 | 7 | 0 | 6 | 0 | 1 | 0 |
-| NFR-05 | 2 | 2 | 0 | 0 | 0 | 0 |
-| NFR-06 | 6 | 3 | 2 | 0 | 1 | 0 |
-| NFR-07 | 5 | 3 | 1 | 0 | 1 | 0 |
-| NFR-08 | 3 | 2 | 0 | 1 | 0 | 0 |
-| NFR-09 | 7 | 1 | 3 | 1 | 2 | 0 |
-| NFR-10 | 4 | 1 | 1 | 2 | 0 | 0 |
-| NFR-11 | 4 | 0 | 0 | 4 | 0 | 0 |
-| NFR-12 | 3 | 2 | 0 | 1 | 0 | 0 |
+| FR-01 | 25 | 5 | 11 | 4 | 5 | 25 |
+| FR-02 | 23 | 6 | 9 | 4 | 4 | 23 |
+| FR-03 | 9 | 4 | 3 | 1 | 1 | 9 |
+| FR-04 | 6 | 1 | 2 | 1 | 2 | 6 |
+| FR-05 | 13 | 2 | 1 | 6 | 4 | 13 |
+| FR-06 | 9 | 3 | 3 | 2 | 1 | 9 |
+| FR-07 | 13 | 7 | 2 | 1 | 3 | 13 |
+| FR-08 | 15 | 3 | 4 | 6 | 2 | 15 |
+| FR-09 | 11 | 5 | 2 | 3 | 1 | 11 |
+| FR-10 | 8 | 3 | 2 | 1 | 2 | 8 |
+| NFR-01 | 4 | 1 | 0 | 2 | 1 | 4 |
+| NFR-02 | 8 | 2 | 5 | 1 | 0 | 8 |
+| NFR-03 | 6 | 0 | 3 | 0 | 3 | 6 |
+| NFR-04 | 7 | 0 | 6 | 0 | 1 | 7 |
+| NFR-05 | 2 | 2 | 0 | 0 | 0 | 2 |
+| NFR-06 | 6 | 3 | 2 | 0 | 1 | 6 |
+| NFR-07 | 5 | 3 | 1 | 0 | 1 | 5 |
+| NFR-08 | 3 | 2 | 0 | 1 | 0 | 2 |
+| NFR-09 | 7 | 1 | 3 | 1 | 2 | 5 |
+| NFR-10 | 4 | 1 | 1 | 2 | 0 | 2 |
+| NFR-11 | 4 | 0 | 0 | 4 | 0 | 4 |
+| NFR-12 | 3 | 2 | 0 | 1 | 0 | 2 |
