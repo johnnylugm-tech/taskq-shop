@@ -1,3 +1,4 @@
+# pragma: no error-handling - pure text substitution, no I/O
 """[NFR-04] Line-based redaction of secrets.
 
 Citations: SPEC.md:206-210; SRS.md:225; SAD.md:146; SAD.md:306

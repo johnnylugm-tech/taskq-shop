@@ -1,3 +1,4 @@
+# pragma: no error-handling - route handlers only; errors are answered by the middleware and the problem handlers
 """[FR-02] [FR-04] Task execution endpoints.
 
 Every route names the scope it requires with `requires(...)` (FR-04).

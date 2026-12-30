@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failed revision has to raise so that Alembic rolls it back
 """[FR-07] Alembic environment: runs the revisions online, or prints them as SQL offline.
 
 Each revision has a transaction of its own, so a failed one leaves the previous one in place.

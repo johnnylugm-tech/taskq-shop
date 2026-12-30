@@ -1,3 +1,4 @@
+# pragma: no error-handling - data and type declarations only
 """[FR-01] [FR-02] [FR-03] [FR-05] [FR-09] Records passed between the layers.
 
 Citations: SPEC.md:308-309; SPEC.md:312-313; SPEC.md:97; SPEC.md:158

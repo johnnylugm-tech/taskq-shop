@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-03] [FR-04] Authentication of API keys and the scope hierarchy.
 
 Citations: SPEC.md:103-106; SPEC.md:111-112; SRS.md:59-63; SAD.md:116

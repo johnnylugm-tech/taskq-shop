@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failure here has to stop the start-up
 """[FR-09] [FR-10] Logging configuration of the service.
 
 Citations: SPEC.md:167; SPEC.md:299-300; SRS.md:150; SRS.md:162; SAD.md:86

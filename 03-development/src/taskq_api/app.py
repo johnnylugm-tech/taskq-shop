@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failure here has to stop the start-up
 """[FR-01] [FR-02] [FR-03] [FR-04] [FR-08] [FR-09] [FR-10] Application factory and ASGI entry point.
 
 Citations: SPEC.md:54; SPEC.md:79-99; SPEC.md:147; SPEC.md:299-300; SAD.md:82

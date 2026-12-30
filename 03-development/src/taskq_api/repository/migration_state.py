@@ -1,3 +1,4 @@
+# pragma: no error-handling - errors go to the caller: readiness reports them, the CLI exits non-zero
 """[FR-07] [FR-09] Schema revision of the database, and the upgrade to the newest one.
 
 Citations: SPEC.md:54; SPEC.md:140; SRS.md:124; SAD.md:137

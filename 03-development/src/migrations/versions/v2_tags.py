@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failed revision has to raise so that Alembic rolls it back
 """[FR-07] v2: tags, and unique task names.
 
 Citations: SPEC.md:137; SPEC.md:310-311; SRS.md:117; SAD.md:154

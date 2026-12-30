@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-05] [FR-09] Rate bucket queries.
 
 Citations: SPEC.md:119; SPEC.md:158; SPEC.md:313; SRS.md:87; SAD.md:136

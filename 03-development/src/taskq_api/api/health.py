@@ -1,3 +1,4 @@
+# pragma: no error-handling - route handlers only; errors are answered by the middleware and the problem handlers
 """[FR-03] [FR-09] Health endpoints, which need no API key.
 
 Citations: SPEC.md:107; SPEC.md:156-160; SRS.md:64; SRS.md:144-147

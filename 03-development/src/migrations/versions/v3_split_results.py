@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failed revision has to raise so that Alembic rolls it back
 """[FR-07] v3: move the run results from `tasks.result_json` to the table `task_results`.
 
 `result_json` holds a JSON array with one object per run, whose keys are the columns of

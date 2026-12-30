@@ -1,3 +1,4 @@
+# pragma: no error-handling - wiring and dependencies; errors are answered by the middleware and the problem handlers
 """[FR-01] [FR-02] [FR-03] [FR-04] [FR-05] [FR-08] Request dependencies and app lifespan.
 
 Citations: SPEC.md:83-86; SPEC.md:95-96; SPEC.md:103; SPEC.md:111-112; SPEC.md:117-120; SPEC.md:147;

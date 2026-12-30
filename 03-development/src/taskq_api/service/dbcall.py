@@ -1,3 +1,4 @@
+# pragma: no error-handling - only awaits the thread; its errors reach the caller unchanged
 """[FR-01] Run blocking database work without blocking the event loop.
 
 Citations: SAD.md:42

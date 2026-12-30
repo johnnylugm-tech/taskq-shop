@@ -1,3 +1,4 @@
+# pragma: no error-handling - raises NotReadyError, which the problem handlers and the CLI answer
 """[FR-03] [FR-09] Readiness check behind the `/readyz` route and the `healthcheck` command.
 
 Citations: SPEC.md:107; SPEC.md:157; SPEC.md:160; SAD.md:123

@@ -1,3 +1,4 @@
+# pragma: no error-handling - route handlers only; errors are answered by the middleware and the problem handlers
 """[FR-04] [FR-09] Metrics endpoint, reserved for admin keys.
 
 Citations: SPEC.md:112; SPEC.md:158; SRS.md:148

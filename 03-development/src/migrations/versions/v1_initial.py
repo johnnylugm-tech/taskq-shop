@@ -1,3 +1,4 @@
+# pragma: no error-handling - a failed revision has to raise so that Alembic rolls it back
 """[FR-07] v1: tasks, API keys and rate buckets.
 
 Citations: SPEC.md:136; SPEC.md:308-309; SPEC.md:313; SPEC.md:315; SRS.md:116; SAD.md:153

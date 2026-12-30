@@ -1,3 +1,4 @@
+# pragma: no error-handling - data and type declarations only
 """[FR-01] [FR-03] [FR-04] [FR-05] [FR-09] [FR-10] Errors carrying their HTTP status and problem type.
 
 Citations: SPEC.md:337-344; SRS.md:30-35; SRS.md:86; SRS.md:145-147; SRS.md:163

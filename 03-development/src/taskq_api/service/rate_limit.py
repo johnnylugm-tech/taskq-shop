@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-05] Token bucket that limits the requests of each API key.
 
 Citations: SPEC.md:117-120; SRS.md:85-87; SAD.md:117

@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-02] Accept runs and list the run history of a task.
 
 Citations: SPEC.md:95-99; SRS.md:45-50

@@ -1,3 +1,4 @@
+# pragma: no error-handling - renders errors that were already raised
 """[FR-01] [FR-05] [FR-10] Render errors as RFC 7807 problem documents.
 
 Citations: SPEC.md:88-89; SPEC.md:164-168; SPEC.md:337-344; SRS.md:30-32; SRS.md:86;

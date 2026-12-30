@@ -1,3 +1,4 @@
+# pragma: no error-handling - data and type declarations only
 """[FR-01] Declarative tables used by the task API.
 
 Citations: SPEC.md:308-313

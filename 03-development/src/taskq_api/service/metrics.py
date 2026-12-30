@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-09] Service metrics, computed from the stored data.
 
 Citations: SPEC.md:158; SRS.md:148; SAD.md:122

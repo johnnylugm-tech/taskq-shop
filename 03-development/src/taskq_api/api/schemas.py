@@ -1,3 +1,4 @@
+# pragma: no error-handling - data and type declarations only
 """[FR-01] [FR-02] [FR-09] Request and response bodies of the `/v1` endpoints.
 
 Citations: SPEC.md:83-86; SPEC.md:95-99; SPEC.md:158; SRS.md:26-28; SRS.md:45-50

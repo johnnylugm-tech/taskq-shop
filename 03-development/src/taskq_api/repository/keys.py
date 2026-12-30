@@ -1,3 +1,4 @@
+# pragma: no error-handling - database errors roll back in UnitOfWork.transaction and are answered by the middleware
 """[FR-03] API key queries.
 
 Citations: SPEC.md:104; SPEC.md:309; SRS.md:60

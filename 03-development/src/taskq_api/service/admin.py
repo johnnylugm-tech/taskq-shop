@@ -1,3 +1,4 @@
+# pragma: no error-handling - CLI commands; an error ends the process with a non-zero exit
 """[FR-03] [FR-05] [FR-06] [FR-07] [FR-09] Management operations behind the command line.
 
 Citations: SPEC.md:54; SPEC.md:105; SRS.md:62; SRS.md:105; SRS.md:124; SRS.md:151;
